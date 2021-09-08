@@ -1,25 +1,3 @@
-# CLI
-
-Using the Command Line Interface (CLI) you can get the supported algorithms by entering
-
-```
-jacksum --info
-```
-or
-```
-jacksum -a all --list
-```
-
-# API
-
-Using the Java API (Application Programming Interface) you can get the supported algorithms by entering
-
-```java
-Map<String, String> availableAlgorithms = JacksumAPI.getAvailableAlgorithms();
-```
-
-# List
-
 Jacksum 3.x supports the following algorithms:
 
 | Primary ID | Description   |
