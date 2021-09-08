@@ -1,12 +1,10 @@
-# Cheat Sheet
-
 The cheat sheet covers both the Command Line Interface (CLI) and the Java API (Application Programming Interface).
 
-## Get information
+# Get information
 
-### How to get all available algorithms
+## How to get all available algorithms
 
-#### CLI
+### CLI
 
 ```
 jacksum --info
@@ -16,12 +14,35 @@ or
 jacksum -a all --list
 ```
 
-#### API
+### API
 
 ```java
 Map<String, String> availableAlgorithms = JacksumAPI.getAvailableAlgorithms();
 ```
 
-#### See also
+### See also
 
 - [Supported Algorithms](https://github.com/jonelo/jacksum/wiki/Supported-Algorithms)
+
+
+## Get application/lib version
+
+### CLI
+
+```
+jacksum --version
+```
+
+### API
+
+```java
+JacksumAPI.VERSION;
+```
+or
+```java
+Version version = JacksumAPI.getVersionString();
+```
+or
+```java
+String versionString = JacksumAPI.getVersionString();
+```
