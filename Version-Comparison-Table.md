@@ -1,3 +1,5 @@
+## Overview
+
 Note that there was never an official Jacksum 2 release and I lifted the version number immediately to 3 due to the feature richness of Jacksum 3.
 
 |Feature|Jacksum 1.0.0|Jacksum 1.7.0|Jacksum 3.0.0|
@@ -502,3 +504,7 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |whirlpool1|-|yes|yes|
 |whirlpool2|-|yes|yes|
 |xor8|-|yes|yes|
+
+## See also
+
+- [https://loefflmann.blogspot.com/2021/05/jacksum-3-is-on-web.html](https://loefflmann.blogspot.com/2021/05/jacksum-3-is-on-web.html)
