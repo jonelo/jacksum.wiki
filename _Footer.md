@@ -1,3 +1,3 @@
 <p align="center">
-Jacksum • [https://jacksum.net] • [https://github.com/jonelo/jacksum]
+Jacksum • <a href="https://jacksum.net">https://jacksum.net</a> • <a href="https://github.com/jonelo/jacksum">Jacksum on GitHub</a>
 </p>
