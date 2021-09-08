@@ -478,4 +478,4 @@ Jacksum 3.x supports the following algorithms:
 ## See also
 
 - Cheet Sheet: [How to get all available algorithms](https://github.com/jonelo/jacksum/wiki/Cheat-Sheet#how-to-get-all-available-algorithms)
-- Manpage, section examples
+- Manpage, section [EXAMPLES](https://github.com/jonelo/jacksum/wiki/Manpage#algorithms)
