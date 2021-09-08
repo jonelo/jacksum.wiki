@@ -6,7 +6,7 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |Release in year|2002|2006|2021|
 |Supported Algorithms|8|58|470|
 |Supported CRCs|2|1.0399*10^267|1.0399*10^267|
-|Documentation|English+German|English+German|English|
+|Manpage|English+German|English+German|English|
 |Default algorithm|crc32|sha1|sha3-256|
 |||||
 |**Supported Platforms**||||
