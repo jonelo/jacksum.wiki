@@ -44,11 +44,9 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |Hashing single strings (hex encoded)|-|yes|yes|
 |Hashing single strings (decimal encoded)|-|yes|yes|
 |Hashing single strings (binary encoded)|-|-|yes|
-|Hashing multipe strings (in a file)|-|-|-|
 |Verifying files|-|yes|yes|
 |Finding files by providing the algorithm and hash|-|yes|yes|
 |Finding hash/crc algorithms by providing input and output (brute force)|-|-|yes|
-|Finding strings by providing both algorithm and output (brute force)|-|-|-|
 |||||
 |**Output**||||
 |output as the native application (if applicable)|yes|yes|yes|
@@ -58,8 +56,6 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |Alternate algorithm implementations provided|-|yes|yes|
 |multi core support for hashing many files|-|-|yes|
 |multi core support if many algorithms have been selected|-|-|yes|
-|multi core support for brute force hash/crc finder|-|-|-|
-|limit the cores to be used|-|-|-|
 |||||
 |**Algorithm support**||||
 |adler32|yes|yes|yes|
