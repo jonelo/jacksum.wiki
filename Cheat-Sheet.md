@@ -4,7 +4,7 @@ The cheat sheet covers both the Command Line Interface (CLI) and the Java API (A
 
 ## How to get all available algorithms
 
-## CLI
+### CLI
 
 ```
 jacksum --info
@@ -14,7 +14,7 @@ or
 jacksum -a all --list
 ```
 
-## API
+### API
 
 ```java
 Map<String, String> availableAlgorithms = JacksumAPI.getAvailableAlgorithms();
