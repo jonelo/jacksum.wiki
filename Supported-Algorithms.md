@@ -1,3 +1,5 @@
+## Overview
+
 Jacksum 3.x supports the following algorithms:
 
 | Primary ID | Description   |
@@ -472,3 +474,4 @@ Jacksum 3.x supports the following algorithms:
 | whirlpool2 | Whirlpool |
 | xor8 | XOR 8 |
 | xxhash32 | xxHash32 (XXH32) |
+
