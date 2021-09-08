@@ -1,5 +1,3 @@
 # Jacksum Wiki
 
-## Unsorted Pages
-
-- [Supported Algorithms](https://github.com/jonelo/jacksum/wiki/Supported-Algorithms)
+Welcome to the Jacksum Wiki. Please select a page from the right.
