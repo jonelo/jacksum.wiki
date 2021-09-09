@@ -40,7 +40,7 @@ JacksumAPI.VERSION;
 ```
 or
 ```java
-Version version = JacksumAPI.getVersionString();
+Version version = JacksumAPI.getVersion();
 ```
 or
 ```java
