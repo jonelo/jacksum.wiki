@@ -52,6 +52,8 @@ String versionString = JacksumAPI.getVersionString();
 - [https://github.com/jonelo/jacksum/releases/latest](https://github.com/jonelo/jacksum/releases/latest)
 
 
+## Find objects
+
 ### Find the algorithm to a hash value
 
 #### CLI
