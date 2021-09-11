@@ -54,7 +54,7 @@ String versionString = JacksumAPI.getVersionString();
 
 ### Find the algorithm to a hash value
 
-# CLI
+#### CLI
 
 ```
 jacksum -a unknown:16 -q hex:050000 -E hex -e d893
