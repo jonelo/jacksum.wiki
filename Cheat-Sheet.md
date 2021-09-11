@@ -101,11 +101,10 @@ Jacksum: algorithms found: 21
 Jacksum: elapsed time: 6 s, 460 ms
 ```
 
-Means Jacksum has tested more than one million algorithms in about 7 seconds and it found 21 matching algorithms. Each of those returns the same CRC. Test with more input/output sequences or longer sequences in order to find the right algorithm. The most likely algorithm is printed with a name, if it is a well known CRC. In this case it has been identified as CRC-16/GENIBUS.
-
-</details>
+Means Jacksum has tested more than one million algorithms in about 7 seconds and it found 21 matching algorithms. Each of those returns the same CRC value. Test with more input/output sequences and/or longer input sequences in order to find the right algorithm. The most likely algorithm is printed with a name if it is a well known CRC. In this example it has been identified as the CRC-16/GENIBUS.
 
 Once you have identified the correct algorithm, you can calculate your own input data using the CRC definitions that have been found.
 ```
 jacksum -a crc:16,1021,FFFF,false,false,FFFF -E hex -q txt:"Hello World"
 ```
+</details>
