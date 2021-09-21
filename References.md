@@ -1,5 +1,3 @@
-# References
-
 Humble, grateful and proud I am pleased to announce that Jacksum has been referenced by ...
 
 ## Federal Office for Security in Information Technology
