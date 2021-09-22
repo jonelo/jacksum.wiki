@@ -3,7 +3,7 @@ Humble, grateful and proud I am pleased to announce that Jacksum has been refere
 ## Federal Office for Security in Information Technology
 
 - The BSI (Bundesamt für Sicherheit in der Informationstechnik, Federal Office for Security in Information Technology) referenced Jacksum 
-https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Virenschutz-Firewall/Pruefsummencheck/pruefsummencheck_node.html;jsessionid=187FBDF8BD4E5A5C810F0800FED61333.internet472#doc504478bodyText4
+https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Virenschutz-Firewall/Pruefsummencheck/pruefsummencheck_node.html#doc504478bodyText4
 
 ## Books
 
