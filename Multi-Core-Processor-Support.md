@@ -123,4 +123,4 @@ For now Jacksum doesn't support multi-threaded versions of any of the algorithms
 
 See also https://github.com/jonelo/jacksum/wiki/Cheat-Sheet#find-the-algorithm-to-a-hash-value
 
-For future releases that may be a another good candidate for parallelism.
+For future releases that may be a good candidate for parallelism if the algorithm width is > 16 bits. For a bit width of <= 16 bits it does not make sense, because usually in this case the brute force process finishes in just a few seconds on today's computers.
