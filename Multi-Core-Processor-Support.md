@@ -119,4 +119,8 @@ For now Jacksum doesn't support multi-threaded versions of any of the algorithms
 ### Support for multi-core systems
 - No
 
+### Concrete example
+
+See also https://github.com/jonelo/jacksum/wiki/Cheat-Sheet#find-the-algorithm-to-a-hash-value
+
 For future releases that may be a another good candidate for parallelism.
