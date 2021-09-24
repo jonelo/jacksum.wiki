@@ -1,10 +1,36 @@
-Jacksum takes advantage of multi-core processor and multi-CPU computers for parallel, simultaneously computation and verification of hash values. The following document should give you an insight on the various use cases and how Jacksum v3+ supports those.
+Jacksum takes advantage of multi-core processor and multi-CPU computers for parallel, simultaneously computation and verification of hash values. The following document should give you an insight on the various use cases and how Jacksum v3+ supports those (or not).
+
+Note: if you do your own tests on multi-core or multi-CPU systems, I recommend to do those on bare metal, because virtualisized environments could have an negative impact on how multi-cores are used actually (for any process, and not just only Jacksum).
+
+## Multiple files, one algorithm
+
+### Use cases
+- An user would like to compute hash values for later file verifications/integrity checks
+- An user wants to check the integrity of his/her files
+
+### Support for multi-core systems
+- Yes
+
+## Multiple files, multiple algorithms
+
+### Use cases
+- same as above, but for power users or users who don't trust just only one algorithm
+
+### Support for multi-core systems
+- Yes
+
 
 ## One file, multiple algorithms
 
-That's a typical use case for developers who want to provide many hash values for one file.
+### Use cases
+- Typical use case for a developer who want to provide many hash values of one file to users
 
-Let's assume that we want to calculate the hash values with the algorithms SHA-1, SHA-224, SHA-256, SHA384, and SHA512 of the Ubuntu 20.04.3 iso image called `ubuntu-20.04.3-desktop-amd64.iso` which is about 3 GiB.
+### Support for multi-core systems
+- Yes
+
+### Concrete example
+
+Let's assume that we want to calculate the hash values by using the algorithms SHA-1, SHA-224, SHA-256, SHA384, and SHA512 of the Ubuntu 20.04.3 iso image called `ubuntu-20.04.3-desktop-amd64.iso` which is about 3 GiB.
 
 My test machine is an older MacPro (Mid 2010) with 2 x 3.06 GHz 6-Core Intel Xeon processors, running macOS Mojave and OpenJDK 11.0.10 from AdoptOpenJDK. Since the box also have hyperthreading support on, we have 24 processors available. By typing 
 
@@ -71,11 +97,26 @@ Notes:
 - we still didn't use the entire power of the box, because although we have 24 processors available in theory, we just can use 5 threads in parallel, because we have selected just 5 algorithms for the computation. That changes if we select many more algorithms or if we use more than one file or if we select many algorithms and many files.
 
 
-## Multiple files, one algorithm
+## One file, one algorithm
 
-That is a typical use case for both computation and verification for almost any user.
- 
+### Use cases
+- Typlical use case for almost anyone who want to verify the integrity of file that has been downloaded from the net.
 
-## Multiple files, multiple algorithms
+### Support for multi-core systems
+- No
 
-That is a typical use case for both computation and verification for power users.
+For an algorithm to do its work internally in parallel, its design of the algorithm must allow it to do so. Many algorithms aren't designed that way and they simply cannot benefit from a multi-core system. However, there are algorithm designs that are parallelizable such BLAKE2sp and BLAKE2bp, tree hashing algorithms, and most of the proposals from the "NIST SHA-3 competition". However implementing a multi-threaded version of an algorithm usually helps that particular algorithm only, and not any other algorithm.
+
+Jacksum supports multiple threads if the solution is valid for all algorithms - for instance if you have multiple algorithms selected or if want to hash values from many files. That are esay tasks to achieve parallelism.
+
+For now Jacksum doesn't support multi-threaded versions of any of the algorithms that Jacksum supports.
+
+## Finding the algorithm by brute force
+
+### Use cases
+- Typical use case for a developer who knows both input and hash value (or CRC or checksum), but does not know the algorithm that was used to produce the value.
+
+### Support for multi-core systems
+- No
+
+For future releases that may be a another good candidate for parallelism.
