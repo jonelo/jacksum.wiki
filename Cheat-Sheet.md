@@ -1,5 +1,27 @@
 The cheat sheet covers both the Command Line Interface (CLI) and the Java API (Application Programming Interface).
 
+## How to calculate and verify hashes?
+
+### How to calculate hash values for a later file integrity check?
+
+It is good practise to explicitly specify the algorithm(s) with option `-a`, because the default algorithm could change in later releases. You also should specify how the hash value should be encoded for the output. Alternatively you can use a compatibility file which specifies the algorithm, the encoding of the hash value and the output format. A compat file can set a lot of command line options for you. In this case we use the linux comatibility file and we overwrite the options in the files with our own algorithm selection. For more information about compatibility files enter `jacksum -h -C`
+
+#### CLI
+
+```
+jacksum -a sha3-256 -C linux -O checkfile .
+```
+
+### How to verify the hash values again?
+
+#### CLI
+
+If you specify the same folders that you entered while you were calculating the hashes, Jacksum can also detect files that have been added after the checkfile was created.
+
+```
+jacksum -a sha3-256 -C linux -c checkfile .
+```
+
 ## Calculate hashes
 
 ### How to calculate SHA-1, SHA-2, and SHA-3 hash values at once?
