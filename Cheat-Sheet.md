@@ -4,7 +4,7 @@ The cheat sheet covers both the Command Line Interface (CLI) and the Java API (A
 
 ### How to calculate hash values for a later file integrity check?
 
-It is good practise to explicitly specify the algorithm(s) with option `-a`, because the default algorithm could change in later releases. You also should specify how the hash value should be encoded for the output. Alternatively you can use a compatibility file which specifies the algorithm, the encoding of the hash value and the output format. A compat file can set a lot of command line options for you. In this case we use the linux comatibility file and we overwrite the options in the files with our own algorithm selection. For more information about compatibility files enter `jacksum -h -C`
+It is good practise to explicitly specify the algorithm(s) with option `-a`, because the default algorithm could change in later releases. You also should specify how the hash value should be encoded for the output, because by default the encoding depends on the algorithm (a checksum usually is encoded in decimal, while one-way hash function is usually encoded in hex). Alternatively you can use a compatibility file which specifies the algorithm, the encoding of the hash value and the output format. A compat file also has regex information for the parser to read checkfiles again. A compat file can set a lot of command line options for you. In this case we use the linux comatibility file and we overwrite the options that are coming from that file with our own algorithm selection. For more information about compatibility files enter `jacksum -h -C`
 
 #### CLI
 
