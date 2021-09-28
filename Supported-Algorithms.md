@@ -546,16 +546,16 @@ A selector class contains information about the primary algorithm IDs, their ali
 
 You find all selectors in the package called java.net.jacksum.selectors.
 
-### Register the selector
+### Register the selector class
 
 In order to tell Jacksum about a new Selector (and your algorithm) simply add the class name to the arrays called 
 allSelectorClasses and allSupportedSelectorClasses.
 
-### Compile and recalculate weights
+### Compile and (re)calculate weight(s)
 
 The concurrent implementation for the use case that multiple algorithms have been selected is based on 
-the LPT-algorithm (longest processing time). See also
-The algorithm requires to know a weight for your algorithm. The weight information is used to balance the load among different worker threads.
+the LPT-algorithm (longest processing time). See also https://en.wikipedia.org/wiki/Multiprocessor_scheduling
+The LPT-algorithm requires to know a weight for your algorithm. The weight information is used to balance the load among different worker threads.
 Without a weight it is possible that one processor gets much more work to do than the rest and the total time will not be optimal.
 To learn how to calculate weights, please go to the source code net/jacksum/multicore/manyalgos/HashAlgorithm.java
 
