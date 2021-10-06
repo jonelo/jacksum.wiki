@@ -1,12 +1,12 @@
 ## NAME
 ```
-    jacksum - a data integrity software tool to master checksums, CRCs, and
-              message digests (hashes)
+    jacksum - free data integrity software for working with checksums, CRCs,
+              and message digests (hashes)
 ```
 
 ## VERSION
 ```
-    3.0.0
+    3.0.1
 ```
 
 ## SYNOPSIS
@@ -18,18 +18,36 @@
 ```
     Overview:
 
-        Jacksum (JAva ChecKSUM) is a free and cross platform data integrity
-        software tool to master checksums, CRCs, and message digests (hashes).
+        Jacksum (JAva ChecKSUM) is a free and cross-platform data integrity
+        software for working with checksums, CRCs, and message digests
+        (hashes).
 
-        Jacksum supports 470 fingerprinting algorithms, and takes advantage of
-        modern muliti-processor/multi-cores environments for parallel
-        computation and verification of hashes.
+        Jacksum supports 471 algorithms, including the most common
+        cryptographic and non-cryptographic hash functions.
 
-        With Jacksum you can also find the algorithm used to calculate a 
+        Jacksum can recursively compute hashes with multiple algorithms
+        simultaneously. Jacksum takes advantage of modern multi-processor/
+        multi-core environments, and saves time by hashing multiple files
+        in parallel.
+
+        Jacksum can perform a verification of hashes against a set of known
+        hashes, and it can detect matching files, non-matching files,
+        missing files, and new files.
+
+        Output can occur in predefined standard formats (BSD-, GNU/Linux-, or
+        Solaris style, SFV or FCIV) or in a user-defined format which is highly
+        customizable, including many encodings for representing hash values,
+        including Hex, Base32, Base64, and BubbleBabble.
+
+        Input data can come from files, standard input stream (stdin), or
+        provided directly by command line arguments.
+
+        Jacksum supports many charsets for reading and writing files
+        properly, and it comes with full support for all common Unicode aware
+        charsets such as UTF-8.
+
+        With Jacksum you can also find the algorithm used to calculate a
         checksum/CRC/hash or find files that match a given hash value.
-
-        Both input and output are highly customizable, including charsets,
-        encodings, formats, and compatibility files.
 
         Type `jacksum -h examples` and go to https://jacksum.net to learn more
         about Jacksum.
@@ -37,7 +55,7 @@
 
     Supported algorithms (standards):
 
-      * National standards of cryptographic hash functions:
+      * National and international standards of cryptographic hash functions:
         SHA-1, SHA-[224,256,384,512], SHA-512/[224,256] (USA, NIST FIPS 180-4);
         SHA3-[224,256,384,512], SHAKE[128,256] (USA (NIST FIPS 202);
         GOST, GOST Crypto-Pro (Russia, GOST R 34.11-94); Streebog-[256,512]
@@ -126,7 +144,7 @@
         by walking file trees recursively with a specific depth (-r), by file
         lists (-L), or by check lists (-c). In the case of lists, many different
         charsets can be selected in order to read localized, non-ASCII filenames
-        properly( see also options --charset-check-file, --charset-file-list). 
+        properly( see also options --charset-check-file, --charset-file-list).
         You can specify the format of file lists by setting --file-list-format.
         You can specify the format of the check file by selecting a predefined
         parser or by defining your own parser (see also option --compat) so you
@@ -173,7 +191,7 @@
         Jacksum is written entirely in Java. Therefore it runs cross platform,
         without the need of recompilation. A Java Runtime Environment (JRE) or
         Java Development Kit (JDK) at least version 11 is required. The latest
-        OpenJDK is recommended.
+        available OpenJDK LTS release is recommended.
 ```
 
 ## PARAMETERS
@@ -184,7 +202,7 @@
             names of files and directories. You can specify as many files and
             directories as you like. Wildcards are supported, but they depend
             on the shell that you are using. With no parameters Jacksum reads
-            from the standard input.
+            from the standard input in the hash calculation mode.
             Starting with Jacksum 3.0.0 the recursive mode is enabled by default
             for directories, and you can control the depth with the -r option.
             Bytes are read from the standard input in binary mode.
@@ -194,7 +212,7 @@
 ```
     The following options are supported:
 
-    -a <algo> | all[:<width>|:<string>] | crc:<crc> | unknown:<width> 
+    -a <algo> | all[:<width>|:<string>] | crc:<crc> | unknown:<width>
     --algorithm <algo> | all[:<width>|:<string>] | crc:<crc> | unknown:<width>
             Specifies the algorithm. Many algorithms support aliases in order
             to memorize their id more easily. Since Jacksum 1.0.0, see also -A.
@@ -221,7 +239,7 @@
             Several algorithms, filtered by bit width (-a all:<width>)
                 In order to use all algorithms that have a particular bit-
                 length, you can use "-a all:<width>" where <width> has to be a
-                muliple of 8 such as "all:224", "all:256", "all:888", "all:1024"
+                multiple of 8 such as "all:224", "all:256", "all:888", "all:1024"
                 Available since Jacksum 3.0.0
 
             Several algorithms, filtered by a string (-a all:<string>)
@@ -252,6 +270,7 @@
                 width). Please be patient! Both options -q and -e are required
                 in this case.
                 Available since Jacksum 3.0.0, see also -V, -e, -E, -q
+
 
     -A
     --alternative
@@ -284,14 +303,14 @@
 
             you can specify a parser file by using the --compat option.
             The parser file must have all the definitions that are necessary
-            to parse <list> properly. For more information see also option -C.
+            to parse <file> properly. For more information see also option -C.
 
-            If <list> is set to a single dash (-) Jacksum reads from stdin.
+            If <file> is set to a single dash (-) Jacksum reads from stdin.
             Use option --charset-check-file to specify the character set for
             <file>.
 
             You can use the option -I in order to ignore all lines that start
-            with a particular string in <list>.
+            with a particular string in <file>.
 
             To exclude files from being checked, just remove the lines from the
             list. This can be done with findstr /V (on Windows) and with grep -v
@@ -310,7 +329,7 @@
                    compared as well and must match in order to return an OK.
 
                 FAILED
-                   a mismatch beweeen the calculated checksum and the checksum
+                   a mismatch between the calculated checksum and the checksum
                    in the <list>. Usually it means that the file's content has
                    been changed. If <list> contains also filesizes and/or
                    timestamps, filesizes and/or timestamps are being compared
@@ -345,12 +364,12 @@
             been printed out as a separate line, a short summary with statistics
             is printed out, because usually you don't want to miss that info
             during a verification check. This is because the verbose control
-            is set to "info,warnings,summary" if option -c is set. 
+            is set to "info,warnings,summary" if option -c is set.
             Set --verbose nosummary if you want to disable the summary.
 
-            If at least one mismatch is found during checksum verification, 
+            If at least one mismatch is found during checksum verification,
             the program returns an error code of 1.
-            If at least one error is found duing the process, the program
+            If at least one error is found during the process, the program
             returns an error code greater than 1.
             Improperly formatted lines are ignored with respect to the exit code
             unless you set --check-strict.
@@ -365,94 +384,170 @@
 
 
     --check-strict
-            When verifying integrity, if one or more input line is invalid, 
+            When verifying integrity, if one or more input line is invalid,
             exit nonzero after all warnings have been issued.
             Available since Jacksum 3.0.0
 
 
     -C <compatibility>
-    --compat <compatibilty>
-            Specifies the compatibilty behavior of Jacksum for both input format
+    --compat <compatibility>
+            Specifies the compatibility behavior of Jacksum for both input format
             and output format. Replace <compatibility> with one of the
-            predefined keywords bsd, fciv, linux, sfv, openssl in order
-            to get a predefined behavior or replace it with a file that contains
-            the properties that are required for a compatibilty file. To get
-            the properties of one of the predefined compatibility files, add
-            the option --info. Example: `jacksum -C bsd --info`
+            predefined keywords bsd or linux-tagged, fciv, linux or
+            linux-untagged, sfv, openssl, solaris-tagged or solaris-untagged in
+            order to get a predefined behavior or replace it with a file that
+            contains the properties that are required for a compatibility file.
+            To get the properties of one of the predefined compatibility files,
+            add the option --info. Example: `jacksum -C bsd --info`
             <compatibility> can be used for the hashing mode, the check mode
             and the info mode.
 
-            hash mode:
-                During normal hashing of files/messages the <compatibilty>
-                determines the acutal output format only. The algorithm
+            calculating/hashing mode:
+                During normal hashing of files/messages the <compatibility>
+                determines the actual output format only. The algorithm
                 (--algorithm), the encoding of the hash (--encoding), and the
-                format (--format) will be used ad defined in <compatibilty>.
+                format (--format) will be used as defined in <compatibility>.
                 If <compatibility> supports the algorithm to be specified by the
                 user you can set -a to get the expected output format defined
                 in <compatibility> but with the algorithm you want. For example,
-                that allows you to print sha1 hashes in the legacy sfv format.
+                that allows you to print sha3-256 hashes in the legacy sfv
+                format.
 
             verification/check mode:
                 Jacksum can not only read output that has been produced by
-                itself, it is also able to read output from other tools. For
-                being compatible with both well and not so well known tools, you
-                can specify one of the predefined build-in parsers or define
-                your own parser by providing a short property file.
+                itself, it is also able to read output produced by other tools.
+                For being compatible with both well and not so well known
+                tools, you can specify one of the predefined build-in parsers
+                or define your own parser by providing a short property file.
 
                 In check mode (if option --check has been set), the
                 <compatibility> determines the parser that is used to read the
-                the file content properly that you can with set with -c. So
-                with -C you can check against a list that was created
-                by a different application or if you have generated a list with
-                Jacksum and the -F option was in use.
+                the file content properly. You can specify the input file by
+                option -c (--check-file). With -C you can check against a list
+                that was created by a different application or if you have
+                generated a list with Jacksum and the -F option was in use.
 
                 To specify the character set of the actual input file use the
-                option --charset-check-file if the input file is not stored with
+                option --charset-check-file if the input file was not saved in
                 the character set UTF-8.
 
                 You can also write you own parser definition, save it to a text
                 file and specify the location of the file with -C.
 
             info mode:
-                In info mode (if option --info has been set), the properties
-                of the compatibility file are being printed out.
+                In info mode (if option --info has been set), all properties
+                in the compatibility file are printed out.
 
 
-            For <compatibilty> the following predefined compatibility files
+            For <compatibility> the following predefined compatibility files
             are supported:
 
-                bsd
-                    output as from the executables md5, sha1 on BSD and macOS,
-                    but works with any algorithm that is supported by Jacksum.
-                    Format is "#ALGONAME{uppercase} (#FILENAME) = #HASH{hex}"
+                linux-tagged or bsd
+                    A common lightweight plain text file format on BSD systems
+                    and GNU/Linux. The algorithm info is stored in the file
+                    (therefore it is called "tagged").
+
+                    This compatibility file can print and parse the output
+                    like that of the programs
+
+                        * md5, sha1, sha224, sha256, sha384, sha512,
+                          sha512t256, rmd16, skein256, skein512, skein1024
+                          on BSD systems
+                                            * md5sum, sha1sum, sha224sum, sha256sum, sha384sum,
+                          sha512sum, b2sum, etc. with the --tag
+                          option on Unix and GNU/Linux
+                                            * cksum on GNU/Linux with GNU Core Utilities 9.0
+                                              or later
+
+                    The compat file works with any algorithm that is supported
+                                        by Jacksum, it works even with concatenated algorithms.
+                                        If you don't specify -a, the algo defaults to sha3-256.
+
+
+                linux-untagged or linux
+                    A common lightweight plain text file format on GNU/Linux
+                    and macOS, without algorithm info in the file (untagged).
+
+                    This compatibility file can print and parse the output
+                    like that of the programs
+
+                        * md5sum, sha1sum, sha224sum, sha256sum, sha384sum,
+                          sha512sum, shasum, b2sum, etc. on Unix and GNU/Linux
+                        * cksum with the --untagged option set on GNU/Linux
+                          with the GNU Core Utilities 9.0 and later
+                        * shasum on macOS
+
+                    The compat file works with any algorithm that is supported
+                                        by Jacksum, it works even with concatenated algorithms.
                     If you don't specify -a, the algorithm defaults to sha3-256.
+
 
                 fciv
-                    File Checksum Integrity Verifier (fciv) from Microsoft;
-                    output as from the commands "FCIV -sha1" or "FCIV -md5" on
-                    Microsoft Windows, but works with any algorithm that is
-                    supported by Jacksum.
-                    Format is "#HASH{hex} #FILENAME"
-                    If you don't specify -a, the algorithm defaults to sha1.
+                    File Checksum Integrity Verifier. It is a lightweight plain
+                    text file format from Microsoft.
 
-                linux
-                    output as from executables md5sum, sha1sum, b2sum, etc. on
-                    Unix and GNU/Linux, but works with any algorithm that is
-                    supported by Jacksum.
-                    Format is "#HASH{hex}  #FILENAME"
-                    if you don't specify -a, the algorithm defaults to sha3-256. 
+                    This compatibility file can print and parse the output
+                    like that of the calls "FCIV -sha1" or "FCIV -md5" on
+                    Microsoft Windows.
+
+                    The compat file works with any algorithm that is supported
+                                        by Jacksum, it works even with concatenated algorithms.
+                    If you don't specify -a, the algorithm defaults
+                                        to sha1, because that is the strongest algorithm that
+                                        FCIV supports.
+
 
                 sfv
-                    Simple File Verification format, usually for CRC32 only,
-                    but works with any algorithm that is supported by Jacksum.
-                    Format is "#FILENAME #HASH{hex-uppercase}"
-                    If you don't specify -a, the algorithm defaults to crc32.
+                    Simple File Verification. It is a legacy, lightweight plain
+                    text file format, without algorithm info in the file.
+                    It was initially designed for crc32 only.
+
+                    The compat file works with any algorithm that is supported
+                                        by Jacksum, it works even with concatenated algorithms.
+                    If you don't specify -a, the algorithm defaults to crc32,
+                    because it is the algorithm that was used during the
+                    original design of the SFV format.
+
+
+                                solaris-tagged
+                                    A lightweight plain text file format on Solaris with
+                                    algorithm info in the file.
+
+                    This compatibility file can print and parse the output
+                    like that of the tagged call "digest -v -a <algo>" on
+                    Solaris.
+
+                    The compat file works with any algorithm that is supported
+                                        by Jacksum, it works even with concatenated algorithms.
+                    If you don't specify -a, the algorithm defaults to
+                    sha3-256.
+
+
+                solaris-untagged
+                                    A lightweight plain text file format on Solaris without
+                                    algorithm info in the file.
+
+                    This compatibility file can print and parse the output
+                    like that of the untagged call "digest -a <algo>" on
+                    Solaris.
+
+                    The compat file works with any algorithm that is supported
+                                        by Jacksum, it works even with concatenated algorithms.
+                    If you don't specify -a, the algorithm defaults to
+                    sha3-256.
+
 
                 openssl
-                    output as from the executable openssl, but works with any
-                    algorithm that is supported by Jacksum.
-                    Format is "#ALGONAME{uppercase}(#FILENAME)= #HASH{hex}"
-                    If you don't specify -a, the algorithm defaults to sha3-256.
+                                    A lightweight plain text file format used by openssl.
+
+                    This compatibility file can print and parse the output
+                    like that of the openssl program.
+
+                    The compat file works with any algorithm that is supported
+                                        by Jacksum, it works even with concatenated algorithms.
+                    If you don't specify -a, the algorithm defaults
+                                        to sha3-256.
+
 
             Available since Jacksum 3.0.0.
 
@@ -548,22 +643,22 @@
 
     --copyright
            prints out the copyrights and license information for all portions
-           of the software that Jacksum licensed.
+           of the software that Jacksum licensed. See also --license.
 
 
-    -d      
+    -d
     --dont-follow-symlinks-to-directories
             Don't follow symbolic links on directories, that means regular
             directories only. Starting with version 3, Jacksum detects file
-            system cycles (a symbolik link from a sub folder to a parent folder) 
+            system cycles (a symbolic link from a sub folder to a parent folder)
             and skips folders that could cause an endless loop while a
             recursively traversal. If you set -d, Jacksum doesn't follow any
-            symbolik links on directories.
+            symbolic links on directories.
             Available since Jacksum 1.5.0, see also -r, -f
             File system cycle detection available since Jacksum 3.0.0
 
 
-    -e <hash>  
+    -e <hash>
     --expect-hash <hash>
             A sequence for the calculation is expected. Works with a file,
             standard input or option -q. Returns OK (exit code 0)
@@ -619,7 +714,7 @@
 
     -F <format>
     --format <format>
-            With this option you can set a customizable output format if the 
+            With this option you can set a customizable output format if the
             default output format does not meet your needs.
 
             <format> can be any text. If the text contains particular tokens,
@@ -630,7 +725,7 @@
                 ________________________________________________________________
 
                 #ALGONAME                will be replaced by the name of the
-                                         algorithm
+                                         algorithm.
                 #ALGONAME{<i>}           If the character called + has been used
                                          to separate multiple algorithms by
                                          option -a, the token will be replaced
@@ -639,13 +734,15 @@
                                          use the single character called i
                                          rather than a number, it works like
                                          an automatic index. (1.7)
+                #ALGONAME{lowercase}     alias for #ALGONAME (3.0)
+                #ALGONAME{<i>,lowercase} alias for #ALGONAME{i} (3.0)
                 #ALGONAME{uppercase}     like #ALGONAME, but the name of the
                                          algorithm appears in uppercase. (3.0)
                 #ALGONAME{<i>,uppercase} like #ALGONAME{i}, but the name of the
                                          algorithm appears in uppercase. (3.0)
                 #HASH                    will be replaced by the hash, CRC or
-                                         checkum value (depends on the
-                                         options -a, -g, -G, -x, -X)
+                                         checksum value (depends on the
+                                         options -a, -E, -g, -G, -x, -X)
                 #HASH{<encoding>}        The token will be replaced with the
                                          encoded checksum. Replace <encoding>
                                          with a supported encoding. For valid
@@ -672,7 +769,7 @@
                 #LENGTH                  is an alis for #FILESIZE (3.0)
                 #SEPARATOR               will be replaced by the separator which
                                          you can specify with -s
-                #SEQUENCE                will be replaced by the hexadecimal 
+                #SEQUENCE                will be replaced by the hexadecimal
                                          representation of the sequence which
                                          you can specify with -q (3.0)
                 #SEQUENCE{<encoding>}    like #SEQUENCE, but with explicit
@@ -704,7 +801,7 @@
 
     -h [language] [word]
     --help [language] [word]
-            print help, valid codes for language is en; valid values for
+            prints the help, valid code for language is en; valid values for
             word are strings like section headers, options or algorithms.
             See section EXAMPLES for more information.
             Available since Jacksum 1.0.0
@@ -757,7 +854,7 @@
             Enables the list view.
             If option -a is set, it lists the IDs of the algorithms only.
             If option -c and --list-filter is set, it lists the filenames only
-            without the status OK, FAILD, MISSING or NEW.
+            without the status OK, FAILED, MISSING or NEW.
 
 
     --list-filter <filter>
@@ -778,7 +875,7 @@
                 good            <filter> is set to none,ok,new
                 bad             <filter> ist set to none,failed,missing
 
-            Only if the filter is set to ok or failed or both, the hashing 
+            Only if the filter is set to ok or failed or both, the hashing
             occurs. For detecting missing or new files, hashing is not required.
             Available since Jacksum 3.0.0, see also -c, and --list
 
@@ -808,7 +905,7 @@
                         one or more common space characters (a space or a
                         horizontal tab). A file name that contains space
                         characters has to be enclosed in double quotes. This is
-                        useful if Jacksum operates in Windows' shells where 
+                        useful if Jacksum operates in Windows' shells where
                         Jacksum isn't able to accept parameters resp. filenames
                         that contain unicode characters.
 
@@ -850,8 +947,8 @@
             Available since Jacksum 1.5.0, see also -F
 
 
-    -q [type:]seqence
-    --quick [type:]seqence
+    -q [type:]sequence
+    --quick [type:]sequence
             process a sequence quickly and quit the program. The type can be
             used to specify the type of the sequence (text, formatted text,
             binary, hexadecimal or decimal). If type is not set, the sequence is
@@ -897,7 +994,7 @@
                     set of the platform used to represent the sequence seq.
                     For unformatted text, the \n is not interpreted as one
                     character (Newline), but rather as two separate characters
-                    (backslash and "n"). Accordingly, the sequence above 
+                    (backslash and "n"). Accordingly, the sequence above
                     represents an input of 8 bytes and not 7 bytes.
 
                 Text, formatted:
@@ -985,7 +1082,7 @@
             have elapsed since midnight (UTC), 1 January 1970).
             Available since Jacksum 3.0.0
 
-            If form has been set to "iso8601", timestamps are being formated
+            If form has been set to "iso8601", timestamps are being formatted
             by "yyyy-MM-dd'T'HH:mm:ss.SSSXXX" in order to be compatible with
             ISO 8601.
 
@@ -998,7 +1095,7 @@
 
     -8
     --utf8
-            sets the UTF-8 charset for both stdout stream and stderr stream. 
+            sets the UTF-8 charset for both stdout stream and stderr stream.
             It is actually a shortcut for
 
             --charset-stdout UTF-8
@@ -1034,11 +1131,11 @@
             Starting with Jacksum 3.0.0 the file encoding is UTF-8
 
 
-    -v      
-    --version    
+    -v
+    --version
             Prints the product name and version and exits the program.
             Option is available since Jacksum 1.2.0
-            Additional information about the copyright and license will be 
+            Additional information about the copyright and license will be
             printed out if verbose info output is requested.
             Examples: "jacksum -v --verbose info" or "jacksum --info"
             Available since Jacksum 3.0.0
@@ -1072,7 +1169,7 @@
             If you set option --version , <control set> ist set to none.
             If you set option --info, <control set> is set to default again.
             Available since Jacksum 1.6.0
-            The keywoards all and none are available since Jacksum 3.0.0
+            The keywords all and none are available since Jacksum 3.0.0
 
 
     -x
@@ -1081,14 +1178,14 @@
             Available since Jacksum 1.1.0, see also -E
 
 
-    -X            
+    -X
     --hex-uppercase
             uppercase hex output for the checksum, it is an alias for -E hexup
             Available since Jacksum 1.1.0, see also -E
 
 
     -
-            a single dash is used to signify that Jacksum should read from 
+            a single dash is used to signify that Jacksum should read from
             standard input (stdin). Bytes are read from the standard input in
             binary mode. The filename is set to "<stdin>". Example:
             jacksum - < your.iso
@@ -1110,7 +1207,7 @@
     The following algorithms are supported:
 
     adler32, adler-32
-            algorithm:  
+            algorithm:
                 Adler-32
             length:
                 32 bits
@@ -1132,7 +1229,7 @@
                 - Angstrom:        -
                 - BeOS:            -
                 - CentOS:          -
-                - DragonFly BSD:   - 
+                - DragonFly BSD:   -
                 - eComStation:     -
                 - FreeBSD:         -
                 - FreeDOS:         -
@@ -1143,8 +1240,7 @@
                 - IBM AIX:         -
                 - Java:            java.util.zip.Adler32
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -1179,7 +1275,7 @@
             website:
                 https://131002.net/blake/
 
-            comment:     
+            comment:
                 BLAKE is one of the five hash functions that make it in the
                 final round of the NIST SHA-3 competition. This is the
                 implementation of the submission to the third and final round
@@ -1211,6 +1307,9 @@
             comment:
                 BLAKE2b is the successor of BLAKE-512.
 
+                Use -C tagged or -F "BLAKE2b (#FILENAME) = #DIGEST" to get the
+                "cksum -a blake2b" output format from the GNU Core Utilities 9.0.
+
             compatibility:
                 - 7z:              -
                 - Azure Cloud Shell (Common Base Linux 10):
@@ -1223,14 +1322,17 @@
                 - FreeDOS:         -
                 - GNU/Hurd (GNU Coreutils 8.26+ 11/2016):
                                    /usr/bin/b2sum [-l <w>]
+                - GNU/Hurd (GNU Coreutils 9.0+ 09/2021):
+                                   /usr/bin/cksum -a blake2b [-l <w>]
                 - GNU/Linux (GNU Coreutils 8.26+ 11/2016):
                                    /usr/bin/b2sum [-l <w>]
+                - GNU/Linux (GNU Coreutils 9.0+ 09/2021):
+                                   /usr/bin/cksum -a blake2b [-l <w>]
                 - HP-UX:           -
                 - IBM AIX:         -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -1281,8 +1383,7 @@
                 - IBM AIX:         -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -1318,7 +1419,7 @@
 
             comment:
                 BLAKE3 is a single algorithm, in contrast to BLAKE and BLAKE2,
-                which are algorithm families with multiple variants. 
+                which are algorithm families with multiple variants.
 
             compatibility:
                 - 7z:              -
@@ -1334,8 +1435,7 @@
                 - IBM AIX:         -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -1386,15 +1486,18 @@
                 - FreeBSD:         /usr/bin/cksum
                 - FreeDOS:         -
                 - GNU/Hurd:        /usr/bin/cksum
+                - GNU/Hurd (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a crc
                 - GNU/Linux:       /usr/bin/cksum
+                - GNU/Linux (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a crc
                 - Haiku:           /bin/cksum
                 - HP-UX:           /usr/bin/cksum
                                    /usr/bin/sum -p
                 - IBM AIX:         /usr/bin/cksum
                 - Java:            -
                 - Kali Linux:      /usr/bin/cksum
-                - Mac OS X:        /usr/bin/cksum
-                - macOS 10.12+:    /usr/bin/cksum
+                - macOS:           /usr/bin/cksum
                 - Minix 3.2.1+:    /usr/bin/cksum
                 - MS-DOS:          -
                 - NetBSD:          /usr/bin/cksum
@@ -1448,8 +1551,7 @@
                 - IBM AIX:         -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix 3.2.0:     /usr/bin/cksum
                 - Minix 3.2.1+:    -
                 - MS-DOS:          -
@@ -1490,11 +1592,17 @@
                     poly
                         the polynomial, specify as hex. The top bit of the poly
                         should be omitted. For example, if the poly is 10110,
-                        you should specify 06. An important aspect of this
+                        you should specify 6. An important aspect of this
                         parameter is that it represents the unreflected poly;
                         the bottom bit of this parameter is always the LSB of
                         the divisor during the division regardless of whether
                         the algorithm being modelled is reflected.
+                        In other words, for the normal representation of the
+                        generator polynomial the most significant bit (=x^n)
+                        of the generator polynomial is left out in the
+                        hexadecimal representation (as it's always 1). The
+                        hexadecimal polynomial contains only the coefficients
+                        x^(n-1) ... x^0.
 
                     init
                         this parameter specifies the initial value of the
@@ -1643,8 +1751,7 @@
                 - IBM AIX:         -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix 1.3+:      /usr/bin/crc
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -1711,8 +1818,7 @@
                 - HP-UX:           -
                 - Java:            java.util.zip.CRC32
                 - Kali Linux:      -
-                - Mac OS X:        /usr/bin/cksum -o 3
-                - macOS 10.12+:    /usr/bin/cksum -o 3
+                - macOS:           /usr/bin/cksum -o 3
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -1732,7 +1838,7 @@
             implementation:
                 java.util.zip.CRC32 as provided by the JDK or
                 net.jacksum.algorithms.crcs.FCS32 (if option -A is set) which
-                basically is an optimized version of 
+                basically is an optimized version of
                 crc:32,04C11DB7,FFFFFFFF,true,true,FFFFFFFF
 
 
@@ -1754,7 +1860,7 @@
                 The default encoding is decimal.
 
             compatibility:
-                - 7z:              -
+                - 7z:               -
                 - Angstrom:         -
                 - BeOS:             -
                 - CentOS:           -
@@ -1767,8 +1873,7 @@
                 - HP-UX:            -
                 - Java:             -
                 - Kali Linux:       -
-                - Mac OS X:         -
-                - macOS 10.12+:     -
+                - macOS:            -
                 - Minix:            -
                 - MS-DOS:           -
                 - NetBSD:           -
@@ -1851,8 +1956,7 @@
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -1873,9 +1977,9 @@
                 using reflected bytes for the output
 
 
-    crc32_ubi, crc-32_ubi, ubicrc32
+    crc32_ubi, crc-32_ubi, ubicrc32, crc32_jamcrc, crc-32_jamcrc
             algorithm:
-                CRC-32 (UBICRC32)
+                CRC-32 (UBICRC32 and JAMCRC)
             length:
                 32 bits
             type:
@@ -1885,8 +1989,8 @@
                 ubicrc32 is part of the Memory Technology Device Utilities for
                 Linux (mtd-utils). UBI (Latin: "where?") stands for "Unsorted
                 Block Images". The default encoding is decimal. Specify -E hex
-                in order to get the hex output that the ubicrc32
-                tool produces.
+                in order to get the hex output that the ubicrc32 tool
+                produces. This algorithm is also known as JAMCRC.
 
             compatibility:
                 - 7z:              -
@@ -1903,8 +2007,7 @@
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      /usr/bin/ubicrc32
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -1971,7 +2074,7 @@
 
     crc64_go-iso, crc-64_go-iso
             algorithm:
-                CRC-64 (programming langugae GO, const ISO)
+                CRC-64 (programming language GO, const ISO)
             length:
                 64 Bits
             type:
@@ -1984,6 +2087,8 @@
                 The poly is defined in ISO 3309, but for the algorithm in GO,
                 only the polynomial is used from the ISO 3309. The crc
                 parameters init, refin, refout, and xorOut are different.
+                Note that the Go API documentation uses the reversed
+                representation of the poly for the const.ISO.
 
             since:
                 Jacksum 3.0.0
@@ -2006,9 +2111,11 @@
                 Also used in the crc64 package from the programming language GO,
                 const ECMA See also https://golang.org/pkg/hash/crc64/
 
-                The poly is defined in ISO 3309, but for the algorithm in GO,
-                only the polynomial is used from the ISO 3309. The crc
+                The poly is defined in the standard ECMA-182, but for the
+                algorithm in GO, only the polynomial is used from ECMA. The crc
                 parameters init, refin, refout, and xorOut are different.
+                Note that the Go API documentation uses the reversed
+                representation of the poly for the const.ECMA.
 
             compatibility:
                 - 7z:              7z h -scrccrc64
@@ -2025,8 +2132,7 @@
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -2065,7 +2171,7 @@
                 In response to the SHA-1 vulnerability that was announced in
                 Feb. 2005, NIST held a Cryptographic Hash Workshop on
                 Oct. 31-Nov. 1, 2005 to solicit public input on its
-                cryptographic hash function policy and standards. DHA-256 was 
+                cryptographic hash function policy and standards. DHA-256 was
                 presented on Nov 1, 2005 by south korean scientists at this
                 first NIST Hash Workshop. The NIST conducted also a second
                 workshop. However, NIST did not select an algorithm immediately,
@@ -2090,7 +2196,7 @@
                 2008
             broken:
                 no
-            wbesite:
+            website:
                 https://crypto.orange-labs.fr/ECHO/
 
             comment:
@@ -2165,7 +2271,7 @@
             comment:
                 published 1982 by John G. Fletcher (1934-2012). The binary
                 transmitted message is divided into sections of length K, for
-                Fletcher-16 is K=8, so Fletcher-16 independent of the
+                Fletcher-16 is K=8, so Fletcher-16 is independent of the
                 endianness, i. e. independent from the byte order of the input
                 stream to of the executed hardware. The modulus of the
                 calculation is M and M is in this implementation set to
@@ -2234,8 +2340,7 @@
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -2257,7 +2362,7 @@
     fnv-1a_<w>
             algorithm:
                 FNV-1a
-            length: 
+            length:
                 32, 64, 128, 256, 512 or 1024 bits
             type:
                 non-cryptographic hash function
@@ -2286,8 +2391,7 @@
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -2298,7 +2402,6 @@
                 - Plan 9:          -
                 - Solaris:         -
                 - Windows:         -
-                - OpenSSL:         -
 
             since:
                 Jacksum 3.0.0
@@ -2317,11 +2420,11 @@
                 11/2005
             broken:
                 yes
-            webseite:
+            website:
                 http://www.nist.gov/hash-function (archived)
                 http://www.csrc.nist.gov/pki/HashWorkshop/2005/Nov1_Presentations/Sung_FORK-256.pdf
                 http://dx.doi.org/10.1007/11799313_13
-    \
+
             comment:
                 In response to the SHA-1 vulnerability that was announced in
                 Feb. 2005, NIST held a Cryptographic Hash Workshop on
@@ -2335,7 +2438,7 @@
                 published and in response the authors improved FORK-256 under the
                 name "New FORK-256". But also this one was discovered to be broken
                 in 2007.
-    \
+
             since:
                 Jacksum 3.0.0
             implementation:
@@ -2374,7 +2477,7 @@
                 fr.cryptohash.Fugue<w>
 
 
-    gost[:init] 
+    gost[:init]
             algorithm:
                 GOST R 34.11-94
             length:
@@ -2393,7 +2496,7 @@
                 Published in 1994 as the Soviet Standard GOST R-34.11-94.
                 The default encoding is hexadecimal.
                 The hash function is based on the GOST block cipher
-                GOST 28147-89. If you don't specify init or if you set initto
+                GOST 28147-89. If you don't specify init or if you set init to
                 "default" it will initialize the underlying cipher with the
                 default S-boxes as also described in RFC 5831 (March 2010).
                 If you set init to "crypto-pro" it will initialize the cipher
@@ -2417,8 +2520,7 @@
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        openssl dgst -md_gost94
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -2438,7 +2540,7 @@
                 org.bouncycastle.crypto.digests.GOST3411Digest
 
 
-    groestl<w>, groestl-<w> 
+    groestl<w>, groestl-<w>
             algorithm:
                 Groestl
             length:
@@ -2465,7 +2567,7 @@
 
 
     has160, has-160
-            algoritm:
+            algorithm:
                 HAS-160
             length:
                 160 bits
@@ -2496,7 +2598,7 @@
                 cryptographic hash function
             published:
                 1992
-            broken:      
+            broken:
                 2004, but 128 bits only,
                 see https://eprint.iacr.org/2004/199.pdf
 
@@ -2522,8 +2624,7 @@
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - PHP:             hash("haval<w>,<r>", $input);
                 - MS-DOS:          -
@@ -2553,7 +2654,7 @@
                 01/2011
             broken:
                 no
-            wbesite:
+            website:
                 https://www3.ntu.edu.sg/home/wuhj/research/jh/
 
             comment:
@@ -2599,8 +2700,7 @@
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - PHP 5.4.0+:      hash("joaat", $input);
                 - MS-DOS:          -
@@ -2658,8 +2758,7 @@
                 - Kali Linux:      -
                 - KeccakSum:       KeccakSum --k12 --hex --outputbits 256
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -2718,8 +2817,7 @@
                 - Kali Linux:      -
                 - KeccakSum:       -
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -2757,9 +2855,38 @@
                 Keccak (pronounced like "ketchak") was designed by Guido
                 Bertoni, Joan Daemen, Michael Peeters, and Gilles Van Assche.
                 Keccak is based on earlier hash function designs PANAMA and
-                RadioGatún.
+                RadioGatÃºn.
                 On October 2, 2012, Keccak was selected as the winner of the
                 NIST hash function competition.
+
+            compatibility:
+                - 7z:              -
+                - Angstrom:        -
+                - BeOS:            -
+                - CentOS:          -
+                - FreeBSD 10.4+:   -
+                - FreeDOS:         -
+                - GNU/Linux:       -
+                - gpg:             -
+                - HP-UX:           -
+                - IBM AIX:         -
+                - Java 9+:         -
+                - Kali Linux:      -
+                - KeccakSum:       KeccakSum --sha3-<w> --no-suffix --outputbits <w> --hex
+                - LibreSSL:        -
+                - macOS:           -
+                - Minix:           -
+                - MS-DOS:          -
+                - NetBSD:          -
+                - NextStep:        -
+                - OpenSSL 1.1.1+:  -
+                - PHP 7.1+:        -
+                - Plan 9:          -
+                - PowerShell:      -
+                - Python:          -
+                - Solaris:         -
+                - Ubuntu:          -
+                - Windows:         -
 
             since:
                 Jacksum 3.0.0
@@ -2777,7 +2904,7 @@
                 2015
             broken:
                 no
-            standard: 
+            standard:
                 DSTU 7564:2014
 
             comment:
@@ -2881,8 +3008,7 @@
                                    MessageDigest.getInstance("MD2");
                 - Kali Linux:      -
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix 3.2.1+:    /usr/bin/md2
                                    /usr/bin/sum -a md2
                                    /usr/bin/cksum -a md2
@@ -2942,8 +3068,7 @@
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        openssl dgst -md4
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix 3.2.1+:    /usr/bin/md4
                                    /usr/bin/sum -a md4
                                    /usr/bin/cksum -a md4
@@ -2984,8 +3109,11 @@
                 The MD5 message digest algorithm was designed by Ronald Rivest
                 in 1991, and it is defined in RFC 1321.
                 The default encoding is hexadecimal.
-                Use -F "(#FILENAME) = #DIGEST" to get the Solaris format.
-                Use -F "MD5(#FILENAME) = #DIGEST" to get the openssl format.
+                Use -C solaris-untagged or -C solaris-tagged to print the
+                Solaris digest style variants.
+                Use -C openssl to print the openssl style.
+                Use -C tagged to print the "cksum -a md5" style from
+                the GNU Core Utilities 9.0.
 
             compatibility:
                 - 7z:              -
@@ -2999,7 +3127,11 @@
                 - FreeBSD:         /sbin/md5
                 - FreeDOS:         \FDOS\BIN\MD5SUM [/M=md5]
                 - GNU/Hurd:        /usr/bin/md5sum
+                - GNU/Hurd (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a md5
                 - GNU/Linux:       /usr/bin/md5sum
+                - GNU/Linux (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a md5
                 - gpg:             -
                 - Haiku:           /bin/md5sum
                 - HP-UX:           -
@@ -3007,8 +3139,7 @@
                                    MessageDigest.getInstance("MD5");
                 - Kali Linux:      /usr/bin/md5sum
                 - LibreSSL:        openssl dgst -md5
-                - Mac OS X:        /usr/bin/md5
-                - macOS 10.12+:    /usr/bin/md5
+                - macOS:           /usr/bin/md5
                 - Minix 3.2.1+:    /usr/bin/md5
                                    /usr/bin/sum -a md5
                                    /usr/bin/cksum -a md5
@@ -3055,7 +3186,7 @@
             comment:
                 The MDC2 (Modification Detection Code 2) algorithm is specified
                 in the ANSI X9.31 and ISO/IEC 10118-2 standards. It works in
-                conjunction with a block clipher (DES). OpenSSL can be
+                conjunction with a block cipher (DES). OpenSSL can be
                 configured to support MDC2. MDC2 is also used by the HBCI
                 (Home Banking Computer Interface). The U.S. Patent 4,908,861
                 submitted by IBM, expired on August 28, 2007. The default
@@ -3077,8 +3208,7 @@
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -3132,7 +3262,7 @@
                 (USA) and presented in the paper "Fast Hashing and Stream
                 Encryption with PANAMA" on the 5th Fast Software Encryption
                 (FSE) conference at Paris, France in 1998.
-                RadioGatún is the successor of PANAMA.
+                RadioGatÃºn is the successor of PANAMA.
 
             since:
                 Jacksum 3.0.0
@@ -3163,7 +3293,7 @@
                 bits are implemented actually.
                 The <wordlen> is optional, so radiogatun or radiogatun:64
                 selects the RadioGatun[64] algorithm with 64-bit words.
-                Keccak is the successor of RadioGatún.
+                Keccak is the successor of RadioGatÃºn.
 
             since:
                 Jacksum 3.0.0
@@ -3219,8 +3349,7 @@
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -3273,8 +3402,7 @@
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        openssl dgst -ripemd160
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix 3.2.1+:    /usr/bin/rmd160
                                    /usr/bin/sum -a rmd160
                                    /usr/bin/cksum -a rmd160
@@ -3307,7 +3435,7 @@
                 256 bits
             type:
                 cryptographic hash function
-            published: 
+            published:
                 1996
             broken:
                 no
@@ -3330,8 +3458,7 @@
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -3380,8 +3507,7 @@
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -3437,8 +3563,7 @@
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        openssl dgst -sha
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -3476,8 +3601,11 @@
                 Institute for Standards and Technology's Federal Information
                 Processing Standard (NIST FIPS 180-1).
                 The default encoding is hexadecimal.
-                Use -F "(#FILENAME) = #DIGEST" to get the Solaris format.
-                Use -F "SHA1(#FILENAME) = #DIGEST" to get the openssl format.
+                Use -C solaris-tagged or -C solaris-untagged to print the
+                Solaris digest style variants.
+                Use -C openssl to print the openssl style.
+                Use -C tagged to print the "cksum -a sha1" style from
+                the GNU Core Utilities 9.0.
                 The alias called dss1 (Digital Subscriber Signalling System
                 No. 1) is used by OpenSSL.
 
@@ -3495,9 +3623,13 @@
                 - FreeDOS:         \FDOS\BIN\MD5SUM /M=sha
                 - GNU/Hurd:        /usr/bin/sha1sum
                                    /usr/bin/shasum [-a 1]
+                - GNU/Hurd (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sha1
                 - GNU/Linux:       /usr/bin/sha1sum
                                    /usr/bin/shasum [-a 1]
                                    (not available on every Linux)
+                - GNU/Linux (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sha1
                 - gpg:             gpg --print-md sha1
                 - Haiku:           /bin/sha1sum
                 - HP-UX:           -
@@ -3560,6 +3692,8 @@
                 SHA-224 is based on SHA-256, but it uses a different initial
                 value and the final hash is truncated to 224 bits.
                 The default encoding is hexadecimal.
+                Use -C tagged or -F "SHA224 (#FILENAME) = #DIGEST" to get the
+                "cksum -a sha224" output format from the GNU Core Utilities 9.0.
 
             compatibility:
                 - 7z:              -
@@ -3574,10 +3708,14 @@
                 - FreeDOS:         -
                 - GNU/Hurd:        /usr/bin/sha224sum
                                    /usr/bin/shasum -a 224
+                - GNU/Hurd (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sha224
                 - GNU/Linux:       /usr/bin/sha224sum
                                    (not available on every Linux)
                                    /usr/bin/shasum -a 224
                                    (not available on every Linux)
+                - GNU/Linux (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sha224
                 - gpg:             gpg --print-md sha224
                 - HP-UX:           -
                 - Java:            -
@@ -3626,7 +3764,11 @@
                 Processing Standard (NIST FIPS 180-2). SHA-256 can be optionally
                 used by the file system called ZFS.
                 The default encoding is hexadecimal.
-                Use -F "(#FILENAME) = #DIGEST" to get the Solaris format.
+                Use -C solaris-tagged or -C solaris-untagged to print the
+                Solaris digest style variants.
+                Use -C openssl to print the openssl style.
+                Use -C tagged to print the "cksum -a sha256" style from
+                the GNU Core Utilities 9.0.
 
             compatibility:
                 - 7z:              7z h -scrcsha256
@@ -3641,16 +3783,20 @@
                 - FreeDOS:         -
                 - GNU/Hurd:        /usr/bin/sha256sum
                                    /usr/bin/shasum -a 256
+                - GNU/Hurd (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sha256
                 - GNU/Linux:       /usr/bin/sha256sum
                                    (not available on every Linux)
                                    /usr/bin/shasum -a 256
                                    (not available on every Linux)
+                - GNU/Linux (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sha256
                 - gpg:             gpg --print-md sha256
                 - HP-UX:           -
                 - Java:            java.security.MessageDigest.
                                    MessageDigest.getInstance("SHA-256");
                 - Kali Linux:      /usr/bin/sha256sum
-                                   /usr/bin/shasum -a 256                                               
+                                   /usr/bin/shasum -a 256
                 - LibreSSL:        openssl dgst -sha256
                 - Mac OS X:        -
                 - macOS 10.12+:    /usr/bin/shasum -a 256
@@ -3698,7 +3844,11 @@
                 Institute for Standards and Technology's Federal Information
                 Processing Standard (NIST FIPS 180-2).
                 The default encoding is hexadecimal.
-                Use -F "(#FILENAME) = #DIGEST" to get the Solaris format.
+                Use -C solaris-tagged or -C solaris-untagged to print the
+                Solaris digest style variants.
+                Use -C openssl to print the openssl style.
+                Use -C tagged to print the "cksum -a sha384" style from
+                the GNU Core Utilities 9.0.
 
             compatibility:
                 - 7z:              -
@@ -3713,10 +3863,14 @@
                 - FreeDOS:         -
                 - GNU/Hurd:        /usr/bin/sha384sum
                                    /usr/bin/shasum -a 384
+                - GNU/Hurd (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sha384
                 - GNU/Linux:       /usr/bin/sha384sum
                                    (not available on every Linux)
                                    /usr/bin/shasum -a 384
                                    (not available on every Linux)
+                - GNU/Linux (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sha384
                 - gpg:             gpg --print-md sha384
                 - HP-UX:           -
                 - Java:            java.security.MessageDigest.
@@ -3768,9 +3922,13 @@
             comment:
                 the Secure Hash Algorithm, as defined 2001 in the National
                 Institute for Standards and Technology's Federal Information
-                Processing Standard (NIST FIPS 180-2).                               
+                Processing Standard (NIST FIPS 180-2).
                 The default encoding is hexadecimal.
-                Use -F "(#FILENAME) = #DIGEST" to get the Solaris format.
+                Use -C solaris-tagged or -C solaris-untagged to print the
+                Solaris digest style variants.
+                Use -C openssl to print the openssl style.
+                Use -C tagged to print the "cksum -a sha512" style from
+                the GNU Core Utilities 9.0.
 
             compatibility:
                 - 7z:              -
@@ -3785,10 +3943,14 @@
                 - FreeDOS:         -
                 - GNU/Hurd:        /usr/bin/sha512sum
                                    /usr/bin/shasum -a 512
+                - GNU/Hurd (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sha512
                 - GNU/Linux:       /usr/bin/sha512sum
                                    (not available on every Linux)
                                    /usr/bin/shasum -a 512
                                    (not available on every Linux)
+                - GNU/Linux (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sha512
                 - gpg:             gpg --print-md sha512
                 - HP-UX:           -
                 - Java:            java.security.MessageDigest.
@@ -3823,9 +3985,9 @@
                 used if you have specified option -A.
 
 
-    sha512/224, sha-512/224
+    sha512/224, sha-512/224, sha512t224
             algorithm:
-                SHA-512/224   
+                SHA-512/224
             length:
                 224 bits
             type:
@@ -3871,7 +4033,7 @@
                 - Plan 9:          -
                 - PowerShell:      -
                 - Python:          -
-                - Solaris 11.4+:   /usr/bin/digest -a 512_t -t 224   
+                - Solaris 11.4+:   /usr/bin/digest -a 512_t -t 224
                 - Ubuntu:          /usr/bin/shasum -a 512224
                 - Windows:         -
 
@@ -3881,7 +4043,7 @@
                 org.bouncycastle.crytpo.digests.SHA512tDigest
 
 
-    sha512/256, sha-512/256
+    sha512/256, sha-512/256, sha512t256
             algorithm:
                 SHA-512/256
             length:
@@ -3944,7 +4106,7 @@
             length:
                 224 bits
             type:
-                cryptographic hash function                  
+                cryptographic hash function
             published:
                 08/2015
             broken:
@@ -3978,9 +4140,9 @@
                 - Java 9+:         java.security.MessageDigest.
                                    MessageDigest.getInstance("SHA3-224");
                 - Kali Linux:      -
+                - KeccakSum:       KeccakSum --sha3-224
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -4023,7 +4185,7 @@
                 the winner. However, in 2014 NIST made slight changes to the
                 Keccak proposal, and published FIPS 202. FIPS specifies
                 the new SHA-3 family of permutation-based hash functions that
-                were published as a stardard on August 5, 2015. Note that only
+                were published as a standard on August 5, 2015. Note that only
                 the four fixed-length SHA-3 algorithms are NIST approved hash
                 algorithms: SHA3-224, SHA3-256, SHA3-384, and SHA3-512.
 
@@ -4042,9 +4204,9 @@
                 - Java 9+:         java.security.MessageDigest.
                                    MessageDigest.getInstance("SHA3-256");
                 - Kali Linux:      -
+                - KeccakSum:       KeccakSum --sha3-256
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -4087,7 +4249,7 @@
                 announced as the winner. However, in 2014 NIST made slight
                 changes to the Keccak proposal, and published FIPS 202. FIPS
                 specifies the new SHA-3 family of permutation-based hash
-                functions that were published as a stardard on August 5, 2015.
+                functions that were published as a standard on August 5, 2015.
                 Note that only the four fixed-length SHA-3 algorithms are NIST
                 approved hash algorithms: SHA3-224, SHA3-256, SHA3-384,
                 and SHA3-512.
@@ -4107,9 +4269,9 @@
                 - Java 9+:         java.security.MessageDigest.
                                    MessageDigest.getInstance("SHA3-384");
                 - Kali Linux:      -
+                - KeccakSum:       KeccakSum --sha3-384
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NextStep:        -
@@ -4152,7 +4314,7 @@
                 the winner. However, in 2014 NIST made slight changes to the
                 Keccak proposal, and published FIPS 202. FIPS specifies
                 the new SHA-3 family of permutation-based hash functions that
-                were published as a stardard on August 5, 2015. Note that only
+                were published as a standard on August 5, 2015. Note that only
                 the four fixed-length SHA-3 algorithms are NIST approved
                 hash algorithms: SHA3-224, SHA3-256, SHA3-384, and SHA3-512.
 
@@ -4171,9 +4333,9 @@
                 - Java 9+:         java.security.MessageDigest.
                                    MessageDigest.getInstance("SHA3-512");
                 - Kali Linux:      -
+                - KeccakSum:       KeccakSum --sha3-512
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -4218,9 +4380,9 @@
                 In addition to the four fixed-length hash functions, FIPS 202
                 also defines two "eXtendable Output Functions (XOF)",
                 SHAKE128 and SHAKE256.
-                An XOF is a powerful new kind of cryptographic primitive that 
-                offers the flexibility to produce outputs with any desired 
-                length. 
+                An XOF is a powerful new kind of cryptographic primitive that
+                offers the flexibility to produce outputs with any desired
+                length.
                 The suffixes "128" and "256" indicate the security strengths
                 that these two XOFs can generally support, in contrast to the
                 suffixes for the fixed-length-hash functions, which indicate
@@ -4248,11 +4410,11 @@
                 - HP-UX:           -
                 - IBM AIX:         -
                 - Java 9+:         -
-                - KeccakSum:       KeccakSum --shake128 --hex --outputbits 256
+                - KeccakSum:       KeccakSum --hex --outputbits 256
+                                   KeccakSum --shake128 --hex --outputbits 256
                 - Kali Linux:      -
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -4295,9 +4457,9 @@
                 In addition to the four fixed-length hash functions, FIPS 202
                 also defines two "eXtendable Output Functions (XOF)",
                 SHAKE128 and SHAKE256.
-                An XOF is a powerful new kind of cryptographic primitive that 
-                offers the flexibility to produce outputs with any desired 
-                length. 
+                An XOF is a powerful new kind of cryptographic primitive that
+                offers the flexibility to produce outputs with any desired
+                length.
                 The suffixes "128" and "256" indicate the security strengths
                 that these two XOFs can generally support, in contrast to the
                 suffixes for the fixed-length-hash functions, which indicate
@@ -4328,8 +4490,7 @@
                 - Kali Linux:      -
                 - KeccakSum:       KeccakSum --shake256 --hex --outputbits 512
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -4349,7 +4510,7 @@
                 org.bouncycastle.crypto.digests.SHAKEDigest
 
 
-    skein-256, skein-256-<w>
+    skein-256, skein-256-<w>, skein256
             algorithm:
                 Skein-256
             length:
@@ -4368,7 +4529,7 @@
 
             comment:
                 Skein is a cryptographic hash function and one of the five
-                finalists in the NIST hash function competition. 
+                finalists in the NIST hash function competition.
                 The name Skein refers to how the Skein function intertwines the
                 input, similar to a skein of yarn. Skein was created by
                 Bruce Schneier, Niels Ferguson, Stefan Lucks, Doug Whiting,
@@ -4394,8 +4555,7 @@
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -4414,7 +4574,7 @@
                 org.bouncycastle.crypto.digests.SkeinDigest
 
 
-    skein-512, skein-512-<w>
+    skein-512, skein-512-<w>, skein512
             algorithm:
                 Skein-512
             length:
@@ -4433,7 +4593,7 @@
 
             comment:
                 Skein is a cryptographic hash function and one of the five
-                finalists in the NIST hash function competition. 
+                finalists in the NIST hash function competition.
                 The name Skein refers to how the Skein function intertwines the
                 input, similar to a skein of yarn. Skein was created by
                 Bruce Schneier, Niels Ferguson, Stefan Lucks, Doug Whiting,
@@ -4459,8 +4619,7 @@
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -4479,7 +4638,7 @@
                 org.bouncycastle.crypto.digests.SkeinDigest
 
 
-    skein-1024, skein-1024-<w>
+    skein-1024, skein-1024-<w>, skein1024
             algorithm:
                 Skein-1024
             length:
@@ -4524,8 +4683,7 @@
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -4563,7 +4721,7 @@
 
             comment:
                 Streebogis a cryptographic hash function defined in the Russian
-                national standard GOST R 34.11-2012. It was co-developed by the 
+                national standard GOST R 34.11-2012. It was co-developed by the
                 FSB (Federalnaja Sluschba Besopasnosti), the Federal Security
                 Service of the Russian Federation to replace the obsolete GOST
                 hash function defined in the old standard GOST R 34.11-94, and
@@ -4584,8 +4742,7 @@
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        openssl dgst -strebog256
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -4623,11 +4780,11 @@
 
             comment:
                 Streebogis a cryptographic hash function defined in the Russian
-                national standard GOST R 34.11-2012. It was co-developed by the 
+                national standard GOST R 34.11-2012. It was co-developed by the
                 FSB (Federalnaja Sluschba Besopasnosti), the Federal Security
                 Service of the Russian Federation to replace the obsolete GOST
                 hash function defined in the old standard GOST R 34.11-94, and
-                as an asymmetric reply to SHA-3 competition by the US NIST.´
+                as an asymmetric reply to SHA-3 competition by the US NIST.Â´
 
             compatibility:
                 - 7z:              -
@@ -4644,8 +4801,7 @@
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        openssl dgst -strebog512
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -4679,7 +4835,10 @@
             comment:
                 SM3 is a cryptographic hash function used in the "Chinese
                 National Standard". It was published by the State Cryptography
-                Administration on Deceber 17, 2010 as GM/T 0004-2012.
+                Administration on December 17, 2010 as GM/T 0004-2012.
+
+                Use -C tagged or -F "SM3 (#FILENAME) = #DIGEST" to get the
+                "cksum -a sm3" output format from the GNU Core Utilities 9.0.
 
             compatibility:
                 - 7z:              -
@@ -4689,15 +4848,16 @@
                 - DragonFly BSD:   -
                 - FreeBSD 11.1+:   -
                 - FreeDOS:         -
-                - GNU/Hurd:        -
-                - GNU/Linux:       -
+                - GNU/Hurd (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sm3
+                - GNU/Linux (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sm3
                 - gpg:             -
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -4760,13 +4920,15 @@
                                    /usr/bin/cksum -o 1
                 - FreeDOS:         -
                 - GNU/Hurd:        /usr/bin/sum [-r]
+                - GNU/Hurd (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a bsd
                 - GNU/Linux:       /usr/bin/sum [-r]
+                - GNU/Linux (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a bsd
                 - Haiku:           /bin/sum [-r]
                 - HP-UX:           /usr/bin/sum -r
                 - IBM AIX:         /usr/bin/sum [-r]
                 - Kali Linux:      /usr/bin/sum [-r]
-                - Mac OS X:        /usr/bin/sum
-                                   /usr/bin/cksum -o 1
                 - macOS:           /usr/bin/sum
                                    /usr/bin/cksum -o 1
                 - Minix:           -
@@ -4818,7 +4980,6 @@
                 - HP-UX:           -
                 - IBM AIX:         -
                 - Kali Linux:      -
-                - Mac OS X:        -
                 - macOS:           -
                 - Minix:           /usr/bin/sum
                 - MS-DOS:          -
@@ -4865,7 +5026,6 @@
                 - HP-UX:           -
                 - IBM AIX:         -
                 - Kali Linux:      -
-                - Mac OS X:        -
                 - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
@@ -4890,7 +5050,7 @@
             type:
                 checksum
             published:
-                1985                  
+                1985
 
             comment:
                 output format is exactly like the native program sum
@@ -4907,12 +5067,15 @@
                 - FreeBSD:         /usr/bin/cksum -o 2
                 - FreeDOS:         -
                 - GNU/Hurd:        /usr/bin/sum -s
+                - GNU/Hurd (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sysv
                 - GNU/Linux:       /usr/bin/sum -s
+                - GNU/Linux (with GNU Core Utilities 9.0):
+                                   /usr/bin/cksum -a sysv
                 - Haiku:           /bin/sum -s
                 - HP-UX:           /usr/bin/sum
                 - Kali Linux:      /usr/bin/sum -s
-                - Mac OS X:        /usr/bin/cksum -o 2
-                - macOS 10.12+:    /usr/bin/cksum -o 2
+                - macOS:           /usr/bin/cksum -o 2
                 - Minix 3.2.1+:    /usr/bin/sum -a old2
                                    /usr/bin/sum -o 2
                                    /usr/bin/cksum -a old2
@@ -4972,8 +5135,7 @@
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -5022,8 +5184,7 @@
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -5072,8 +5233,7 @@
                 - HP-UX:           -
                 - Java:            -
                 - Kali Linux:      -
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -5092,7 +5252,7 @@
                 gnu.crypto.hash.Tiger
 
 
-    tiger2        
+    tiger2
             algorithm:
                 Tiger2
             length:
@@ -5276,7 +5436,7 @@
                 replaces that matrix [May 24, 2003]"
                 This whirlpool revision was adopted by the International
                 Organization for Standardization (ISO) in the
-                ISO/IEC 10118-3:2004 standard. 
+                ISO/IEC 10118-3:2004 standard.
                 The default encoding is hexadecimal.
 
             compatibility:
@@ -5293,8 +5453,7 @@
                 - Java:            -
                 - Kali Linux:      -
                 - LibreSSL:        openssl dgst -whirlpool
-                - Mac OS X:        -
-                - macOS 10.12+:    -
+                - macOS:           -
                 - Minix:           -
                 - MS-DOS:          -
                 - NetBSD:          -
@@ -5345,7 +5504,7 @@
             comment:
                 The default output is equivalent to the Open Source program
                 called xxhsum: hex lowercase checksum, big endian,
-                without message length.                               
+                without message length.
 
             compatibility:
                 - xxhsum:          xxhsum -H0
@@ -5382,29 +5541,13 @@
 
 ## EXIT STATUS
 ```
-    0  - everthing is OK
+    0  - everything is OK
     1  - there was at least one mismatch during the verification process
     >1 - in case of a parameter-, .jacksum- or I/O-error
 ```
 
 ## EXAMPLES
 ```
-    Get information about the program:
-
-        `jacksum -v` or `jacksum --version`
-        returns the version of Jacksum
-
-        `jacksum -h` or `jacksum --help`
-        prints the entire manpage
-
-        `jacksum --info`
-        returns the version of Jacksum, primary IDs of all supported algorithms
-        and their descriptions, number of supported algorithms, supported
-        character sets, number of supported character sets, system properties,
-        available processors for the application and many more.
-        Useful for support requests.
-
-
     Get information about one algorithm:
 
         `jacksum --help md5`
@@ -5432,7 +5575,7 @@
         `jacksum -a all:skein --list`
         prints a list of all supported algorithm IDs that has skein in their
         names.
-        
+
         `jacksum -a all:128 --list`
         prints a list of all supported algorithm IDs that produce a digest
         width of 128 bits.
@@ -5454,7 +5597,7 @@
         `echo -n "Hello World" | jacksum -V summary -`
         Calculates a SHA3-256 hash (default) from standard input stream (stdin).
         Enabling the option `--verbose summary` or `-V summary` make sense in
-        some cases, because it will show how many bytes have been read acutally.
+        some cases, because it will show how many bytes have been read actually.
         Note: the echo command could behave on your platform/environment
         completely different!
         A more platform independent way is to use the -q option.
@@ -5465,13 +5608,13 @@
         A more platform independent way is to use the -q option.
 
         `jacksum -a md5 -`
-        Calculates the MD5 hash from input that is entered in the terminal.        
-        Hit Ctrl+Z on GNU/Linux and macoOS, and Ctrl+D on Windows to end the
+        Calculates the MD5 hash from input that is entered in the terminal.
+        Hit Ctrl+Z on GNU/Linux and macOS, and Ctrl+D on Windows to end the
         input.
 
         `cat fat.iso | jacksum -`
         prints the SHA3-256 (default) of the binary file called fat.iso on
-        GNU/Linux and macOS. Use type rather than cat on Windows.
+        GNU/Linux and macOS. Use type rather than cat on Microsoft Windows.
 
 
     Calculate hashes from the command line:
@@ -5479,11 +5622,11 @@
         `jacksum -q txt:"The quick brown fox jumps over the lazy dog"`
         calculates the sha3-256 (default) hash from the given string.
 
-        `jacksum -a crc32 -q 'txt:Hello World!'
-        calculates a 32-bit CRC of the text "Hello World!". In GNU/Linux 
+        `jacksum -a crc32 -q 'txt:Hello World!'`
+        calculates a 32-bit CRC of the text "Hello World!". In GNU/Linux
         shells such as bash you have to enclose characters in single quotes
         rather than double quotes in order to preserve the literal value of each
-        character whithin the quotes. On Windows you can use double quotes.
+        character within the quotes. On Windows you can use double quotes.
 
         `jacksum -q txtf:"Hallo Welt\r\n"`
         Returns the SHA3-256 (default) of the input "Hallo Welt\r\n",
@@ -5548,7 +5691,7 @@
         on the Windows' cmd, change the code page to UTF-8, and pass a filename
         that contains unicode characters through a pipe to Jacksum
         (--file-list -). The file list format has been specified as ssv which
-        stands for space separated values. --utf8 has been set in order to 
+        stands for space separated values. --utf8 has been set in order to
         read the filenames from the pipe in UTF-8 mode.
 
 
@@ -5574,34 +5717,53 @@
         and it's sub folders, and stores output to hashes.list. Hashes are
         stored in base64 format. Since the + has been used, filesizes are also
         stored to hashes.list, and since the -t iso8601 has been used,
-        timestamps are also sotred to hashes.list.
+        timestamps are also stored to hashes.list.
 
         `jacksum -a sm3 -E base64 -o hashes.txt -C linux *.txt`
         calculates the SM3 hashes in base64 encoding for all txt-files
-        using the linux compatibility output format.        
+        using the linux compatibility output format.
 
 
     Check/verify hashes:
 
-        `jacksum -a blake3+ -E base64 -t iso8601 -c hashes.list data`
-        verifies all checksums stored in a file called list.hashes. You have to
+        `jacksum301 -a sha256 -E hex -e
+            5fdebc435ded46ae99136ca875afc6f05bde217be7dd018e1841924f71db46b5
+            ubuntu-20.04.3-desktop-amd64.iso`
+        checks the Ubuntu iso in the current working directory with an expected
+        SHA256, hexadecimal message digest.
+
+        `echo "5fdebc435ded46ae99136ca875afc6f05bde217be7dd018e1841924f71db46b5 *ubuntu-20.04.3-desktop-amd64.iso"
+            | jacksum -a sha256 -C linux --check-file -`
+        checks the SHA256 message digest for the ubuntu iso on GNU/Linux
+
+        `echo 5fdebc435ded46ae99136ca875afc6f05bde217be7dd018e1841924f71db46b5 *ubuntu-20.04.3-desktop-amd64.iso|
+            jacksum -a sha256 -C linux --check-file -`
+        checks the SHA256 message digest for the ubuntu iso on Microsoft Windows.
+        Note that you have to remove the quotes and the blanks, otherwise
+        the echo command will pass those characters to the pipe.
+
+        `jacksum -a blake3+ -E base64 -t iso8601 -c hashes.list`
+        verifies all checksums stored in a file called hashes.list. You have to
         specify -a blake3+ and -E hex, because Blake3 was the algorithm, and hex
         was the encoding that was used when the hashes.list was generated.
 
-        `jacksum -C bsd -a sha3-256 -c hashes.list .`
+        `jacksum -a blake3+ -E base64 -t iso8601 -c hashes.list data`
+        same as above, but the data folder will be searched for new files as well.
+
+        `jacksum -C bsd -a sha3-256 -c bsd-hashes.list .`
         checks the integrity of the sha3-256 hashes for all filenames stored in
         the hashes.list, and it also finds all new files that are being stored
         anywhere in the directory tree below the current working directory.
 
-        `jacksum -c my.hashes -a sha3-256 -E hex --list --list-filter bad 
+        `jacksum -c my.hashes -a sha3-256 -E hex --list --list-filter bad
              --verbose nosummary`
-        lists only filnames for bad files (failed or missing).
+        lists filenames for bad files (failed or missing) only.
 
 
     Customize the output:
 
         `jacksum -C bsd -a sha3-256 .`
-        calculates the SHA3-256 hashes for all files in the current 
+        calculates the SHA3-256 hashes for all files in the current
         directory recursively in BSD-style format.
 
         `jacksum -a md5+sha1 -F "MD5-SHA1(#FILENAME)= #HASH{hex}" file`
@@ -5620,7 +5782,7 @@
             &xt=urn:md5:#HASH{md5,hex}" -`
         produces magnet-links
 
-        `jacksum -a sumsysv -E dec -t unixtime -F 
+        `jacksum -a sumsysv -E dec -t unixtime -F
             "1 i #FILENAME{name} #FILESIZE #CHECKSUM #TIMESTAMP"
             install/*`
         prints appropriate entries that are compatible with the
@@ -5702,7 +5864,7 @@
         `jacksum -a all --list` however
 
         `jacksum -a all:224 -q txt: -F "#ALGONAME{i}"`
-        returns all supported algorithm IDs that hava a bit-length of 224 only
+        returns all supported algorithm IDs that have a bit-length of 224 only
         a more elegant way is to type `jacksum -a all:224 --list`however
 
         `jacksum -a crc32+md5+sha1 -F
@@ -5735,7 +5897,7 @@
         only the input "123456789\x0a", but also the hashes are being encoded
         as hex, base32 and base64 for both algorithms blake2s and sha3-512.
 
-        `jacksum -s \n -a sha1+sha1+sha3-256 -F 
+        `jacksum -s \n -a sha1+sha1+sha3-256 -F
         "#ALGONAME{0}/hex: #CHECKSUM{0,hex} #FILENAME{name}#SEPARATOR
          #ALGONAME{1}/base32: #CHECKSUM{1,base32} #FILENAME{name}#SEPARATOR
          #ALGONAME{2}/base64: #CHECKSUM{2,base64} #FILENAME{name}#SEPARATOR"
@@ -5746,15 +5908,43 @@
         only once for each file.
 
 
+    Get information about the program:
+
+        `jacksum -v` or `jacksum --version`
+        returns the version of Jacksum
+
+        `jacksum -h` or `jacksum --help`
+        prints the entire manpage
+
+        `jacksum --info`
+        returns the version of Jacksum, primary IDs of all supported algorithms
+        and their descriptions, number of supported algorithms, supported
+        character sets, number of supported character sets, system properties,
+        available processors for the application and many more.
+        Useful for support requests.
+
+
+    Legal stuff:
+        jacksum --license
+            prints the entire license text.
+
+        jacksum --copyright
+            prints out the copyrights and license information for all portions
+            of the software that Jacksum licensed.
+
+
     Working with the help:
         jacksum -h -h
             prints the help about the -h option
 
         jacksum -h synopsis
-            prints the SYNOPSIS section
+            prints the entire SYNOPSIS section
 
-        jacksum -h license
-            prints the LICENSE section
+        jacksum -h exit
+            prints the entire EXIT section
+
+        jacksum -h examples
+            prints the entire EXAMPLES section
 
         jacksum -h whirlpool
             prints all information about the algorithms starting with whirlpool
