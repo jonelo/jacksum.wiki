@@ -7,8 +7,9 @@ https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen
 
 ## Books
 
-- Spring Recipes - A Problem-Solution Approach, 3rd edition, Marten Deinum, Daniel Rubio, Josh Long, Gary Mak, ISBN13: 978-1-4302-5908-4, November 8, 2014, Chapter "How it works"
-- Spring Security 3.x Cookbook; Anjana Mankale, ISBN 978-1-78216-752-5 (Print) 978-1-78216-753-2 (Online), November 22, 2013, Chapter "Using Struts 2 with digest/hashing-based Spring Security"
+- Learn Computer Forensics: A beginner's guide to searching, analyzing, and securing digital evidence; William Oettinger; Packt Publishing; ISBN 13: 9781838648176; April 2020; Chapter "Understanding the analysis process", pages 55-56
+- Spring Recipes - A Problem-Solution Approach, 3rd edition; Marten Deinum, Daniel Rubio, Josh Long, Gary Mak; Apress; ISBN 13: 978-1-4302-5908-4; November 8, 2014; Chapter "How it works", page 356
+- Spring Security 3.x Cookbook; Anjana Mankale; Packt Publishing; ISBN 978-1-78216-752-5 (Print) 978-1-78216-753-2 (Online); November 22, 2013; Chapter "Using Struts 2 with digest/hashing-based Spring Security"
 
 ## Scientific Work
 
