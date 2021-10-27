@@ -16,6 +16,7 @@ https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen
 
 ## Scientific works
 
-- A Management Platform for Tracking Cyber Predators in Peer-to-Peer Networks; by Remi Badonnel, Radu State, Isabelle Chrisment, Olivier Festor (IEEE, Digital Object Identifier: 10.1109/ICIMP.2007.2);  July 16, 2007
+- Diplomarbeit "Datendeduplizierung auf Basis freier Software in einer Enterprise-Virtualisierungsumgebung"; Christian Neuhold; 2012 (jacksum.jar as part of the SDFS/opendedup solution)
+- A Management Platform for Tracking Cyber Predators in Peer-to-Peer Networks; Remi Badonnel, Radu State, Isabelle Chrisment, Olivier Festor (IEEE, Digital Object Identifier: 10.1109/ICIMP.2007.2);  July 16, 2007
 - Chord and Symphony: An Examination of Distributed Hash Tables and Extension of PlanetSim; Monica Haladyna Braunisch; A Thesis in the Field of Information Technology for the Degree of Master of Liberal Arts in Extension Studies; Harvard University; Juni 2006
 - Elektronische Vertragsunterzeichnung und Archivierung in einer Webapplikation; Hans Engler; Diplomarbeit edu swiss; September 2003
