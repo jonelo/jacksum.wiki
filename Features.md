@@ -1,5 +1,3 @@
-# Features
-
 ## Comprehensive algorithm support
 
   - Jacksum supports 471 algorithms including
