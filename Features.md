@@ -2,13 +2,21 @@
 
   - Jacksum supports 471 algorithms including
   - National and international standards of cryptographic hash functions:
-    - SHA-1
-    - SHA-2-family: SHA-[224,256,384,512], SHA-512/[224,256] (USA, NIST FIPS 180-4)
-    - SHA-3-family: SHA3-[224,256,384,512], SHAKE[128,256] (USA (NIST FIPS 202)
-    - GOST, GOST Crypto-Pro (Russia, GOST R 34.11-94); Streebog-[256,512] (Russia, GOST R 34.11-2012);
-    - SM3 (China)
-    - Kupyna[256,384,512] (Ukraine, DSTU 7564:2014)
-    - LSH-256-[224,256], LSH-512-[224,256,384,512] (South Korea, KS X 3262); HAS-160 (KISA, South Korea)
+    - USA
+      - SHA-3-family: SHA3-[224,256,384,512], SHAKE[128,256] (NIST FIPS 202)
+      - SHA-2-family: SHA-[224,256,384,512], SHA-512/[224,256] (NIST FIPS 180-4)
+      - SHA-1
+    - Russia
+      - Streebog-[256,512] (GOST R 34.11-2012)
+      - GOST Crypto-Pro (GOST R 34.11-94)
+      - GOST (GOST R 34.11-94)
+    - Ukraine
+      - Kupyna[256,384,512] (DSTU 7564:2014)
+    - People's Republic of China
+      - SM3
+    - South Korea
+      - LSH-256-[224,256], LSH-512-[224,256,384,512] (KS X 3262)
+      - HAS-160 (KISA)
   - All 5 candidates from round 3 the NIST SHA-3 competition (2007-2012):
     - BLAKE-[224,256,348,512]
     - Groestl-[224,256,384,512]
@@ -24,7 +32,8 @@
     - FORK-256
     - VSH-1024
   - International accepted, modern strong cryptographic hash functions:
-    - BLAKE2s-[8..256], BLAKE2b-[8..512]
+    - BLAKE2s-[8..256]
+    - BLAKE2b-[8..512]
     - BLAKE3
     - ed2k
     - HAVAL-[160,192,224,256]-[3,4,5]
@@ -38,7 +47,20 @@
     - KangarooTwelve
     - MarsupilamiFourteen
   - Broken cryptographic hash functions for education and backwards compatibility purposes:
-    - HAVAL-128-[3,4,5], MD2, MD4, MD5, MDC2, PANAMA, RIPEMD-128, SHA-0, SHA-1, Tiger, Tiger/128, Tiger/160, Whirpool-0, Whirlpool-T
+    - HAVAL-128-[3,4,5]
+    - MD2
+    - MD4
+    - MD5
+    - MDC2
+    - PANAMA
+    - RIPEMD-128
+    - SHA-0
+    - SHA-1
+    - Tiger
+    - Tiger/128
+    - Tiger/160
+    - Whirpool-0
+    - Whirlpool-T
   - Checksums that can be found in software products and operating systems:
     - Adler-32
     - cksum (Minix)
