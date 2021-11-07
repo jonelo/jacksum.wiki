@@ -1,12 +1,12 @@
 ## NAME
 ```
-    jacksum - free data integrity software for working with checksums, CRCs,
-              and message digests (hashes)
+    jacksum - a free, powerful, and cross platform command line utility which
+              is all about checksums, CRCs, and message digests (hashes)
 ```
 
 ## VERSION
 ```
-    3.0.1
+    3.1.0
 ```
 
 ## SYNOPSIS
@@ -18,36 +18,50 @@
 ```
     Overview:
 
-        Jacksum (JAva ChecKSUM) is a free and cross-platform data integrity
-        software for working with checksums, CRCs, and message digests
-        (hashes).
+        Jacksum (JAva ChecKSUM) is a free, powerful, and cross-platform
+        command line utility which is all about about checksums, CRCs,
+        and message digests (aka hashes, file fingerprints, file thumbprints).
 
-        Jacksum supports 471 algorithms, including the most common
-        cryptographic and non-cryptographic hash functions.
+        Jacksum supports 471 algorithms, including checksums, CRCs, XOFs,
+        cryptographic, and non-cryptographic hash functions.
+        Jacksum also supports the "Rocksoft (tm) Model CRC Algorithm" to
+        customize CRCs.
 
-        Jacksum can recursively compute hashes with multiple algorithms
-        simultaneously. Jacksum takes advantage of modern multi-processor/
-        multi-core environments, and saves time by hashing multiple files
-        in parallel.
-
-        Jacksum can perform a verification of hashes against a set of known
-        hashes, and it can detect matching files, non-matching files,
+        Jacksum can act as a classic file integrity software that generates,
+        stores, and compares message digests to detect changes made to the
+        files. Actually it can detect matching files, non-matching files,
         missing files, and new files.
+
+        Jacksum traverses file trees recursively with a depth limit.
+
+        Jacksum also allows you to identify files by their digital
+        fingerprints, find files that match a given hash value, find all
+        duplicates of a file, and and even find the algorithm to a
+        checksum/CRC/hash by using a brute force algorithm.
+
+        Jacksum supports multi-threading on multi-processor and multi-core
+        computer systems. Jacksum can compute multiple hashes simultaneously,
+        and it can process multiple files simultaneously.
+
+        Input data can come from almost any source: files, disks, partitions,
+        standard input stream (stdin), and/or provided directly by command
+        line arguments. Also platform specific input such as NTFS Alternate
+        Data Streams (ADS) on Microsoft Windows, and block devices, character
+        devices, named pipes (FIFOs), and sockets (Unix-like OS only), and
+        doors (Solaris only) are supported and can be hashed.
 
         Output can occur in predefined standard formats (BSD-, GNU/Linux-, or
         Solaris style, SFV or FCIV) or in a user-defined format which is highly
-        customizable, including many encodings for representing hash values,
-        including Hex, Base32, Base64, and BubbleBabble.
-
-        Input data can come from files, standard input stream (stdin), or
-        provided directly by command line arguments.
+        customizable, including many encodings for representing hash values:
+        Hex (lower- and uppercase), Base16, Base32 (with and without padding),
+        Base32hex (with and without padding), Base64, Base64url, BubbleBabble,
+        and z-base-32.
 
         Jacksum supports many charsets for reading and writing files
         properly, and it comes with full support for all common Unicode aware
-        charsets such as UTF-8.
-
-        With Jacksum you can also find the algorithm used to calculate a
-        checksum/CRC/hash or find files that match a given hash value.
+        charsets such as UTF-8, UTF-16, UTF-16BE, UTF-16LE, UTF-32, UTF-32LE,
+        UTF-32BE, and GB18030. A Byte-Order Mark (BOM) is supported for both
+        input and output, even if a BOM is optional for the selected charset.
 
         Type `jacksum -h examples` and go to https://jacksum.net to learn more
         about Jacksum.
@@ -95,7 +109,7 @@
 
       * CRCs that are being used in many software products and protocols:
         CRC-8 (FLAC), CRC-16 (LHA/ARC), CRC-16 (Minix), FCS-16, CRC-24 (OpenPGP),
-        CRC-32 (FCS-32), CRC-32 (MPEG-2), CRC-32 (bzip2), CRC-32 (FDDI),
+        CRC-32 (FCS-32), CRC-32 (MPEG-2), CRC-32 (bzip2), CRC-32 (FDDI), CRC-32c,
         CRC-32 (UBICRC32), CRC-32 (PHP's crc32), CRC-64 (ISO 3309),
         CRC-64 (ECMA-182), CRC-64 (prog lang GO, const ISO),
         CRC-64 (.xz and prog lang GO, const ECMA)
@@ -138,13 +152,76 @@
 
     Input:
 
-        Input data can come from files, standard input stream (stdin), or
-        provided directly by command line arguments (see also options -,
-        and -q). Pointers to this data can be given by command line arguments,
+      * Input data can come from almost any source.
+
+      * On all supported platforms (Microsoft Windows, GNU/Linux, and Unix)
+        Jacksum allows you to generate, store, and compare hashes from
+
+            * files
+            * standard input stream (stdin)
+            * command line arguments (see also -q)
+
+      * On Unix, and GNU/Linux there are additional file types available and
+        Jacksum allows you to generate, store, and compare hashes from
+
+            * block devices (i.e. disks and partitions, e.g.
+                  /dev/sda, /dev/sdb, /dev/sr0, etc. and
+                  /dev/sda1, /dev/sda2, etc. on GNU/Linux,
+                  /dev/disk0, /dev/disk1, etc. and
+                  /dev/disk0s1, etc. on macOS)
+            * character devices (e.g. /dev/null)
+            * named pipes (FIFOs)
+            * sockets
+            * doors (Solaris only)
+
+        Use the option --scan-all-unix-file-types to scan the Unix specific
+        file types during recursively directory traversal.
+
+        Note that reading entire disks or partitions may require sudo resp.
+        root privileges. You should also unmount block devices first before
+        reading from them, because if you don't unmount it, the device driver
+        of the block device may flag the disk as defect, and even that single
+        bit may lead to an entirely different hash value.
+        Reading copyright protected DVDs may lead to I/O errors.
+        The OS may permit or prohibit reading (and hashing) of particular
+        disks or partitions if those are in use (mounted).
+
+        To unmount disks use "umount" on GNU/Linux and "diskutil umount" on
+        macOS. To find disk identifiers enter "lsblk" on GNU/Linux and
+        "diskutil list" on macOS.
+
+      * On Microsoft Windows there are additional file types available and
+        Jacksum allows you to generate, store, and compare hashes from
+
+            * disks, CD-ROMs, DVDs, etc. (e.g. \\.\PhysicalDrive0)
+            * partitions (e.g. \\.\c:)
+            * invisible partitions which are not mounted by default,
+              e.g. the recovery partition or EFI partition
+              (e.g. \\?\Volume{4a343c6b-3576-5e5e-2072-303c6b352131}\)
+            * RAM disks
+            * NTFS Alternate Data Streams on files
+              (e.g. my-file.txt:secret:$DATA)
+            * NTFS Alternate Data Streams on directories
+              (e.g. .\:secret:$DATA)
+            * the null-device (called nul on Microsoft Windows).
+
+        Use the option --scan-ntfs-ads to scan for any NTFS Alternate
+        Data Streams (ADS) during recursively directory traversal.
+
+        Note that reading data from disks and partitions may require
+        Administrator privileges.
+        Reading copyright protected DVDs may lead to I/O errors.
+        To find PhysicalDrive IDs on Microsoft Windows, enter the
+        PowerShell command Get-PhysicalDisk. To find partition drive
+        letters and access paths, enter the PowerShell commands
+        Get-Volume and Get-Partition or use the mountvol command on
+        the Windows Command Prompt.
+
+      * Pointers to the data can be given by command line arguments,
         by walking file trees recursively with a specific depth (-r), by file
         lists (-L), or by check lists (-c). In the case of lists, many different
         charsets can be selected in order to read localized, non-ASCII filenames
-        properly( see also options --charset-check-file, --charset-file-list).
+        properly (see also options --charset-check-file, --charset-file-list).
         You can specify the format of file lists by setting --file-list-format.
         You can specify the format of the check file by selecting a predefined
         parser or by defining your own parser (see also option --compat) so you
@@ -155,12 +232,13 @@
 
         By default the output format is standardized and behaves like well known
         checksum resp. cryptographic hash tools on GNU/Linux such as sum,
-        sha1sum, md5sum, b2sum, digest, etc. The output format can also be made
-        compatible to the output that other famous tools such as openssl,
+        sha1sum, md5sum, b2sum, digest, etc. The output format can also be
+        made compatible to the output that other famous tools such as openssl,
         or FCIV produce. Also the BSD format or legacy formats such as sfv
         are supported (see option --compat).
+
         The output can also be completely customized (see option -F). Hashes can
-        be encoded by 12 different encodings (see also option -E), or formatted
+        be encoded by 14 different encodings (see also option -E), or formatted
         for easier readability (see also options -g, and -G). Filenames
         and timestamps can be customized as well (see also options -P, and -t).
         Many different charsets are supported in order to write localized
@@ -180,18 +258,18 @@
         directories.
 
         Note that not all algorithms are suitable to perform highly reliable
-        integrity checks. Actually Johann N. Loefflmann recommends to use
+        integrity checks. Actually the author of Jacksum recommends to use
         non-broken, cryptographic hash functions, because those algorithms are
         designed for that purpose.
         Nonetheless Jacksum will continue to support legacy algorithms as well,
         because in real life they are still in use and they are also useful for
-        finding an algorithm by brute force if only the data and the hash are
-        known, and last but not least it is great for educational purposes.
+        finding an algorithm by brute force if only the data and the hash value
+        are known, and last but not least it is great for educational purposes.
 
         Jacksum is written entirely in Java. Therefore it runs cross platform,
         without the need of recompilation. A Java Runtime Environment (JRE) or
         Java Development Kit (JDK) at least version 11 is required. The latest
-        available OpenJDK LTS release is recommended.
+        available compatible OpenJDK LTS release is recommended.
 ```
 
 ## PARAMETERS
@@ -282,6 +360,26 @@
             implementations for the following algorithms:
             adler32, crc32, md2, md5, sha-1, sha-256, sha-384, sha-512
             Available since Jacksum 1.5.0, see also -a
+
+
+    --bom
+            adds a Byte-Order Mark (BOM) to the output if option --charset-stdout
+            or option --charset-output-file has been set to one of the following
+            charsets:
+
+                * GB18030
+                * UTF-8
+                * UTF-16BE
+                * UTF-16LE
+                * UTF-32LE
+                * UTF-32BE
+
+            If --bom is omitted, a BOM won't be written for the charsets above,
+            because a BOM isn't required and it is optional in those cases.
+            Note that if you set charsets UTF-16 or UTF-32, a BOM will be
+            written in any case, even if you don't set --bom, because it is
+            required for those charsets to have a BOM in the output.
+            See also --utf8
 
 
     -c <file>
@@ -453,15 +551,15 @@
                         * md5, sha1, sha224, sha256, sha384, sha512,
                           sha512t256, rmd16, skein256, skein512, skein1024
                           on BSD systems
-                                            * md5sum, sha1sum, sha224sum, sha256sum, sha384sum,
+                        * md5sum, sha1sum, sha224sum, sha256sum, sha384sum,
                           sha512sum, b2sum, etc. with the --tag
                           option on Unix and GNU/Linux
-                                            * cksum on GNU/Linux with GNU Core Utilities 9.0
-                                              or later
+                        * cksum on GNU/Linux with GNU Core Utilities 9.0
+                          or later
 
                     The compat file works with any algorithm that is supported
-                                        by Jacksum, it works even with concatenated algorithms.
-                                        If you don't specify -a, the algo defaults to sha3-256.
+                    by Jacksum, it works even with concatenated algorithms.
+                    If you don't specify -a, the algo defaults to sha3-256.
 
 
                 linux-untagged or linux
@@ -472,13 +570,14 @@
                     like that of the programs
 
                         * md5sum, sha1sum, sha224sum, sha256sum, sha384sum,
-                          sha512sum, shasum, b2sum, etc. on Unix and GNU/Linux
+                          sha512sum, shasum, sha3sum, b2sum, etc. on Unix and
+                          GNU/Linux
                         * cksum with the --untagged option set on GNU/Linux
                           with the GNU Core Utilities 9.0 and later
                         * shasum on macOS
 
                     The compat file works with any algorithm that is supported
-                                        by Jacksum, it works even with concatenated algorithms.
+                    by Jacksum, it works even with concatenated algorithms.
                     If you don't specify -a, the algorithm defaults to sha3-256.
 
 
@@ -491,10 +590,10 @@
                     Microsoft Windows.
 
                     The compat file works with any algorithm that is supported
-                                        by Jacksum, it works even with concatenated algorithms.
+                    by Jacksum, it works even with concatenated algorithms.
                     If you don't specify -a, the algorithm defaults
-                                        to sha1, because that is the strongest algorithm that
-                                        FCIV supports.
+                    to sha1, because that is the strongest algorithm that
+                    FCIV supports.
 
 
                 sfv
@@ -503,50 +602,50 @@
                     It was initially designed for crc32 only.
 
                     The compat file works with any algorithm that is supported
-                                        by Jacksum, it works even with concatenated algorithms.
+                    by Jacksum, it works even with concatenated algorithms.
                     If you don't specify -a, the algorithm defaults to crc32,
                     because it is the algorithm that was used during the
                     original design of the SFV format.
 
 
-                                solaris-tagged
-                                    A lightweight plain text file format on Solaris with
-                                    algorithm info in the file.
+                solaris-tagged
+                    A lightweight plain text file format on Solaris with
+                    algorithm info in the file.
 
                     This compatibility file can print and parse the output
                     like that of the tagged call "digest -v -a <algo>" on
                     Solaris.
 
                     The compat file works with any algorithm that is supported
-                                        by Jacksum, it works even with concatenated algorithms.
+                    by Jacksum, it works even with concatenated algorithms.
                     If you don't specify -a, the algorithm defaults to
                     sha3-256.
 
 
                 solaris-untagged
-                                    A lightweight plain text file format on Solaris without
-                                    algorithm info in the file.
+                    A lightweight plain text file format on Solaris without
+                    algorithm info in the file.
 
                     This compatibility file can print and parse the output
                     like that of the untagged call "digest -a <algo>" on
                     Solaris.
 
                     The compat file works with any algorithm that is supported
-                                        by Jacksum, it works even with concatenated algorithms.
+                    by Jacksum, it works even with concatenated algorithms.
                     If you don't specify -a, the algorithm defaults to
                     sha3-256.
 
 
                 openssl
-                                    A lightweight plain text file format used by openssl.
+                    A lightweight plain text file format used by openssl.
 
                     This compatibility file can print and parse the output
                     like that of the openssl program.
 
                     The compat file works with any algorithm that is supported
-                                        by Jacksum, it works even with concatenated algorithms.
+                    by Jacksum, it works even with concatenated algorithms.
                     If you don't specify -a, the algorithm defaults
-                                        to sha3-256.
+                    to sha3-256.
 
 
             Available since Jacksum 3.0.0.
@@ -650,10 +749,10 @@
     --dont-follow-symlinks-to-directories
             Don't follow symbolic links on directories, that means regular
             directories only. Starting with version 3, Jacksum detects file
-            system cycles (a symbolic link from a sub folder to a parent folder)
-            and skips folders that could cause an endless loop while a
-            recursively traversal. If you set -d, Jacksum doesn't follow any
-            symbolic links on directories.
+            system cycles (a symbolic link from a sub folder to a parent
+            folder) and skips folders that could cause an endless loop while
+            a recursively traversal. If you set -d, Jacksum doesn't follow
+            any symbolic links on directories.
             Available since Jacksum 1.5.0, see also -r, -f
             File system cycle detection available since Jacksum 3.0.0
 
@@ -691,6 +790,9 @@
                 hex-lowercase        alias for hex (3.0)
                 hex-uppercase        hexadecimal in uppercase chars (same as -X)
                                      -g and -G are considered (3.0)
+
+                bb                   alias for bubblebabble
+                bubblebabble         BubbleBabble (used by OpenSSH and SSH2)
                 base16               Base16 (RFC 4648)
                 base32               Base32 (RFC 4648)
                 base32-nopadding     Base32, no padding (RFC 4648) (3.0)
@@ -698,8 +800,7 @@
                 base32hex-nopadding  Base32hex, no padding (RFC 4648) (3.0)
                 base64               Base64 (RFC 4648)
                 base64url            Base64 for URL (RFC 4648) (3.0)
-                bubblebabble         BubbleBabble (used by OpenSSH and SSH2)
-                bb                   alias for bubblebabble
+                z-base-32            z-base-32 (3.1)
 
             Available since Jacksum 1.6.0 if not stated otherwise,
             see also -F, -g, -G, -q, -x, -X
@@ -707,7 +808,9 @@
 
     -f
     --dont-follow-symlinks-to-files
-            process regular files only. Don't follow symbolic links to files.
+            process regular files only. Don't follow symbolic links to
+            files (any OS), to block devices, character devices, named pipes,
+            sockets (Unix-like OS only), nor to doors (Solaris only).
             See also option -d
             Available since Jacksum 3.0.0
 
@@ -828,12 +931,12 @@
                 * algorithm id
                 * hash length in bits and bytes
                 * blocksize in bits and bytes (if applicable)
-                * CRC implementation details (if applicable)
+                * CRC implementation details including poly (if applicable)
                 * whether an alternate implementation has been requested,
                   whether it is available and would be used
 
-            If -a has been set with multiple algorithms, and --list has been set
-            it prints out:
+            If -a has been set to return multiple or even all algorithms,
+            and --list has been set, it prints out:
 
                 * details for each algorithm
 
@@ -841,7 +944,7 @@
     -I <string>
     --ignore-lines-starting-with-string <string>
             While reading a list by -L, or -c, lines are ignored if they start
-            with the string.
+            with the string <string>.
             Available since Jacksum 1.6.0, see also -c
 
 
@@ -907,7 +1010,7 @@
                         characters has to be enclosed in double quotes. This is
                         useful if Jacksum operates in Windows' shells where
                         Jacksum isn't able to accept parameters resp. filenames
-                        that contain unicode characters.
+                        that contain Unicode characters.
 
 
     --legacy-stdin-name
@@ -917,7 +1020,7 @@
             be used for filenames or directory names on most file systems,
             <stdin> is a great choice for naming stdin for the output.
             If you set the --legacy-stdin-name, Jacksum uses the "-" again for
-            naming the standard input stream for the output.
+            naming the standard input stream.
 
 
     -o <file>
@@ -947,14 +1050,14 @@
             Available since Jacksum 1.5.0, see also -F
 
 
-    -q [type:]sequence
-    --quick [type:]sequence
-            process a sequence quickly and quit the program. The type can be
+    -q [<type>:]<sequence>
+    --quick [<type>:]<sequence>
+            process a sequence quickly and quit the program. The <type> can be
             used to specify the type of the sequence (text, formatted text,
-            binary, hexadecimal or decimal). If type is not set, the sequence is
-            expected to be in hex form.
-            Any of following examples (except text, non-formatted) return the
-            same digest of the 7 bytes input.
+            binary, hexadecimal, decimal, or file). If type is not set, the
+            sequence is expected to be in hex form.
+            Any of following examples (except text, unformatted) return the
+            same digest of a input of 7 bytes.
 
                 Decimal
                     dec:101,103,103,32,52,50,10
@@ -976,11 +1079,11 @@
                     fill up with leading zeros as the last example illustrates.
 
                 Hexadecimal
+                    6567672034320A
+                    hex:6567672034320A
                     hex:65,67,67,20,34,32,A
                     hex:"65, 67, 67, 20, 34, 32, A"
                     hex:"65 67 67 20 34 32 A"
-                    hex:6567672034320A
-                    6567672034320A
 
                     Hex values can be separated by commas or spaces, but you do
                     not have to, as long as it is clear, where the 8 bit
@@ -990,7 +1093,7 @@
                 Text, unformatted:
                     txt:"egg 42\n"
 
-                    If type is only specified as "txt", the default character
+                    If <type> is only specified as "txt", the default character
                     set of the platform used to represent the sequence seq.
                     For unformatted text, the \n is not interpreted as one
                     character (Newline), but rather as two separate characters
@@ -1013,8 +1116,67 @@
                      \\    Backslash (0x5C)
                      \xHH  Hexadecimal Number (HH can become 00 to 7F)
 
-            Available since Jacksum 1.3.0 (hex only), type since 1.5.0, type bin
-            and txtf since Jacksum 3.0.0
+                File:
+                     file:<file>
+
+                     If <type> is specified as "file", all bytes from the
+                     <file> will be read and kept in memory.
+                     The -q option is also used to feed data to the
+                     algorithm finder module which tries to find the algorithm
+                     to a checksum/CRC/hash value. It does that by processing
+                     data using a brute force algorithm, and I/O operations
+                     must be avoided where possible in that case. Therefore
+                     the size of <file> is limited to 128 MiB, because the
+                     entire content of the file will be stored in memory for
+                     fast access. This option is not intended for reading in
+                     large files. If you want to read large files up to
+                     8 Exbibytes (= 8,000,000,000 Gibibytes) pass <file> as
+                     a parameter to Jacksum.
+
+            Available since Jacksum 1.3.0 (hex only), "type" since 1.5.0,
+            type "bin" and "txtf" since Jacksum 3.0.0, type "file" since
+            Jacksum 3.1.0
+
+
+    --scan-all-unix-file-types
+            This option has an effect on Unix-like operating systems only.
+            By default Jacksum reads from regular files, directories, and
+            symbolic links during recursively directory on all supported
+            platforms.
+            You can change the behavior of following symbolic links by
+            setting the options -f and/or -d.
+
+            In Unix-like operating systems there are additional file types
+            available. "Everything is a file" describes one of the defining
+            features of Unix, and its derivatives. And since everything is
+            a file and if you set this option, Jacksum will also calculate
+            message digests from
+
+                * block devices (i.e. disks, and partitions)
+                * character devices (e.g. /dev/null)
+                * named pipes (FIFOs)
+                * sockets
+                * doors (Solaris only)
+
+            if those are found during recursively directory traversal.
+            Jacksum doesn't read from those file types during recursively
+            directory traversal by default, because it could make the process
+            waiting on data forever (e.g. a named pipe without a producer),
+            reading data forever (e.g. /dev/random which generates an infinite
+            number of random numbers) or hashing entire disks or partitions
+            which you didn't want to hash by default. Note that setting this
+            option makes the output platform-dependent.
+            Use this option with care and wisdom.
+
+
+    --scan-ntfs-ads
+            This option has an effect on Microsoft Windows only.
+            NTFS Alternate Data Streams (ADS) can be attached to both files and
+            directories. By default Jacksum doesn't look for ADS.
+            If you set this option, Jacksum scans for ADS and calculates
+            hashes for those. The option -r <depth> is being respected.
+            Note that setting this option makes the output platform-
+            dependent if ADS can be found.
 
 
     -r <depth>
@@ -1228,6 +1390,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - eComStation:     -
@@ -1259,7 +1422,7 @@
                 Jacksum 1.0.0, alias "adler-32" since 1.2.0
             implementation:
                 java.util.zip.Adler32 as provided by the JDK.
-                The alternate implementation from net.jacksum.algorithm is used
+                The alternate implementation from net.jacksum.algorithms is used
                 if option -A has been specified.
 
 
@@ -1269,7 +1432,7 @@
             length:
                 224, 384, 256 or 512 bits
             type:
-                crytographic hash function
+                cryptographic hash function
             published:
                 12/2010
             website:
@@ -1316,6 +1479,7 @@
                                    /usr/bin/b2sum [-l <w>]
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -1373,6 +1537,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -1425,6 +1590,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -1480,6 +1646,7 @@
                                    /usr/bin/cksum
                 - Angstrom:        -
                 - BeOS:            /bin/cksum
+                - BusyBox:         /bin/cksum
                 - CentOS:          /bin/cksum
                 - DragonFly BSD:   /usr/bin/cksum
                 - eComStation:     C:\ecs\KLIBC\bin\cksum
@@ -1541,6 +1708,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -1740,6 +1908,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -1808,6 +1977,7 @@
                 - 7z (hex only):   7z h -scrccrc32
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   /usr/bin/cksum -o 3
                 - FreeBSD:         /usr/bin/cksum -o 3
@@ -1863,6 +2033,7 @@
                 - 7z:               -
                 - Angstrom:         -
                 - BeOS:             -
+                - BusyBox:         -
                 - CentOS:           -
                 - DragonFly BSD:    -
                 - FreeBSD:          -
@@ -1945,6 +2116,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - eComStation:     -
@@ -1996,6 +2168,7 @@
                 - 7z:              -
                 - Angstrom:        /usr/bin/ubicrc32
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - eComStation:     -
@@ -2056,7 +2229,7 @@
             published:
                 1992
             standard:
-                EMCA-182
+                ECMA-182
 
             comment:
                 CRC-64 as defined by the ECMA (European Computer Manufacturers
@@ -2234,7 +2407,7 @@
             since:
                 Jacksum 1.5.0
             implementation:
-                net.jacksum.algorithm
+                net.jacksum.algorithms.checksums
 
 
     ed2k, emule, edonkey
@@ -2255,7 +2428,7 @@
             since:
                 Jacksum 1.5.0
             implementation:
-                net.jacksum.algorithm
+                net.jacksum.algorithms.md.Edonkey
 
 
     fletcher16, fletcher-16
@@ -2282,7 +2455,7 @@
             since:
                 Jacksum 3.0.0
             implementation:
-                net.jacksum.algorithm.Fletcher16
+                net.jacksum.algorithms.checksums.Fletcher16
 
 
     fnv-0_<w>
@@ -2307,7 +2480,7 @@
             since:
                 Jacksum 3.0.0
             implementation:
-                net.jacksum.algorithm.Fnv0_32 and Fnv0_n
+                net.jacksum.algorithms.checksums.Fnv0_32 and Fnv0_n
 
 
     fnv-1_<w>
@@ -2329,6 +2502,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - eComStation:     -
@@ -2356,7 +2530,7 @@
            since:
                 Jacksum 3.0.0
             implementation:
-                net.jacksum.algorithm.Fnv1_32 and Fnv1_n
+                net.jacksum.algorithms.checksums.Fnv1_32 and Fnv1_n
 
 
     fnv-1a_<w>
@@ -2380,6 +2554,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - eComStation:     -
                 - DragonFly BSD:   -
@@ -2406,7 +2581,7 @@
             since:
                 Jacksum 3.0.0
             implementation:
-                net.jacksum.algorithm.Fnv1a_32 and Fnv1a_n
+                net.jacksum.algorithms.checksums.Fnv1a_32 and Fnv1a_n
 
 
     fork256, fork-256
@@ -2508,6 +2683,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - eComStation:     -
@@ -2614,6 +2790,7 @@
             compatibility:
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -2689,6 +2866,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -2716,7 +2894,7 @@
             since:
                 Jacksum 3.0.0
             implementation:
-                net.jacksum.algorithm.checksums.Joaat32
+                net.jacksum.algorithms.checksums.Joaat32
 
 
     k12, kangaroo12, kangarootwelve
@@ -2747,6 +2925,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - FreeBSD 10.4+:   -
                 - FreeDOS:         -
@@ -2806,6 +2985,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - FreeBSD 10.4+:   -
                 - FreeDOS:         -
@@ -2863,6 +3043,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - FreeBSD 10.4+:   -
                 - FreeDOS:         -
@@ -2996,6 +3177,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -3057,6 +3239,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -3121,6 +3304,7 @@
                                    /usr/bin/md5sum
                 - Angstrom:        /usr/bin/md5sum
                 - BeOS:            /bin/md5sum
+                - BusyBox:         /bin/md5sum
                 - CentOS:          /bin/md5sum
                 - DragonFly BSD:   /sbin/md5
                 - eComStation:     C:\ecs\KLIBC\bin\md5sum
@@ -3177,7 +3361,7 @@
             length:
                 128 bits
             type:
-                crytpographic hash function
+                cryptographic hash function
             published:
                 1987
             broken:
@@ -3197,6 +3381,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -3242,7 +3427,7 @@
             since:
                 Jacksum 1.6.0
             implementation:
-                net.jacksum.algorithm
+                net.jacksum.algorithms.primitive.None
 
 
     panama
@@ -3316,7 +3501,7 @@
             since:
                 Jacksum 1.6.0
             implementation:
-                net.jacksum.algorithm
+                net.jacksum.algorithms.primitive.Read
 
 
     rmd128, rmd-128, ripemd128, ripemd-128, ripe-md128
@@ -3339,6 +3524,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -3391,6 +3577,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   /sbin/rmd160
                 - FreeBSD 5.3+:    /sbin/rmd160
@@ -3417,7 +3604,7 @@
                                    openssl dgst -ripemd160
                 - PHP:             hash("ripemd160", $input);
                 - Plan 9:          -
-                - PowerShell:      -
+                - PowerShell:      Get-FileHash -Algorithm RIPEMD160
                 - Python:          -
                 - Solaris:         -
                 - Windows:         -
@@ -3448,6 +3635,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -3497,6 +3685,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -3552,6 +3741,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -3616,6 +3806,7 @@
                                    /usr/bin/shasum [-a 1]
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         /bin/sha1sum
                 - CentOS:          /bin/sha1sum
                 - DragonFly BSD:   /sbin/sha1
                 - eComStation:     C:\ecs\KLIBC\bin\sha1sum
@@ -3702,6 +3893,7 @@
                                    /usr/bin/shasum -a 224
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          /bin/sha224sum
                 - DragonFly BSD:   -
                 - FreeBSD 12+:     /sbin/sha224
@@ -3777,6 +3969,7 @@
                                    /usr/bin/shasum -a 256
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         /bin/sha256sum
                 - CentOS:          /bin/sha256sum
                 - DragonFly BSD:   /sbin/sha256
                 - FreeBSD 6+:      /sbin/sha256
@@ -3857,6 +4050,7 @@
                                    /usr/bin/shasum -a 384
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          /bin/sha384sum
                 - DragonFly BSD:   -
                 - FreeBSD 11+:     /sbin/sha384 (prob. earlier)
@@ -3937,6 +4131,7 @@
                                    /usr/bin/shasum -a 512
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         /bin/sha512sum
                 - CentOS:          /bin/sha512sum
                 - DragonFly BSD:   -
                 - FreeBSD 11+:     /sbin/sha512  (probably also earlier)
@@ -4009,6 +4204,7 @@
                                    /usr/bin/shasum -a 512224
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -4067,6 +4263,7 @@
                                    /usr/bin/shasum -a 512256
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - FreeBSD 10.4+:   /sbin/sha512t256
                 - FreeDOS:         -
@@ -4129,6 +4326,8 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         /bin/sha3sum [-a 224]
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -4193,6 +4392,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         /bin/sha3sum -a 256
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -4258,6 +4458,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         /bin/sha3sum -a 384
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -4322,6 +4523,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         /bin/sha3sum -a 512
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -4402,6 +4604,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - FreeBSD 10.4+:   -
                 - FreeDOS:         -
@@ -4410,8 +4613,7 @@
                 - HP-UX:           -
                 - IBM AIX:         -
                 - Java 9+:         -
-                - KeccakSum:       KeccakSum --hex --outputbits 256
-                                   KeccakSum --shake128 --hex --outputbits 256
+                - KeccakSum:       KeccakSum [--shake128] --hex --outputbits 256
                 - Kali Linux:      -
                 - LibreSSL:        -
                 - macOS:           -
@@ -4479,6 +4681,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - FreeBSD 10.4+:   -
                 - FreeDOS:         -
@@ -4486,7 +4689,7 @@
                 - gpg:             -
                 - HP-UX:           -
                 - IBM AIX:         -
-                - Java 9+:         -
+                - Java:            -
                 - Kali Linux:      -
                 - KeccakSum:       KeccakSum --shake256 --hex --outputbits 512
                 - LibreSSL:        -
@@ -4544,6 +4747,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD 11.1+:   /sbin/skein256
@@ -4608,6 +4812,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD 11.1+:   /sbin/skein512
@@ -4672,6 +4877,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD 11.1+:   /sbin/skein1024
@@ -4731,6 +4937,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD 11.1+:   -
@@ -4789,6 +4996,7 @@
             compatibility:
                 - 7z:              -
                 - Angstrom:        -
+                - BusyBox:         -
                 - BeOS:            -
                 - CentOS:          -
                 - DragonFly BSD:   -
@@ -4844,6 +5052,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD 11.1+:   -
@@ -4893,7 +5102,7 @@
                 Jacksum 1.3.0; 40, 48, and 56 bits are available since
                 Jacksum 3.0.0
             implementation:
-                net.jacksum.algorithm.Sum*
+                net.jacksum.algorithms.checksums.Sum*
 
 
     sum_bsd, bsd, bsdsum, sumbsd
@@ -4915,6 +5124,8 @@
                                    /usr/bin/sum [-r]
                 - Angstrom:        -
                 - BeOS:            /bin/sum [-r]
+                - BusyBox:         /bin/sum [-r]
+                - CentOS:          -
                 - eComStation:     C:\ecs\KLIBC\bin\sum [-r]
                 - FreeBSD:         /usr/bin/sum
                                    /usr/bin/cksum -o 1
@@ -4946,6 +5157,7 @@
                                    /usr/bin/sum -r|--bsd|--method=<bsd|ucb>
                 - Tcl:             crc::sum [-bsd]
                 - Tru64 Unix:      /usr/bin/sum [-r]
+                - Ultrix:          /usr/bin/sum
                 - Windows:         -
                 - OpenSSL:         -
 
@@ -4953,7 +5165,7 @@
                 Jacksum 1.0.0, alias "bsdsum" since 1.2.0, alias "sumbsd"
                 since 1.6.0, "sum_bsd" since 2.0.0)
             implementation:
-                net.jacksum.algorithm
+                net.jacksum.algorithms.checksums.SumBSD
 
 
     sum_minix
@@ -4973,6 +5185,8 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
+                - CentOS:          -
                 - FreeBSD:         -
                 - FreeDOS:         -
                 - GNU/Hurd:        -
@@ -4992,7 +5206,7 @@
             since:
                 Jacksum 3.0.0
             implementation:
-                net.jacksum.algorithm
+                net.jacksum.algorithms.SumBSD_Minix
 
 
     sum_plan9, crc32_fddi
@@ -5019,6 +5233,8 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
+                - CentOS:          -
                 - FreeBSD:         -
                 - FreeDOS:         -
                 - GNU/Hurd:        -
@@ -5063,6 +5279,8 @@
                                    /usr/bin/sum -s|--sysv
                 - Angstrom:        -
                 - BeOS:            /bin/sum -s
+                - BusyBox:         /bin/sum -s
+                - CentOS:          -
                 - eComStation:     C:\ecs\KLIBC\bin\sum -s|--sysv
                 - FreeBSD:         /usr/bin/cksum -o 2
                 - FreeDOS:         -
@@ -5102,7 +5320,7 @@
                 Jacksum 1.2.0, alias "sumsysv" since 1.6.0 alias "sum_sysv"
                 since 2.0.0
             implementation:
-                net.jacksum.algorithm
+                net.jacksum.algorithms.checksums.SumSysV
 
 
     tiger128, tiger-128
@@ -5125,6 +5343,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD 5.3+:    -
@@ -5174,6 +5393,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -5223,6 +5443,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - CentOS:          -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
@@ -5297,7 +5518,7 @@
             since:
                 Jacksum 1.7.0
             implementation:
-                net.jacksum.algorithm
+                net.jacksum.algorithms.wrappers.MDTigerTree
 
 
     tth2, tree:tiger2
@@ -5323,7 +5544,7 @@
             since:
                 Jacksum 1.7.0
             implementation:
-                net.jacksum.algorithm
+                net.jacksum.algorithms.wrappers.MDTigerTree
 
 
     vsh, vsh-1024
@@ -5443,6 +5664,7 @@
                 - 7z:              -
                 - Angstrom:        -
                 - BeOS:            -
+                - BusyBox:         -
                 - DragonFly BSD:   -
                 - FreeBSD:         -
                 - FreeDOS:         -
@@ -5488,7 +5710,7 @@
             since:
                 Jacksum 1.3.0
             implementation:
-                net.jacksum.algorithm
+                net.jacksum.algorithms.checksums.Xor8
 
 
     xxhash32, xxh32
@@ -5520,8 +5742,8 @@
 ```
     The output format of Jacksum:
 
-            If you don't specify a customized format with option -F,
-            the following format is used:
+            If you specify neither a predefined format (option -C) nor a
+            custom format (option -F), the following format is used:
 
             <checksum><sep><filesize><sep>[<timestamp><sep>]<filename>
 
@@ -5726,7 +5948,7 @@
 
     Check/verify hashes:
 
-        `jacksum301 -a sha256 -E hex -e
+        `jacksum -a sha256 -E hex -e
             5fdebc435ded46ae99136ca875afc6f05bde217be7dd018e1841924f71db46b5
             ubuntu-20.04.3-desktop-amd64.iso`
         checks the Ubuntu iso in the current working directory with an expected
