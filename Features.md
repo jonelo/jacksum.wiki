@@ -127,15 +127,14 @@
       - binary
       - decimal
       - octal
-      - hex (lower- and uppercase)
+      - hex (lower- and uppercase), bytes can also be grouped and separated for easier readability
       - Base16
       - Base32 (with and without padding)
       - Base32hex (with and without padding)
       - Base64 (with and without padding)
       - Base64url (with and without padding)
       - BubbleBabble
-      - z-base-32
-      In case of hex, bytes can also be grouped and separated for easier readability (see also options -g, and -G)
+      - z-base-32      
     - Many different charsets are supported in order to write localized filenames properly (see also options --charset-stdout, --charset-stderr, and --charset-output-file, --charset-error-file).
     - Paths can be customized. See also options -P, --no-path, --path-relative-to, and --path-absolute.
     - Timestamps can be customized. Predefined formats for timestamps such as ISO8601 or Unixtime are available.
