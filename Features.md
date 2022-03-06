@@ -118,18 +118,35 @@
 ## Output related features
 
   - Predefined standard formats
-    - Output can occur in predefined standard formats (BSD-, GNU/Linux-, openssl-, and Solaris style, SFV or FCIV)
+    - Output can occur in predefined standard formats (BSD-, GNU/Linux-, openssl-, and Solaris style, SFV, and FCIV)
   - User defined formats
     - Use comprehensive format options to get the output you need
     - Create your own format and define a compatibility file to be able to read your own format again
     - Create ed2k-links, magnet-links, Solaris' pkgmap format
-    - Specify one of the supported encodings for representing hash values: Hex (lower- and uppercase), Base16, Base32 (with and without padding), Base32hex (with and without padding), Base64, Base64url, BubbleBabble, and z-base-32.
+    - To represent hash values, one of 16 encodings can be selected:
+      - binary
+      - decimal
+      - octal
+      - hex (lower- and uppercase)
+      - Base16
+      - Base32 (with and without padding)
+      - Base32hex (with and without padding)
+      - Base64 (with and without padding)
+      - Base64url (with and without padding)
+      - BubbleBabble
+      - z-base-32
+      In case of hex, bytes can also be grouped and separated for easier readability (see also options -g, and -G)
+    - Many different charsets are supported in order to write localized filenames properly (see also options --charset-stdout, --charset-stderr, and --charset-output-file, --charset-error-file).
+    - Paths can be customized. See also options -P, --no-path, --path-relative-to, and --path-absolute.
+    - Timestamps can be customized. Predefined formats for timestamps such as ISO8601 or Unixtime are available.
+
   - Character sets, Unicode, and BOM support
     - Full Unicode file name support for output files
     - Allows you to specify the character set for output files: GB18030, UTF-8, UTF-16, UTF-16BE, UTF-16LE, UTF-32, UTF-32BE, UTF-32LE, etc.
     - Adds an optional Byte-Order-Mark (BOM) to the output if a BOM is allowed, but not required by the selected charset
 
 ## Integrity verification features
+
   - Include not only the hash, but also the file size and/or file modification timestamp of files for performing reliable integrity checks
   - Perform integrity checks, and detect ok, failed, missing, and new files
   - Use predefined compatibility files to read and write popular 3rd party format styles (GNU/Linux, BSD, SFV, FCIV, openssl, etc.)
