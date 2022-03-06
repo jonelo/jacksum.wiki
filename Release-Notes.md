@@ -1,0 +1,1 @@
+Release Notes can be found at https://raw.githubusercontent.com/jonelo/jacksum/main/RELEASE-NOTES.txt
