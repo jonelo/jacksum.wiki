@@ -12,7 +12,7 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |Default algorithm|crc32|sha1|sha3-256|
 |||||
 |**Supported Platforms**||||
-|Microsoft Windows 10|yes|yes|yes|
+|Microsoft Windows 10/11|yes|yes|yes|
 |macOS|yes|yes|yes|
 |GNU/Linux|yes|yes|yes|
 |||||
