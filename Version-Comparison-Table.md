@@ -49,12 +49,20 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |Hashing single strings (decimal encoded)|-|yes|yes|
 |Hashing single strings (binary encoded)|-|-|yes|
 |Verifying files|-|yes|yes|
+|Verifying ADS|-|-|yes|
+|Verifying special Unix file types|-|-|yes|
+|Verifying stdin|-|-|yes|
 |Finding files by providing the algorithm and hash|-|yes|yes|
 |Finding hash/crc algorithms by providing input and output (brute force)|-|-|yes|
 |||||
 |**Output**||||
-|output as the native application (if applicable)|yes|yes|yes|
-|customizable output|-|yes|yes|
+|output style like the corresponding native application (e.g. cksum)|yes|yes|yes|
+|customizable style|-|yes|yes|
+|predefined tagged/BSD style|-|-|yes|
+|predefined tagged/Solaris style|-|-|yes|
+|predefined untagged/Linux style|-|-|yes|
+|predefined SFV (legacy) style|-|-|yes|
+|predefined FCIV style|-|-|yes|
 |||||
 |**Performance**||||
 |Alternate algorithm implementations provided|-|yes|yes|
