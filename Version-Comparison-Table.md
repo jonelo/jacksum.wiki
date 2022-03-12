@@ -58,11 +58,13 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |**Output**||||
 |output style like the corresponding native application (e.g. cksum)|yes|yes|yes|
 |customizable style|-|yes|yes|
-|predefined tagged/BSD style|-|-|yes|
-|predefined tagged/Solaris style|-|-|yes|
-|predefined untagged/Linux style|-|-|yes|
-|predefined SFV (legacy) style|-|-|yes|
+|predefined BSD/tagged style|-|-|yes|
 |predefined FCIV style|-|-|yes|
+|predefined Linux/untagged style|-|-|yes|
+|predefined openssl style|-|-|yes|
+|predefined SFV (legacy) style|-|-|yes|
+|predefined Solaris/tagged style|-|-|yes|
+|predefined Solaris/untagged style|-|-|yes|
 |||||
 |**Performance**||||
 |Alternate algorithm implementations provided|-|yes|yes|
