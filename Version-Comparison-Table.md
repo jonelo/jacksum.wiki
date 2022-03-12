@@ -2,10 +2,10 @@
 
 Note that there was never an official Jacksum 2 release and I lifted the version number immediately to 3 due to the feature richness of Jacksum 3.
 
-|Feature|Jacksum 1.0.0|Jacksum 1.7.0|Jacksum 3.1.0|
+|Feature|Jacksum 1.0.0|Jacksum 1.7.0|Jacksum 3.2.0|
 |-------|-------------|-------------|-------------|
 |**Core Attribues**||||
-|Release in year|2002|2006|2021|
+|Release in year|2002|2006|2022|
 |Supported Algorithms|8|58|471|
 |Supported CRCs|2|1.0399*10^267|1.0399*10^267|
 |Manpage|English+German|English+German|English|
@@ -38,6 +38,10 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |Hashing files|yes|yes|yes|
 |Hahsing files recursively|yes|yes|yes|
 |Hashing files recursively with a specific depth|-|-|yes|
+|Hashing raw disks|-|-|yes|
+|Hashing raw partitions|-|-|yes|
+|Hashing ADS|-|-|yes|
+|Hashing special Unix file types|-|-|yes|
 |Hashing stdin|yes (text only)|yes (text only)|yes|
 |Hashing single strings (text)|-|yes|yes|
 |Hashing single strings (text, UFT-8)|-|-|yes|
@@ -54,8 +58,8 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |||||
 |**Performance**||||
 |Alternate algorithm implementations provided|-|yes|yes|
-|multi core support for hashing many files|-|-|yes|
-|multi core support if many algorithms have been selected|-|-|yes|
+|multi-thread support to read many files in parallel|-|-|yes|
+|multi-thread support to use many algorithms in parallel|-|-|yes|
 |||||
 |**Algorithm support**||||
 |adler32|yes|yes|yes|
