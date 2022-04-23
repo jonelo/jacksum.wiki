@@ -2,19 +2,19 @@
 
   - Jacksum supports 471 algorithms including
   - National and international standards of cryptographic hash functions:
-    - USA
+    - United States of America (USA)
       - SHA-3-family: SHA3-[224,256,384,512], SHAKE[128,256] (NIST FIPS 202)
       - SHA-2-family: SHA-[224,256,384,512], SHA-512/[224,256] (NIST FIPS 180-4)
       - SHA-1
-    - Russia
+    - People's Republic of China (PRC)
+      - SM3
+    - Russian Federation
       - Streebog-[256,512] (GOST R 34.11-2012)
       - GOST Crypto-Pro (GOST R 34.11-94)
       - GOST (GOST R 34.11-94)
     - Ukraine
       - Kupyna[256,384,512] (DSTU 7564:2014)
-    - People's Republic of China
-      - SM3
-    - South Korea
+    - Republic of Korea (ROK)
       - LSH-256-[224,256], LSH-512-[224,256,384,512] (KS X 3262)
       - HAS-160 (KISA)
   - All 5 candidates from round 3 the NIST SHA-3 competition (2007-2012):
@@ -119,6 +119,7 @@
 
   - Predefined standard formats
     - Output can occur in predefined standard formats (BSD-, GNU/Linux-, openssl-, and Solaris style, SFV, and FCIV)
+    - supports GNU file name escaping
   - User defined formats
     - Use comprehensive format options to get the output you need
     - Create your own format and define a compatibility file to be able to read your own format again
