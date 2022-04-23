@@ -6,7 +6,7 @@
 
 ## VERSION
 ```
-    3.2.0
+    3.3.0
 ```
 
 ## SYNOPSIS
@@ -61,7 +61,7 @@
 
         Jacksum supports the "Rocksoft (tm) Model CRC Algorithm" to customize
         CRCs. That feature allows you to construct any of the possible CRC
-        combinations with a [8..64] bit width. Jacksum also extends that
+        combinations with a [8..64] bit length. Jacksum also extends that
         well known model to include the length of the message optionally to
         the CRC. To learn more about that subject type `jacksum -h crc:`
 
@@ -69,7 +69,7 @@
         use a + sign in order to concatenate several algorithms together, e. g.
         tth+ed2k+sha1+md5. You can select all supported algorithms at once
         (-a all), use a filter by specifying a string (-a all:<string>) or a bit
-        width of the message digest (-a all:<width>) in order to concatenate
+        length of the message digest (-a all:<length>) in order to concatenate
         all algorithms that matches the filter criteria.
         To learn more about that subject type `jacksum -h -a`
 
@@ -80,11 +80,17 @@
 
         Note that even if the name of a cryptographic hash function sounds
         strong, it does not necessarily mean that the algorithm is still strong.
-        Also algorithms that started as cryptographic hash function could loose
-        that status if security analysts find weaknesses.
+        Also algorithms that started as strong cryptographic hash function could
+        loose that status if security analysts find weaknesses.
         MD5 for example is still used in many apps, but it is cryptographically
         broken since 2004 and it is deprecated. NIST formally deprecated use of
         SHA-1 in 2011. The advice is to avoid the use of single weak algorithms.
+
+        The German Federal Office for Information Security (Bundesamt fuer
+        Sicherheit in der Informationstechnik, BSI) recommends the following
+        hash functions: SHA-256, SHA-512/256, SHA-384, SHA-512, SHA3-256,
+        SHA3-384, and SHA3-512. See also BSI TR-02102-1, version 2022-01 as of
+        January 28, 2022 (https://bit.ly/3pP3OXE)
 
         Nonetheless Jacksum will continue to support legacy algorithms as well,
         because in real life they are still in use and they are also useful for
@@ -94,23 +100,23 @@
         Supported standard algorithms:
 
         - International and national standards of cryptographic hash functions:
-            - USA
+            - United States of America (USA)
                 - SHA3-[224,256,384,512], and SHAKE[128,256] (NIST FIPS 202)
                 - SHA-[224,256,384,512], SHA-512/[224,256] (NIST FIPS 180-4)
                 - SHA-1 (USA) [broken]
-            - People's Republic of China
+            - People's Republic of China (PRC)
                 - SM3 (GM/T 0004-2012, and ISO/IEC 10118-3:2018)
             - Russian Federation
                 - Streebog-[256,512] (GOST R 34.11-2012) [weak]
                 - GOST, and GOST Crypto-Pro (GOST R 34.11-94) [broken]
-            - South Korea
+            - Republic of Korea (ROK)
                 - LSH-256-[224,256], LSH-512-[224,256,384,512] (KS X 3262)
                 - HAS-160 (KISA)
             - Ukraine
                 - Kupyna[256,384,512] (DSTU 7564:2014)
 
-        - Modern eXtendable Output Functions (XOF) as cryptographic hash functions
-          with a fixed length:
+        - Modern eXtendable Output Functions (XOF) as cryptographic hash
+          functions with a fixed length:
             - KangarooTwelve
             - MarsupilamiFourteen
             - SHAKE256
@@ -360,7 +366,7 @@
             algorithms. By default Jacksum checks whether an algorithm is
             provided by the JRE/JDK and if it is, it uses the implementation
             from the JRE/JDK, because often that gives the best performance.
-            Because exceptions confirm the rule, this behavior can also be
+            Because exceptions confirm the rule, this behaviour can also be
             disabled by setting the -A option.
 
 
@@ -381,7 +387,7 @@
     The following parameters are supported:
 
     files and directories
-            names of files and directories. You can specify as many files and
+            Names of files and directories. You can specify as many files and
             directories as you like. Wildcards are supported, but they depend
             on the shell that you are using. With no parameters Jacksum reads
             from the standard input in the hash calculation mode.
@@ -394,8 +400,8 @@
 ```
     The following options are supported:
 
-    -a <algo> | all[:<width>|:<string>] | crc:<crc> | unknown:<width>
-    --algorithm <algo> | all[:<width>|:<string>] | crc:<crc> | unknown:<width>
+    -a <algo>[+<algo>]... | all[:<length|string>] | crc:<crc> | unknown:<length>
+    --algorithm <algo>[+<algo>]... | all[:<length|string>] | crc:<crc> | unknown:<length>
             Specifies the algorithm. Many algorithms support aliases in order
             to memorize their id more easily. Since Jacksum 1.0.0, see also -A.
             Starting with Jacksum 3, the default is sha3-256.
@@ -410,25 +416,45 @@
                 Learn more on this topic by typing `jacksum --help crc:`
 
             Several algorithms, handpicked (-a <algo>+...):
-                Algorithms can be concatenated with the plus character, e. g.
-                "sha1+crc32", "sha512+sha3-512+blake2b-512", etc.
+                Multiple algorithms can be selected by concatenating the
+                algorithms by the plus character.
+                Examples: "sha1+crc32", "sha512+sha3-512+blake2b-512", etc.
+                The new algorithm resulting from all concatenated algorithms
+                returns by default only one composite value consisting of all
+                chained hash values. This feature allows you to use any
+                combination of algorithms for any predefined standard style,
+                even if the style was designed to support only one algorithm.
+                Each file is read only once even if you select multiple
+                algorithms in order to minimize I/O calls which improves the
+                performance. Also each algorithm can run in parallel if you use
+                a computer which supports multi threading.
+                You can control the performance behaviour by setting the option
+                called --threads-hashing.
+
                 If at least one plus character is found in <algorithms>, the
-                output is normalized by a hex checksum and a decimal file size.
-                You can customize that behavior by using the options -E, -F, -g,
-                and -G. Examples: "sha1+md5+crc32", "sha3-256+"
+                output is normalized by a hex lowercase checksum and a decimal
+                file size is inserted.
+                Example: "md5+", "sha256+", "sha3-256+"
+                You can disable adding the filesize by setting --filesize off.
+
+                You can customize the output behaviour by using the options -E,
+                -F, -g, -G. Especially have a look at the various tokens for
+                --format which allows you to highly customize the output to
+                meet your actual needs.
                 Available since Jacksum 1.7.0
 
-            Several algorithms, filtered by bit width (-a all:<width>)
-                In order to use all algorithms that have a particular bit-
-                length, you can use "-a all:<width>" where <width> has to be a
-                multiple of 8 such as "all:224", "all:256", "all:888", "all:1024"
+            Several algorithms, filtered by bit length (-a all:<length>)
+                In order to use all algorithms that have a particular bit-length
+                you can use "-a all:<length>" where <length> has to be a
+                multiple of 8.
+                Examples: "all:224", "all:256", "all:888", "all:1024"
                 Available since Jacksum 3.0.0
 
             Several algorithms, filtered by a string (-a all:<string>)
                 In order to use all algorithms that matches a particular string,
                 you can use "-a all:<string>" where <string> can be any string.
-                Algorithm IDs and Algorithm alias IDs are being searched, such
-                as "all:skein", "all:sha3-", "all:fnv", "all:whirlpool"
+                Algorithm IDs and Algorithm alias IDs are being searched.
+                Examples: "all:skein", "all:sha3-", "all:fnv", "all:whirlpool"
                 Available since Jacksum 3.0.0
 
             All algorithms (-a all):
@@ -438,18 +464,18 @@
                 If "all" is used, the output is normalized by a hex checksum
                 and a decimal file size.
 
-            Find an unknown algorithm (-a unknown:<width>):
+            Find an unknown algorithm (-a unknown:<length>):
                 If you only know both the input and the output, and if you want
                 to know the algorithm that has been used to produce the output,
-                you can set <algorithm> to unknown:<width>. Replace
-                <width> with the length of the digest in bits. In that case,
+                you can set <algorithm> to unknown:<length>. Replace
+                <length> with the length of the digest in bits. In that case,
                 all supported algorithms will be tested whether there is one
                 which can produce the expected output. Also a list of well known
                 CRCs will be checked, and finally all CRC-algorithms will be
                 tested by brute force (init and xorOut are set to either
                 all bits zero or all bits one while refIn and refOut are set to
                 either true or false for all potential polynomials of the given
-                width). Please be patient! Both options -q and -e are required
+                length). Please be patient! Both options -q and -e are required
                 in this case.
                 Available since Jacksum 3.0.0, see also -V, -e, -E, -q
 
@@ -591,43 +617,48 @@
             Available since Jacksum 3.0.0
 
 
-    -C <compatibility>
-    --compat <compatibility>
-    --style <compatibility>
-            Specifies the compatibility behavior of Jacksum for both input
+    -C <compatibility style>
+    --compat <compatibility style>
+    --style <compatibility style>
+            Specifies the compatibility behaviour of Jacksum for both input
             format and output format. Replace <compatibility> with one of the
-            predefined keywords bsd or linux-tagged, fciv, linux or
-            linux-untagged, sfv, openssl, solaris-tagged or solaris-untagged in
-            order to get a predefined behavior or replace it with a file that
-            contains the properties that are required for a compatibility file.
+            predefined keywords ad described below in order to get a predefined
+            behaviour or replace it with a file that contains the properties
+            that are required for a compatibility file.
             To get the properties of one of the predefined compatibility files,
             add the option --info. Example: `jacksum -C bsd --info`
             <compatibility> can be used for the hashing mode, the check mode
             and the info mode.
 
-            calculating/hashing mode:
-                During normal hashing of files/messages the <compatibility>
-                determines the actual output format only. The algorithm
-                (--algorithm), the encoding of the hash (--encoding), and the
-                format (--format) will be used as defined in <compatibility>.
-                If <compatibility> supports the algorithm to be specified by the
-                user you can set -a to get the expected output format defined
-                in <compatibility> but with the algorithm you want. For example,
-                that allows you to print sha3-256 hashes in the legacy sfv
-                format.
+            calculating hash values mode:
+                During normal hashing of files/messages the <compatibility
+                style> determines the actual output format only. The algorithm
+                (--algorithm), the encoding for the representation of the hash
+                value (--encoding), and the format (--format) are used as
+                defined in <compatibility style>.
 
-            verification/check mode:
+                If <compatibility style> supports the algorithm to be specified
+                by the user you can set option -a to get the expected output
+                format defined in <compatibility style> but with the algorithm
+                you want. For example, that allows you to print sha3-256 hashes
+                in the legacy sfv format.
+
+                if <compatibility style> supports the GNU file name escaping
+                formatter to be enabled by the user, you can set option
+                --gnu-filename-escaping to tag all lines that contain file names
+                that have been escaped by that feature.
+
+            verify hash values mode:
                 Jacksum can not only read output that has been produced by
                 itself, it is also able to read output produced by other tools.
                 For being compatible with both well and not so well known
                 tools, you can specify one of the predefined build-in parsers
                 or define your own parser by providing a short property file.
 
-                In check mode (if option --check has been set), the
-                <compatibility> determines the parser that is used to read the
-                the file content properly. You can specify the input file by
-                option -c (--check-file). With -C you can check against a list
-                that was created by a different application or if you have
+                In check mode (if option -c resp. --check-file has been set),
+                the <compatibility style> determines the parser that is used to
+                read the file content properly. With -C you can check against a
+                list that was created by a different application or if you have
                 generated a list with Jacksum and the -F option was in use.
 
                 To specify the character set of the actual input file use the
@@ -642,10 +673,11 @@
                 in the compatibility file are printed out.
 
 
-            For <compatibility> the following predefined compatibility files
-            are supported:
+            For <compatibility style> the following predefined compatibility
+            files are supported:
 
-                linux-tagged or bsd
+                bsd
+                    Aliases: bsd-tagged, linux-tagged, gnu-linux-tagged
                     A common lightweight plain text file format on BSD systems
                     and GNU/Linux. The algorithm info is stored in the file
                     (therefore it is called "tagged").
@@ -663,11 +695,53 @@
                           and later
 
                     The compat file works with any algorithm that is supported
+                    by Jacksum, it also works with concatenated algorithms.
+                    GNU escaping can be disabled, see also option
+                    --gnu-filename-escaping.
+                    If you don't specify -a, the algo defaults to sha3-256.
+                    Available since Jacksum 3.0.0.
+
+
+                bsd-r
+                    Alias: bsd-untagged, bsd-reversed
+                    A common lightweight plain text file format on BSD systems.
+                    The algorithm info is not stored in the file
+                    (therefore it is called "untagged"). The BSD reversed mode
+                    format is similar to the GNU untagged format, but doesn't
+                    use a character to distinguish binary and text modes.
+
+                    This compatibility file can print and parse the output like
+                    that of the programs
+
+                        - md5, sha1, sha224, sha256, sha384, sha512,
+                          sha512t256, rmd16, skein256, skein512, skein1024
+                          with the -r option on BSD systems
+
+                    The compat file works with any algorithm that is supported
+                    by Jacksum, it works even with concatenated algorithms.
+                    GNU escaping can be disabled, see also option
+                    --gnu-filename-escaping.
+                    If you don't specify -a, the algo defaults to sha3-256.
+                    Available since Jacksum 3.0.0.
+
+
+                fciv
+                    File Checksum Integrity Verifier. It is a lightweight plain
+                    text file format from Microsoft.
+
+                    This compatibility file can print and parse the output like
+                    that of the calls "FCIV -sha1" or "FCIV -md5" on Microsoft
+                    Windows.
+
+                    The compat file works with any algorithm that is supported
                     by Jacksum, it works even with concatenated algorithms. If
-                    you don't specify -a, the algo defaults to sha3-256.
+                    you don't specify -a, the algorithm defaults to sha1,
+                    because that is the strongest algorithm that FCIV supports.
+                    Available since Jacksum 3.0.0.
 
 
-                linux-untagged or linux
+                gnu-linux
+                    Aliases: linux, linux-untagged, gnu-linux-untagged
                     A common lightweight plain text file format on GNU/Linux
                     and macOS, without algorithm info in the file (untagged).
 
@@ -682,22 +756,46 @@
                         - shasum on macOS
 
                     The compat file works with any algorithm that is supported
-                    by Jacksum, it works even with concatenated algorithms. If
-                    you don't specify -a, the algorithm defaults to sha3-256.
+                    by Jacksum, it works even with concatenated algorithms.
+                    GNU escaping can be disabled, see also option
+                    --gnu-filename-escaping.
+                    The binary mode tag is set to '*' on Windows, and ' ' on
+                    non-Windows systems.
+                    If you don't specify -a, the algorithm defaults to sha3-256.
+                    Available since Jacksum 3.0.0.
 
 
-                fciv
-                    File Checksum Integrity Verifier. It is a lightweight plain
-                    text file format from Microsoft.
+                openssl-dgst
+                    Aliases: openssl, openssl-tagged
+                    A lightweight plain text file format used by openssl.
 
-                    This compatibility file can print and parse the output like
-                    that of the calls "FCIV -sha1" or "FCIV -md5" on Microsoft
-                    Windows.
+                    This compatibility file can print and parse the output
+                    like that of the openssl program with dgst parameter.
 
                     The compat file works with any algorithm that is supported
-					by Jacksum, it works even with concatenated algorithms. If
-					you don't specify -a, the algorithm defaults to sha1,
-					because that is the strongest algorithm that FCIV supports.
+                    by Jacksum, it works even with concatenated algorithms.
+                    GNU escaping can be disabled, see also option
+                    --gnu-filename-escaping.
+                    If you don't specify -a, the algorithm defaults to sha3-256.
+                    Available since Jacksum 3.0.0.
+
+
+                openssl-dgst-r
+                    Aliases: openssl-r, openssl-untagged
+                    A lightweight plain text file format used by openssl.
+
+                    This compatibility file can print and parse the output
+                    like that of the openssl program with program arguments
+                    "dgst -r" which prints the digest in coreutils format.
+                    The binary mode flag is set always to "*", even on
+                    GNU/Linux.
+
+                    The compat file works with any algorithm that is supported
+                    by Jacksum, it works even with concatenated algorithms.
+                    GNU escaping can be disabled, see also option
+                    --gnu-filename-escaping.
+                    If you don't specify -a, the algorithm defaults to sha3-256.
+                    Available since Jacksum 3.0.0.
 
 
                 sfv
@@ -706,48 +804,66 @@
                     initially designed for crc32 only.
 
                     The compat file works with any algorithm that is supported
-                    by Jacksum, it works even with concatenated algorithms. If
-                    you don't specify -a, the algorithm defaults to crc32,
+                    by Jacksum, it works even with concatenated algorithms.
+                    If you don't specify -a, the algorithm defaults to crc32,
                     because it is the algorithm that was used during the
                     original design of the SFV format.
+                    Available since Jacksum 3.0.0.
 
 
-                solaris-tagged
+                solaris-digest
+                    Alias: solaris-untagged
                     A lightweight plain text file format on Solaris with
                     algorithm info in the file.
 
                     This compatibility file can print and parse the output like
-                    that of the tagged call "digest -v -a <algo>" on Solaris.
+                    that of the tagged call "digest -a <algo>" on Solaris.
 
                     The compat file works with any algorithm that is supported
-                    by Jacksum, it works even with concatenated algorithms. If
-                    you don't specify -a, the algorithm defaults to sha3-256.
+                    by Jacksum, it works even with concatenated algorithms.
+                    If you don't specify -a, the algorithm defaults to sha3-256.
+                    Available since Jacksum 3.0.0.
 
 
-                solaris-untagged
+                solaris-digest-v
+                    Alias: solaris-tagged
                     A lightweight plain text file format on Solaris without
                     algorithm info in the file.
 
                     This compatibility file can print and parse the output like
-                    that of the untagged call "digest -a <algo>" on Solaris.
+                    that of the untagged call "digest -v -a <algo>" on Solaris.
 
                     The compat file works with any algorithm that is supported
                     by Jacksum, it works even with concatenated algorithms. If
                     you don't specify -a, the algorithm defaults to sha3-256.
+                    Available since Jacksum 3.0.0.
 
 
-                openssl
-                    A lightweight plain text file format used by openssl.
+            A dragon view about the features of the <compatibility styles>:
 
-                    This compatibility file can print and parse the output
-                    like that of the openssl program.
+                <compatibility>    |algo |algo |hash |file |file |file |
+                                   |selec|name |value|size |time |name |
+                                   |table|in   |encod|     |stamp|escap|
+                                   |     |file |ing  |     |     |ing  |
+                ___________________|_____|_____|_____|_____|_____|_____|
+                default            |  *  |  -  |  *  |  d  |  d  |  e  |
+                bsd                |  *  |  E  |  h  |  -  |  -  |  e  |
+                bsd-r              |  *  |  -  |  h  |  -  |  -  |  e  |
+                fciv               |  *  |  -  |  h  |  -  |  -  |  -  |
+                gnu-linux          |  *  |  -  |  h  |  -  |  -  |  e  |
+                openssl-dgst       |  *  |  E  |  h  |  -  |  -  |  e  |
+                openssl-dgst-r     |  *  |  -  |  h  |  -  |  -  |  e  |
+                sfv                |  *  |  -  |  H  |  -  |  -  |  -  |
+                solaris-digest     |  *  |  -  |  h  |  -  |  -  |  d  |
+                solaris-digest-v   |  *  |  E  |  h  |  -  |  -  |  d  |
 
-                    The compat file works with any algorithm that is supported
-                    by Jacksum, it works even with concatenated algorithms. If
-                    you don't specify -a, the algorithm defaults to sha3-256.
-
-
-            Available since Jacksum 3.0.0.
+                Legend: * = any
+                        - = not available
+                        d = disabled by default, can be enabled
+                        e = enabled by default, can be disabled
+                        E = enabled by default, cannot be disabled
+                        h = hex
+                        H = hex, uppercase
 
 
     --charset-check-file <charset>
@@ -837,8 +953,8 @@
 
 
     --copyright
-           prints out the copyrights and license information for all portions
-           of the software that Jacksum licensed. See also --license.
+            prints out the copyrights and license information for all portions
+            of the software that Jacksum licensed. See also --license.
 
 
     -d
@@ -878,26 +994,43 @@
                 ________________________________________________________________
 
                 bin                  binary
+
                 dec                  decimal
+
                 oct                  octal
+
                 hex                  hexadecimal in lowercase chars (same as -x)
                                      Options -g and -G are taken into account
-                hexup                deprecated in 3.0, alias for hex-uppercase
+
                 hex-lowercase        alias for hex (3.0)
+
+                hexup                deprecated in 3.0, alias for hex-uppercase
+
                 hex-uppercase        hexadecimal in uppercase chars (same as -X)
                                      Options -g and -G are considered (3.0)
 
                 bb                   alias for bubblebabble
+
                 bubblebabble         BubbleBabble (used by OpenSSH and SSH2)
+
                 base16               Base16 (RFC 4648)
+
                 base32               Base32 (RFC 4648)
+
                 base32-nopadding     Base32, no padding (RFC 4648) (3.0)
+
                 base32hex            Base32hex (RFC 4648) (3.0)
+
                 base32hex-nopadding  Base32hex, no padding (RFC 4648) (3.0)
+
                 base64               Base64 (RFC 4648)
+
                 base64-nopadding     Base64, no padding (RFC 4648) (3.2)
+
                 base64url            Base64 for URL (RFC 4648) (3.0)
+
                 base64url-nopadding  Base64 for URL, no padding (RFC4648) (3.2)
+
                 z-base-32            z-base-32 (3.1)
 
             Available since Jacksum 1.6.0 if not stated otherwise,
@@ -913,6 +1046,22 @@
             Available since Jacksum 3.0.0
 
 
+    --filesize <boolean>
+            by default or if this option is omitted, the file size is added to
+            the output if you select an algorithm that also adds the file size
+            to the output in order to be more reliable for integrity checks
+            (usually that applies to simple checksums and CRCs). Also if you
+            select multiple algorithms the file size will be added by default.
+            If you like to control whether the file size should be added or not,
+            you could use this option with the following values for <boolean>:
+
+                yes|on|true|1|enabled    enables the file size
+
+                no|off|false|0|disabled  disables the file size
+
+            Available since Jacksum 3.3.0
+
+
     -F <format>
     --format <format>
             With this option you can set a customizable output format if the
@@ -922,11 +1071,12 @@
             all tokens will be replaced with their corresponding values.
             The following tokens are supported:
 
-                <token>                  description
+                <token>                  Description
                 ________________________________________________________________
 
                 #ALGONAME                will be replaced by the name of the
-                                         algorithm.
+                                         selected algorithm.
+
                 #ALGONAME{<i>}           If the character called + has been used
                                          to separate multiple algorithms by
                                          option -a, the token will be replaced
@@ -935,19 +1085,51 @@
                                          use the single character called i
                                          rather than a number, it works like
                                          an automatic index. (1.7)
+
                 #ALGONAME{lowercase}     alias for #ALGONAME (3.0)
+
                 #ALGONAME{<i>,lowercase} alias for #ALGONAME{i} (3.0)
+
                 #ALGONAME{uppercase}     like #ALGONAME, but the name of the
                                          algorithm appears in uppercase. (3.0)
+
                 #ALGONAME{<i>,uppercase} like #ALGONAME{i}, but the name of the
                                          algorithm appears in uppercase. (3.0)
+
+                #ALGONAMES               plural. Will be replaced by the name of
+                                         the selected algorithm. If multiple
+                                         algorithms have been selected, each
+                                         algorithm name is separated by a comma.
+                                         (3.3)
+
+                #ALGONAMES{lowercase}    like #ALGONAMES, but the name(s) of the
+                                         algorithm(s) appear in lowercase. (3.3)
+
+                #ALGONAMES{uppercase}    like #ALGONAMES, but the name(s) of the
+                                         algorithm(s) appear in uppercase. (3.3)
+
+                #BINTAG                  On Microsoft Windows this token is
+                                         replaced by a '*', on all other
+                                         platforms it is replaced by a ' '.
+                                         (3.3)
+
+                #ESCAPETAG               if the option called
+                                         --gnu-filename-escaping is enabled, the
+                                         <token> will be replaced by a single
+                                         backslash. If the option is disabled
+                                         (default), it will be replaced by an
+                                         empty string.
+                                         See also --gnu-filename-escaping  (3.3)
+
                 #HASH                    will be replaced by the hash, CRC or
                                          checksum value (depends on the
-                                         options -a, -E, -g, -G, -x, -X)
+                                         options -a, -E, -g, -G, -x, -X) (3.3)
+
                 #HASH{<encoding>}        The token will be replaced with the
                                          encoded checksum. Replace <encoding>
                                          with a supported encoding. For valid
                                          encoding values see option -E. (1.7)
+
                 #HASH{<i>}               If the character called + has been used
                                          to separate multiple algorithms by
                                          option -a, the token will be replaced
@@ -955,33 +1137,56 @@
                                          by a number. If you use the character
                                          called i rather than a number, it works
                                          like an automatic index. (1.7)
+
                 #HASH{<algo>}            the token will be replaced with the
                                          hash identified by its algorithm
                                          name. (3.0)
+
                 #HASH{<i>,<encoding>}    like #HASH{<i>}, but with an explicit
                                          encoding (3.0)
+
                 #HASH{<algo>,<encoding>} like #HASH{<algo>}, but with an
                                          explicit encoding (3.0)
+
+                #HASHES                  plural. Token will be replaced by the
+                                         hash, CRC or checksum value. If
+                                         multiple algorithms have been selected,
+                                         each hash value is separated by a comma
+                                         (depends on the options -a, -E, -g, -G,
+                                         -x, and -X) (3.3)
+
+                #HASHES{<encoding>}      like #HASHES, but with an explicit
+                                         encoding (3.3)
+
                 #FILENAME                will be replaced by the file name and
                                          path (depends on -P)
+
                 #FILENAME{name}          will be replaced by the file name (1.6)
+
                 #FILENAME{path}          will be replaced by the file path (1.6)
+
                 #FILESIZE                will be replaced by the file size
+
                 #LENGTH                  is an alis for #FILESIZE (3.0)
+
                 #SEPARATOR               will be replaced by the separator which
                                          you can specify with -s
+
                 #SEQUENCE                will be replaced by the hexadecimal
                                          representation of the sequence which
                                          you can specify with -q (3.0)
+
                 #SEQUENCE{<encoding>}    like #SEQUENCE, but with explicit
                                          encoding (3.0)
+
                 #TIMESTAMP               will be replaced by the time stamp
                                          (depends on -t)
+
                 #QUOTE                   will be replaced by one quote char (")
 
-            Aliases for #HASH are #CHECKSUM are #DIGEST, and #FINGERPRINT.
+            Aliases for #HASH are #CHECKSUM, #DIGEST, and #FINGERPRINT.
             Available since Jacksum 1.5.0, if not other specified,
-            see also -a, -E, -g, -G, -P, -s, -t, -x, -X
+            see also -a, -E, -g, -G, --gnu-filename-escaping, -P, -s, -t, -x, -X
 
 
     -g <count>
@@ -1000,6 +1205,42 @@
             Available since Jacksum 1.6.0, see also -E, -g, -x and -X
 
 
+    --gnu-filename-escaping <boolean>
+            On GNU/Linux and Unix operating systems, file names could contain
+            problematic characters such as newlines, and carriage returns.
+            The GNU Coreutils suggests to escape problematic characters in file
+            names with a backslash which ensures a single line per file on
+            standard output. The backslash itself also needs to be escaped.
+            That feature was introduced in the GNU Coreutils release 8.25 from
+            January 2016.
+
+            Jacksum supports file name escaping as suggested by GNU for the
+            default output, the custom formatter (see option --format), and for
+            the style formatters (see option --style).
+
+            By default or if the option is omitted, the style that has been
+            selected determines whether file name escaping is enabled or not.
+            Most styles allow to toggle the feature, and you can use this option
+            with the following values for <boolean> to control the actual
+            behaviour explicitly:
+
+                yes|on|true|1|enabled    enables the GNU file name escaping
+
+                no|off|false|0|disabled  disables the GNU file name escaping
+
+            The default style enables the feature on GNU/Linux and Unix systems
+            only. On Microsoft Windows it is disabled, because on Windows
+            it is not allowed to use newlines or carriage returns in filenames,
+            and it makes no sense to enable it on Windows.
+
+            If file name escaping is enabled (implicitly or explicitly) and if a
+            file contains a backslash, newline, or carriage return, the line
+            starts with a backslash, and the problematic characters in the file
+            name are escaped with a backslash.
+
+            Available since Jacksum 3.3.0, see also -F, token #ESCAPETAG
+
+
     --header
             prints a header as a comment. The string that is used to mark a
             line as a comment is read from the compatibility file if -C has
@@ -1014,7 +1255,7 @@
                 - working directory of invocation
                 - invocation args
 
-            Available since Jacksum 3.2.0.
+            Available since Jacksum 3.3.0.
 
 
     -h [language] [word]
@@ -1125,8 +1366,8 @@
                         horizontal tab). A file name that contains space
                         characters has to be enclosed in double quotes. This is
                         useful if Jacksum operates in Windows' shells where
-                        Jacksum isn't able to accept parameters resp. filenames
-                        that contain Unicode characters.
+                        Jacksum isn't able to accept program arguments resp.
+                        file names that contain Unicode characters.
 
 
     --legacy-stdin-name
@@ -1152,7 +1393,7 @@
             If you want to store the default output in order to perform an
             integrity check later, you shall not set this option, because
             without path information it is impossible to find the files again.
-            Available since Jacksum 3.2.0, see also, -P, --path-relative-to,
+            Available since Jacksum 3.3.0, see also, -P, --path-relative-to,
             and --path-absolute
 
 
@@ -1174,29 +1415,41 @@
 
     --path-absolute
     --absolute
-           By default paths are printed relatively if you pass relative paths
-           as the program arguments, and paths are printed absolutely if you
-           pass absolute paths as the program arguments. If this option is set,
-           paths are printed absolutely in all cases.
-           Available since Jacksum 3.2.0, see also -P, --path-relative-to,
-           and --no-path
+            By default paths are printed relatively if you pass relative paths
+            as the program arguments, and paths are printed absolutely if you
+            pass absolute paths as the program arguments. If this option is set,
+            paths are printed absolutely in all cases.
+            Available since Jacksum 3.3.0, see also -P, --path-relative-to,
+            and --no-path
 
 
     --path-relative-to <path>
     --relative-to <path>
-           By default paths are printed relatively if you pass relative paths
-           as the program arguments, and paths are printed absolutely if you
-           pass absolute paths as the program arguments.
+            By default paths are printed relatively if you pass relative paths
+            as the program arguments, and paths are printed absolutely if you
+            pass absolute paths as the program arguments.
 
-           If this option is set during calculation mode, the paths of the
-           file objects are printed relative to the <path>. If <path> points
-           to a file rather than to a folder, the folder name of the file is
-           used for <path>.
+            If this option is set during calculation mode, the paths of the
+            file objects are printed relative to the <path>. If <path> points
+            to a file rather than to a folder, the folder name of the file is
+            used for <path>. If a path cannot be relativized to <path>,
+            (e.g. if both paths have a different root on Microsoft Windows),
+            the path is returned non-relativized.
 
-           If this option is set during check mode, the path for each file
-           object in the check file is simply prepended by <path>.
-           Available since Jacksum 3.2.0, see also -P, --path-absolute,
-           and --no-path
+            If this option is set during check mode, the path for each file
+            object in the check file is simply prepended by <path>.
+            Available since Jacksum 3.3.0, see also -P, --path-absolute,
+            and --no-path
+
+
+    --path-relative-to-entry <number>
+    --relative-to-entry <number>
+            Sets the option --path-relative-to <number>, where <number> is
+            the line number that is stored in the file list, specified by
+            --file-list. <number> starts at 1, and <number> has to be greater
+            than 0. This option requires the option --file-list. If file list is
+            empty, this option is ignored.
+            Available since Jacksum 3.3.0, see also --path-relative-to
 
 
     -P <char>
@@ -1304,7 +1557,7 @@
             By default Jacksum reads from regular files, directories, and
             symbolic links during recursively directory on all supported
             platforms.
-            You can change the behavior of following symbolic links by
+            You can change the behaviour of following symbolic links by
             setting the options -f and/or -d.
 
             In Unix-like operating systems there are additional file types
@@ -1382,6 +1635,54 @@
             If the default parser isn't able to parse the output you still
             could write your own compatibility file, see also -C.
             Available since Jacksum 1.0.0, see also -F
+
+
+    --threads-hashing <threads>
+            if multiple algorithms have been selected for calculation or
+            verification, the value of <threads> sets the maximum number
+            of parallel hashing threads. Each working thread can calculate
+            one hash value using a particular algorithm.
+            You can select more algorithms for parallelism than <threads> are
+            available.
+            The LPT-Algorithm (Longest Processing Time) is used which means
+            that the slowest algorithm selected determines the minimum
+            computation time.
+            By default, if this option is omitted, or if <threads> is set to
+            the value "max", <threads> is set to the number of available
+            processors. You can set <threads> above the value of max, but you
+            won't get better performance, because you can only use the computing
+            power that is physically available.
+
+
+    --threads-reading <threads>
+            sets the number of parallel working reading threads. That means how
+            many threads are allowed to read files from the file system at the
+            same time.
+
+            By default, if this option is omitted, <threads> is set to 1. If
+            <threads> is set to 1, the output is produced in a predictable
+            order. If <threads> is set to a value greater than 1, the output is
+            produced in an unpredictable order, because the actual load on the
+            system can affect the speed of each thread. If <threads> is set to
+            the value "max", <threads> is set to the number of available
+            processors.
+
+            Recommendations:
+
+                - Set <threads> to a large value or even to max if you want to
+                  read/hash files from solid-state drives (SSD), because those
+                  drives have no physical moving parts, they are fast, and they
+                  benefit from multiple readers. You could set <threads> greater
+                  than "max", but usually you won't get better reading
+                  performance in this case.
+
+                - Set <threads> to 1 if you want to read/hash files from HDDs,
+                  CD-ROMs, DVDs, or external connected drives, because those
+                  drives don't benefit from multiple readers. Actually the
+                  opposite is the the case. A larger value for <threads> can
+                  decrease the read performance dramatically in those cases.
+                  Set <threads> to 1 if if you want the output in a predictable
+                  order.
 
 
     -t <format>
@@ -1511,7 +1812,8 @@
             is set to default.
             If you set one of the following options, <control set> is set to
             all, because usually you don't want to miss any information for
-            those operations: --check-file, --check-line, and -a unknown:<width>
+            those operations: --check-file, --check-line, and
+            -a unknown:<length>.
             If you set option --version , <control set> ist set to none.
             If you set option --info, <control set> is set to default again.
             Available since Jacksum 1.6.0
@@ -1555,10 +1857,13 @@
     adler32, adler-32
             algorithm:
                 Adler-32
+
             length:
                 32 bits
+
             type:
                 checksum
+
             published:
                 1995
 
@@ -1604,21 +1909,26 @@
 
             since:
                 Jacksum 1.0.0, alias "adler-32" since 1.2.0
+
             implementation:
                 java.util.zip.Adler32 as provided by the JDK.
                 The alternate implementation from net.jacksum.algorithms is used
                 if option -A has been specified.
 
 
-    blake<w>, blake-<w>
+    blake<length>, blake-<length>
             algorithm:
-                BLAKE-<w>
+                BLAKE-<length>
+
             length:
                 224, 384, 256 or 512 bits
+
             type:
                 cryptographic hash function
+
             published:
                 12/2010
+
             website:
                 https://131002.net/blake/
 
@@ -1632,22 +1942,28 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
-                fr.cryptohash.BLAKE<w>
+                fr.cryptohash.BLAKE<length>
 
 
-    blake2b, blake2b-<w>, b2sum, b2sum-<w>
+    blake2b, blake2b-<length>, b2sum, b2sum-<length>
             algorithm:
                 BLAKE2b
+
             length:
                 freely selectable, as long as it is a multiple of 8 and not
-                greater than 512. If <w> is omitted, <w> is set to 512
+                greater than 512. If <length> is omitted, <length> is set to 512
+
             type:
                 cryptographic hash function
+
             published:
                 12/2012
+
             broken:
                 no
+
             website:
                 https://blake2.net
 
@@ -1660,7 +1976,7 @@
             compatibility:
                 - 7z:              -
                 - Azure Cloud Shell (Common Base Linux 10):
-                                   /usr/bin/b2sum [-l <w>]
+                                   /usr/bin/b2sum [-l <length>]
                 - Angstrom:        -
                 - BeOS:            -
                 - BusyBox:         -
@@ -1669,13 +1985,13 @@
                 - FreeBSD:         -
                 - FreeDOS:         -
                 - GNU/Hurd (GNU Coreutils 8.26+ 11/2016):
-                                   /usr/bin/b2sum [-l <w>]
+                                   /usr/bin/b2sum [-l <length>]
                 - GNU/Hurd (GNU Coreutils 9.0+ 09/2021):
-                                   /usr/bin/cksum -a blake2b [-l <w>]
+                                   /usr/bin/cksum -a blake2b [-l <length>]
                 - GNU/Linux (GNU Coreutils 8.26+ 11/2016):
-                                   /usr/bin/b2sum [-l <w>]
+                                   /usr/bin/b2sum [-l <length>]
                 - GNU/Linux (GNU Coreutils 9.0+ 09/2021):
-                                   /usr/bin/cksum -a blake2b [-l <w>]
+                                   /usr/bin/cksum -a blake2b [-l <length>]
                 - HP-UX:           -
                 - IBM AIX:         -
                 - Java:            -
@@ -1685,32 +2001,37 @@
                 - MS-DOS:          -
                 - NetBSD:          -
                 - NextStep:        -
-                - openSUSE:        /usr/bin/b2sum [-l <w>]
+                - openSUSE:        /usr/bin/b2sum [-l <length>]
                 - OpenSSL 1.1.0+:  openssl dgst -blake2b512
                 - PHP:             -
                 - Plan 9:          -
                 - Python 3.6+:     hashlib.blake2b
                 - Solaris:         -
                 - Tru64:           -
-                - Ubuntu 17.04+:   /usr/bin/b2sum [-l <w>]
+                - Ubuntu 17.04+:   /usr/bin/b2sum [-l <length>]
                 - Windows:         -
 
             since:
                  Jacksum 3.0.0
 
 
-    blake2s, blake2s-<w>
+    blake2s, blake2s-<length>
             algorithm:
                 BLAKE2s
+
             length:
                 freely selectable, as long as it is a multiple of 8 and not
-                greater than 256. If <w> is omitted, w is set to 256
+                greater than 256. If <length> is omitted, <length> is set to 256.
+
             type:
                 cryptographic hash function
+
             published:
                 12/2012
+
             broken:
                 no
+
             website:
                 https://blake2.net
 
@@ -1748,6 +2069,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 org.bouncycastle.crypto.digests.Blake2s
 
@@ -1755,12 +2077,16 @@
     blake3, blake3-256
             algorithm:
                 BLAKE3
+
             length:
                 256 bits
+
             type:
                 cryptographic hash function
+
             published:
                 01/2020
+
             broken:
                 no
             website:
@@ -1801,6 +2127,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 io.github.rctcwyvrn.blake3
 
@@ -1808,8 +2135,10 @@
     cksum
             algorithm:
                 POSIX 1003.2 CRC algorithm
+
             length:
                 32 bits
+
             type:
                 checksum, based on CRC
 
@@ -1869,6 +2198,7 @@
 
             since:
                  Jacksum 1.0.0
+
             implementation:
                  crc:32,04C11DB7,0,false,false,FFFFFFFF,false
 
@@ -1876,8 +2206,10 @@
     cksum_minix
             algorithm:
                 cksum algorithm on Minix 3.2.0 and earlier
+
             length:
                 32 bits
+
             type:
                 checksum
 
@@ -1920,22 +2252,24 @@
                 Jacksum 3.0.0
 
 
-    crc:<params>
+    crc:<width,poly,init,refIn,refOut,xorOut[,incLen[,xorLen]]>
             algorithm:
                 CRC (generic)
+
             length:
                 8..64 bits
+
             type:
                 CRC
 
             comment:
                 With this generic CRC you can specify all CRC-algorithms which
-                can be described by the famous
-                "Rocksoft (tm) Model CRC Algorithm".
-                The default encoding is decimal.
-                <params> must have at least 6 values, which have
-                to be separated by a comma. The required
-                params are: width,poly,init,refIn,refOut,xorOut
+                can be described by the famous "Rocksoft (tm) Model CRC
+                Algorithm". The default encoding is decimal. Parameters after
+                crc: must have at least 6, and can have 7 or 8 values. All
+                values have to be separated by a comma. The required parameters
+                are: width,poly,init,refIn,refOut,xorOut. The optional
+                parameters are incLen, and xorLen.
 
                     width
                         width of the crc, expressed in bits. This is one less
@@ -2016,8 +2350,10 @@
     crc8, crc-8
             algorithm:
                 CRC-8
+
             length:
                 8 bits
+
             type:
                 CRC
 
@@ -2030,16 +2366,18 @@
 
             since:
                 Jacksum 1.6.0
-                implementation:
-            implementation:
+
+             implementation:
                 8,7,0,false,false,0
 
 
     crc16, crc-16
             algorithm:
                 CRC-16 (ARC)
+
             length:
                 16 bits
+
             type:
                 CRC
 
@@ -2052,6 +2390,7 @@
 
             since:
                 Jacksum 1.2.0
+
             implementation:
                 crc:16,8005,0,true,true,0
 
@@ -2059,8 +2398,10 @@
     crc16_x25, crc-16_x-25, fcs16, fcs-16
             algorithm:
                 CRC-16 (Frame Checking Sequence)
+
             length:
                 16 bits
+
             type:
                 CRC
 
@@ -2070,6 +2411,7 @@
 
             since:
                 Jacksum 1.5.0 (aliases _x25 and _x-25 since 1.7.0)
+
             implementation:
                 crc:16,1021,FFFF,true,true,FFFF
 
@@ -2077,8 +2419,10 @@
     crc16_minix, crc-16_minix
             algorithm:
                 Minix' crc
+
             length:
                 16 bits
+
             type:
                 checksum
 
@@ -2087,6 +2431,7 @@
                 described by the Rocksoft-Model, because it uses a non-standard
                 update method which won't be fixed due to compatibility reasons.
                 See also https://jacksum.net/downloads/minix-bug-151.txt
+                or https://bit.ly/minix-bug-id-151
 
             compatibility:
                 - 7z:              -
@@ -2119,6 +2464,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 based on crc:16,1021,0,false,false,0
 
@@ -2126,8 +2472,10 @@
     crc24, crc-24
             algorithm:
                 CRC-24
+
             length:
                 24 bits
+
             type:
                 CRC
 
@@ -2145,8 +2493,10 @@
     crc32, crc-32, fcs32, fcs-32
             algorithm:
                 CRC-32
+
             length:
                 32 bits
+
             type:
                 CRC
 
@@ -2189,6 +2539,7 @@
             since:
                 Jacksum 1.0.0, alias crc-32 since 1.2.0, aliases fcs32 and
                 fcs-32 since 1.5.0
+
             implementation:
                 java.util.zip.CRC32 as provided by the JDK or
                 net.jacksum.algorithms.crcs.FCS32 (if option -A is set) which
@@ -2199,8 +2550,10 @@
     crc32c, crc-32c
             algorithm:
                 CRC-32c (iSCSI)
+
             length:
                 32 bits
+
             type:
                 CRC
 
@@ -2243,6 +2596,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 java.util.zip.CRC32c as provided by the JDK, or if option -A
                 has been set, net.jacksum.algorithms.crcs.CrcGeneric with
@@ -2252,8 +2606,10 @@
     crc32_bzip2, crc-32_bzip-2
             algorithm:
                 CRC-32 (bzip2)
+
             length:
                 32 bits
+
             type:
                 CRC
 
@@ -2262,6 +2618,7 @@
 
             since:
                 Jacksum 1.7.0
+
             implementation:
                 crc:32,04C11DB7,FFFFFFFF,false,false,FFFFFFFF
 
@@ -2269,8 +2626,10 @@
     crc32_mpeg2, crc-32_mpeg-2
             algorithm:
                 CRC-32 (MPEG-2)
+
             length:
                 32 bits
+
             type:
                 CRC
 
@@ -2280,6 +2639,7 @@
 
             since:
                 Jacksum 1.4.0
+
             implementation:
                 crc:32,04C11DB7,FFFFFFFF,false,false,0
 
@@ -2287,9 +2647,11 @@
     crc32_php, crc-32_php
             algorithm:
                 CRC-32 (PHP's crc32)
+
             length:
                 32 bits
-            typ:
+
+            type:
                 CRC
 
             comment:
@@ -2330,6 +2692,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 crc:32,04C11DB7,FFFFFFFF,false,false,FFFFFFFF
                 using reflected bytes for the output
@@ -2338,8 +2701,10 @@
     crc32_ubi, crc-32_ubi, ubicrc32, crc32_jamcrc, crc-32_jamcrc
             algorithm:
                 CRC-32 (UBICRC32 and JAMCRC)
+
             length:
                 32 bits
+
             type:
                 CRC
 
@@ -2382,6 +2747,7 @@
 
         since:
             Jacksum 3.0.0
+
         implementation:
             crc:32,04C11DB7,FFFFFFFF,true,true,0
 
@@ -2389,8 +2755,10 @@
     crc64, crc-64
             algorithm:
                 CRC-64 (ISO 3309)
+
             length:
                 64 bits
+
             type:
                 CRC
 
@@ -2401,6 +2769,7 @@
 
             since:
                 Jacksum 1.5.0
+
             implementation:
                 crc:64,1B,0,true,true,0 -E hex
 
@@ -2408,12 +2777,16 @@
     crc64_ecma, crc-64_ecma
             algorithm:
                 CRC-64 (ECMA-182)
+
             length:
                 64 Bits
+
             type:
                 CRC
+
             published:
                 1992
+
             standard:
                 ECMA-182
 
@@ -2427,6 +2800,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 crc:64,42f0e1eba9ea3693,0,false,false,0 -E hex
 
@@ -2434,8 +2808,10 @@
     crc64_go-iso, crc-64_go-iso
             algorithm:
                 CRC-64 (programming language GO, const ISO)
+
             length:
                 64 Bits
+
             type:
                 CRC
 
@@ -2451,6 +2827,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 crc:64,1b,ffffffffffffffff,true,true,ffffffffffffffff -E hex
 
@@ -2458,8 +2835,10 @@
     crc64_xz, crc-64_xz, crc64_go-ecma, crc-64_go-ecma
             algorithm:
                 CRC-64 (.xz, and prog lang GO, const ECMA)
+
             length:
                 64 Bits
+
             type:
                 CRC
 
@@ -2507,6 +2886,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 crc:64,42f0e1eba9ea3693,ffffffffffffffff,true,true,ffffffffffffffff -E hex
 
@@ -2514,14 +2894,19 @@
     dha256, dha-256
             algorithm:
                 DHA-256
+
             length:
                 256 bits
+
             type:
                 cryptographic hash function
+
             published:
                 11/2005
+
             broken:
                 no
+
             website:
                 http://www.nist.gov/hash-function (archived)
                 http://csrc.nist.gov/groups/ST/hash/documents/ChangD_DHA256.pdf
@@ -2540,21 +2925,25 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 de.flexiprovider.core.md.DHA256
 
 
-    echo<w>, echo-<w>
+    echo<length>, echo-<length>
             algorithm:
                 ECHO
             length:
                 224, 384, 256 or 512 bits
             type:
                 cryptographic hash function
+
             published:
                 2008
+
             broken:
                 no
+
             website:
                 https://crypto.orange-labs.fr/ECHO/
 
@@ -2573,15 +2962,18 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
-                fr.cryptohash.ECHO<w>
+                fr.cryptohash.ECHO<length>
 
 
     elf, elf32, elf-32
             algorithm:
                 ELF
+
             length:
                 32 bits
+
             type:
                 hash function
 
@@ -2592,6 +2984,7 @@
 
             since:
                 Jacksum 1.5.0
+
             implementation:
                 net.jacksum.algorithms.checksums
 
@@ -2599,10 +2992,13 @@
     ed2k, emule, edonkey
             algorithm:
                 eMule/eDonkey
+
             length:
                 128 bits
+
             type:
                 cryptographic hash function
+
             broken:
                 no
 
@@ -2613,6 +3009,7 @@
 
             since:
                 Jacksum 1.5.0
+
             implementation:
                 net.jacksum.algorithms.md.Edonkey
 
@@ -2620,10 +3017,13 @@
     fletcher16, fletcher-16
             algorithm:
                 Fletcher's checksum
+
             length:
                 16 bits
+
             type:
                 checksum
+
             published:
                 01/1982
 
@@ -2640,17 +3040,21 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 net.jacksum.algorithms.checksums.Fletcher16
 
 
-    fnv-0_<w>
+    fnv-0_<length>
             algorithm:
                 FNV-0
+
             length:
                 32, 64, 128, 256, 512 or 1024 bits
+
             type:
                 non-cryptographic hash function
+
             published:
                 1991
 
@@ -2660,8 +3064,8 @@
                 The FNV-0 is the historic FNV algorithm that is deprecated.
                 The FNV-0 hashes all buffers that contain only 0 octets to a
                 hash value of 0. The FNV-1 and FNV-1a hash do not suffer from
-                this minor problem. The output width <w> can vary from 32 bits
-                to 1024 bits.
+                this minor problem. The output <length> can vary from 32
+                bits to 1024 bits.
 
             since:
                 Jacksum 3.0.0
@@ -2669,20 +3073,23 @@
                 net.jacksum.algorithms.checksums.Fnv0_32 and Fnv0_n
 
 
-    fnv-1_<w>
+    fnv-1_<length>
             algorithm:
                 FNV-1
+
             length:
                 32, 64, 128, 256, 512 or 1024 bits
+
             type:
                 non-cryptographic hash function
+
             published:
                 1991
 
             comment:
                 Fowler-Noll-Vo is a non-cryptographic hash function created by
                 Glenn Fowler, Landon Curt Noll, and Phong Vo.
-                The output width <w> can vary from 32 bits to 1024 bits.
+                The output <length> can vary from 32 bits to 1024 bits.
 
             compatibility:
                 - 7z:              -
@@ -2715,17 +3122,21 @@
 
            since:
                 Jacksum 3.0.0
-            implementation:
+
+           implementation:
                 net.jacksum.algorithms.checksums.Fnv1_32 and Fnv1_n
 
 
-    fnv-1a_<w>
+    fnv-1a_<length>
             algorithm:
                 FNV-1a
+
             length:
                 32, 64, 128, 256, 512 or 1024 bits
+
             type:
                 non-cryptographic hash function
+
             published:
                 1991
 
@@ -2734,7 +3145,7 @@
                 created by Glenn Fowler, Landon Curt Noll, and Phong Vo.
                 The only difference between the FNV-1a hash and the FNV-1 hash
                 is the order of the xor and multiply in the update method.
-                The output width <w> can vary from 32 bits to 1024 bits.
+                The output <length> can vary from 32 bits to 1024 bits.
 
             compatibility:
                 - 7z:              -
@@ -2766,6 +3177,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 net.jacksum.algorithms.checksums.Fnv1a_32 and Fnv1a_n
 
@@ -2773,14 +3185,19 @@
     fork256, fork-256
             algorithm:
                 FORK-256
+
             length:
                 256 bits
+
             type:
                 cryptographic hash function
+
             published:
                 11/2005
+
             broken:
                 yes
+
             website:
                 http://www.nist.gov/hash-function (archived)
                 http://www.csrc.nist.gov/pki/HashWorkshop/2005/Nov1_Presentations/Sung_FORK-256.pdf
@@ -2802,21 +3219,27 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 de.flexiprovider.core.md.FORK256
 
 
-    fugue<w>, fugue-<w>
+    fugue<length>, fugue-<length>
             algorithm:
                 Fugue
+
             length:
                 224, 384, 256 or 512 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2008
+
             broken:
                 no
+
             website:
                 https://researcher.watson.ibm.com/researcher/view_group.php?id=3253
 
@@ -2834,21 +3257,27 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
-                fr.cryptohash.Fugue<w>
+                fr.cryptohash.Fugue<length>
 
 
-    gost[:init]
+    gost, gost:<init>
             algorithm:
                 GOST R 34.11-94
+
             length:
                 256 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1994
+
             broken:
                 2008, see also http://dx.doi.org/10.1007/978-3-540-85174-5_10
+
             standard:
                 GOST R 34.11-94
 
@@ -2857,10 +3286,10 @@
                 Published in 1994 as the Soviet Standard GOST R-34.11-94.
                 The default encoding is hexadecimal.
                 The hash function is based on the GOST block cipher
-                GOST 28147-89. If you don't specify init or if you set init to
+                GOST 28147-89. If you omit <init> or if you set <init> to
                 "default" it will initialize the underlying cipher with the
                 default S-boxes as also described in RFC 5831 (March 2010).
-                If you set init to "crypto-pro" it will initialize the cipher
+                If you set <init> to "crypto-pro" it will initialize the cipher
                 with the S-Boxes as suggested by the Crypto-Pro company in
                 January 2006 as described in RFC 4357.
                 For the GOST-Standard from 2012 see streebog.
@@ -2898,21 +3327,27 @@
 
             since:
                 Jacksum 1.6.0, init available since Jacksum 3.0.0
+
             implementation:
                 org.bouncycastle.crypto.digests.GOST3411Digest
 
 
-    groestl<w>, groestl-<w>
+    groestl<length>, groestl-<length>
             algorithm:
                 Groestl
+
             length:
                 224, 384, 256 oder 512 Bits
+
             type:
                 cryptographic hash function
+
             published:
                 01/2011
+
             broken:
                 no
+
             website:
                 http://www.groestl.info/
 
@@ -2924,19 +3359,24 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
-                fr.cryptohash.Groestl<w>
+                fr.cryptohash.Groestl<length>
 
 
     has160, has-160
             algorithm:
                 HAS-160
+
             length:
                 160 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2000
+
             broken:
                 no
 
@@ -2947,19 +3387,24 @@
 
             since:
                 Jacksum 1.7.0
+
             implementation:
                 gnu.crypto.hash.Has160 (by jonelo)
 
 
-    haval, haval_<w>_<r>
+    haval, haval_<length>_<rounds>
             algorithm:
                 HAVAL
+
             length:
                 128, 160, 192, 224 or 256 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1992
+
             broken:
                 2004, but 128 bits only,
                 see https://eprint.iacr.org/2004/199.pdf
@@ -2968,10 +3413,10 @@
                 Haval was invented by Yuliang Zheng, Josef Pieprzyk, and
                 Jennifer Seberry in 1992. The Haval message-digest algorithm has
                 a variable output length, with variable number of rounds. The
-                output length <w> can vary from 128 to 256 bits in increments of
-                32 bits. The number of rounds <r> can vary from 3 to 5. The
-                default values (just "haval") are 128 and 3.
-                The default encoding is hexadecimal.
+                output <length> can vary from 128 to 256 bits in increments of
+                32 bits. The number of <rounds> can vary from 3 to 5. The
+                default values (just "haval") are 128 and 3. The default
+                encoding is hexadecimal.
 
             compatibility:
                 - Angstrom:        -
@@ -2989,7 +3434,7 @@
                 - Kali Linux:      -
                 - macOS:           -
                 - Minix:           -
-                - PHP:             hash("haval<w>,<r>", $input);
+                - PHP:             hash("haval<length>,<rounds>", $input);
                 - MS-DOS:          -
                 - NetBSD:          -
                 - NextStep:        -
@@ -3002,21 +3447,25 @@
 
             since:
                 Jacksum 1.4.0
+
             implementation:
                 gnu.crypto.hash.Haval
 
 
-    jh<w>, jh-<w>
+    jh<length>, jh-<length>
             algorithm:
                 JH
             length:
                 224, 384, 256 oder 512 bits
             type:
                 cryptographic hash function
+
             published:
                 01/2011
+
             broken:
                 no
+
             website:
                 https://www3.ntu.edu.sg/home/wuhj/research/jh/
 
@@ -3029,19 +3478,24 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
-                fr.cryptohash.JH<w>
+                fr.cryptohash.JH<length>
 
 
     joaat, joaat32, joaat-32
             algorithm:
                 Bob Jenkins' One-at-a-Time Hash (joaat)
+
             length:
                 32 Bits
+
             type:
                 non-cryptographic hash function
+
             published:
                 1997
+
             website:
                 http://www.burtleburtle.net/bob/hash/doobs.html
 
@@ -3079,6 +3533,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 net.jacksum.algorithms.checksums.Joaat32
 
@@ -3086,14 +3541,19 @@
     k12, kangaroo12, kangarootwelve
             algorithm:
                 KangarooTwelve
+
             length:
                 256 bits
+
             type:
                 XOF as a cryptographic hash function with a fixed length
+
             published:
                 04/2018
+
             broken:
                 no
+
             website:
                 https://keccak.team/kangarootwelve.html
 
@@ -3139,6 +3599,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 org.bouncycastle.crypto.digests.Kangaroo
 
@@ -3146,14 +3607,19 @@
     m14, marsupilami14, marsupilamifourteen
             algorithm:
                 MarsupilamiFourteen
+
             length:
                 512 bits
+
             type:
                 XOF as a cryptographic hash function with a fixed length
+
             published:
                 04/2018
+
             broken:
                 no
+
             website:
                 https://keccak.team/kangarootwelve.html
 
@@ -3203,17 +3669,22 @@
                 org.bouncycastle.crypto.digests.Kangaroo
 
 
-    keccak<w>, keccak-<w>
+    keccak<length>, keccak-<length>
             algorithm:
                 Keccak
+
             length:
                 224, 256, 288, 384, or 512  bits
+
             type:
                 cryptographic hash function
+
             published:
                 2012
+
             broken:
                 no
+
             website:
                 https://keccak.team/
 
@@ -3239,7 +3710,7 @@
                 - IBM AIX:         -
                 - Java 9+:         -
                 - Kali Linux:      -
-                - KeccakSum:       KeccakSum --sha3-<w> --no-suffix --outputbits <w> --hex
+                - KeccakSum:       KeccakSum --sha3-<length> --no-suffix --outputbits <length> --hex
                 - LibreSSL:        -
                 - macOS:           -
                 - Minix:           -
@@ -3258,19 +3729,24 @@
             since:
                 Jacksum 3.0.0
             implementation:
-                fr.cryptohash.Keccak<w>
+                fr.cryptohash.Keccak<length>
 
-    kupyna-<w>
+    kupyna-<length>
             algorithm:
                 Kupyna
+
             length:
                 256, 384, or 512 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2015
+
             broken:
                 no, see also https://eprint.iacr.org/2015/959.pdf
+
             standard:
                 DSTU 7564:2014
 
@@ -3281,22 +3757,29 @@
             since:
                 Jacksum 3.0.0
 
-    lsh-<b>-<w>
+    lsh-<wordlength>-<length>
             algorithm:
                 LSH (Lightweight Secure Hash)
+
             length:
-                the actual output length <w> is dependent on the <b> value.
-                <b> can become 256 or 512.
-                If <b> is 256, <w> can become 224 or 256.
-                If <b> is 512, <w> can become 224, 256, 384, or 512.
+                the actual output <length> is dependent on the <wordlength>
+                value. <wordlength> can become 256 or 512 bits.
+                If <wordlength> is 256, <length> can become 224 or 256.
+                If <wordlength> is 512, <length> can become 224, 256, 384, or
+                512.
+
             type:
                 cryptographic hash
+
             published:
                 2014
+
             broken:
                 no
+
             website:
                 https://seed.kisa.or.kr/kisa/Board/22/detailView.do
+
             standard:
                 KS X 3262
 
@@ -3305,21 +3788,27 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 kr.re.nsr.crypto
 
 
-    luffa<w>, luffa-<w>
+    luffa<length>, luffa-<length>
             algorithm:
                 Luffa v2.0.1
+
             length:
                 224, 384, 256 or 512 bits
+
             type:
                 cryptographic hash function
+
             published:
                 10/2009
+
             broken:
                 no
+
             website:
                 https://www.hitachi.com/rd/yrl/crypto/luffa/
 
@@ -3335,19 +3824,24 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
-                fr.cryptohash.Luffa<w>
+                fr.cryptohash.Luffa<length>
 
 
     md2, md2sum
             algorithm:
                 MD2
+
             length:
                 128 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1998
+
             broken:
                 yes
 
@@ -3397,6 +3891,7 @@
 
             since:
                 Jacksum 1.2.0
+
             implementation:
                 gnu.crypto.hash.MD2
 
@@ -3404,12 +3899,16 @@
     md4, md4sum
             algorithm:
                 MD4
+
             length:
                 128 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1990
+
             broken:
                 yes
 
@@ -3458,6 +3957,7 @@
 
             since:
                 Jacksum 1.2.0
+
             implementation:
                 gnu.crypto.hash.MD4
 
@@ -3465,12 +3965,16 @@
     md5, md5sum
             algorithm:
                 MD5
+
             length:
                 128 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1991
+
             broken:
                 yes
 
@@ -3535,6 +4039,7 @@
 
             since:
                 Jacksum 1.0.0
+
             implementation:
                 java.security.MessageDigest. gnu.crypto.hash.MD5 is the
                 alternate implementation and it will be used if you have set the
@@ -3544,12 +4049,16 @@
     mdc2, mdc-2
             algorithm:
                 MDC-2
+
             length:
                 128 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1987
+
             broken:
                 yes
 
@@ -3594,6 +4103,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 org.kapott.hbci.security.MDC2
 
@@ -3601,8 +4111,10 @@
     none
             algorithm:
                 none
+
             length:
                 0 bits
+
             type:
                 n/a
 
@@ -3619,14 +4131,18 @@
     panama
             algorithm:
                 PANAMA
+
             length:
                 256 bits
+
             type:
                 cryptographic hash function
+
             published:
-                1998
+                12/1998
+
             broken:
-                yes
+                04/2007, see also http://radiogatun.noekeon.org/panama/
 
             comment:
                 PANAMA was designed by Joan Daemen (Belgium) and Craig Clapp
@@ -3637,21 +4153,27 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 fr.cryptohash.PANAMA
 
 
-    radiogatun[:<wordlen>]
+    radiogatun, radiogatun:<wordlen>, rg<wordlen>, rg-<wordlen>
             algorithm:
                 RadioGatun[32] and RadioGatun[64]
+
             length:
                 256 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2006
+
             broken:
                 no
+
             website:
                 http://radiogatun.noekeon.org/
 
@@ -3670,6 +4192,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 fr.cryptohash.RadioGatun32 and fr.cryptohash.RadioGatun64
 
@@ -3677,8 +4200,10 @@
     read
             algorithm:
                 read
+
             length:
                 0 bits
+
             type:
                 n/a
 
@@ -3688,6 +4213,7 @@
 
             since:
                 Jacksum 1.6.0
+
             implementation:
                 net.jacksum.algorithms.primitive.Read
 
@@ -3695,12 +4221,16 @@
     rmd128, rmd-128, ripemd128, ripemd-128, ripe-md128
             algorithm:
                 RIPEMD-128
+
             length:
                 128 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1996
+
             broken:
                 2004, https://eprint.iacr.org/2004/199.pdf
 
@@ -3738,6 +4268,7 @@
 
             since:
                 Jacksum 1.2.0, alias rmd128 and rmd-128 since 1.4.0
+
             implementation:
                 gnu.crypto.hash.RipeMD128
 
@@ -3745,12 +4276,16 @@
     rmd160, rmd-160, ripemd160, ripemd-160, ripe-md160
             algorithm:
                RIPEMD-160
+
             length:
                160 bits
+
             type:
                cryptographic hash function
+
             published:
                1996
+
             broken:
                 no
 
@@ -3799,6 +4334,7 @@
 
             since:
                 Jacksum 1.2.0, alias rmd160 and rmd-160 since 1.4.0
+
             implementation:
                 gnu.crypto.hash.RipeMD160
 
@@ -3806,12 +4342,16 @@
     rmd256, rmd-256, ripemd256, ripemd-256, ripe-md256
             algorithm:
                 RIPEMD-256
+
             length:
                 256 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1996
+
             broken:
                 no
 
@@ -3849,6 +4389,7 @@
 
             since:
                 Jacksum 1.6.0
+
             implementation:
                 org.bouncycastle.crypto.digests
 
@@ -3856,12 +4397,16 @@
     rmd320, rmd-320, ripemd320, ripemd-320, ripe-md320
             algorithm:
                 RIPEMD-320
+
             length:
                320 bits
+
             type:
                 hash
+
             published:
                 1996
+
             broken:
                 no
 
@@ -3899,6 +4444,7 @@
 
             since:
                 Jacksum 1.6.0
+
             implementation:
                 org.bouncycastle.crypto.digests
 
@@ -3906,12 +4452,16 @@
     sha0, sha-0
             algorithm:
                 SHA-0
+
             length:
                 160 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1993
+
             broken:
                 2004
 
@@ -3956,21 +4506,27 @@
 
             since:
                 Jacksum 1.6.0
+
             implementation:
                 gnu.crypto.hash.Sha0 (by jonelo)
 
 
-    sha, sha1, sha1sum, sha-1, sha160, sha-160, dssl
+    sha-1, sha, sha1, sha1sum, sha160, sha-160, dssl
             algorithm:
                 SHA-1
+
             length:
                 160 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1995
+
             broken:
                 02/2017, see also https://shattered.io
+
             standard:
                 NIST FIPS 180-1
 
@@ -4044,23 +4600,29 @@
                 Jacksum 1.0.0, alias sha-1 since 1.2.0, aliases sha160 and
                 sha-160 since 1.5.0, aliases dss1 and sha1sum since 2.0.0,
                 default algorithm since 1.5.0 for the Jacksum 1.x family.
+
             implementation:
                 java.security.MessageDigest as provided by the JRE.
                 gnu.crypto.hash.Sha160 is the alternate implementation and it
                 will be used if you have specified the option -A.
 
 
-    sha224, sha-224
+    sha-224, sha224
             algorithm:
                 SHA-224
+
             length:
                 224 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2004
+
             broken:
-                no
+                no, but legacy (not recommended anymore by the BSI)
+
             standard:
                 NIST FIPS 180-2
 
@@ -4120,21 +4682,27 @@
 
             since:
                 Jacksum 1.6.0
+
             implementation:
                 gnu.crypto.hash.Sha224 (by jonelo)
 
 
-    sha256, sha-256
+    sha-256, sha256
             algorithm:
                 SHA-256
+
             length:
                 256 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2001
+
             broken:
                 no
+
             standard:
                 NIST FIPS 180-2
 
@@ -4200,23 +4768,28 @@
 
             since:
                 Jacksum 1.3.0
+
             implementation:
                 java.security.MessageDigest as provided by the JRE.
                 gnu.crypto.hash.Sha256 is an alternate implementation and it is
                 used if you have specified option -A.
 
 
-    sha384, sha-384
+    sha-384, sha384
             algorithm:
                 SHA-384
+
             length:
                 384 bits
+
             type:
                 cryptographic hash function
             published:
                 2001
+
             broken:
                 no
+
             standard:
                 NIST FIPS 180-2
 
@@ -4281,23 +4854,29 @@
 
             since:
                 Jacksum 1.3.0
+
             implementation:
                 java.security.MessageDigest as provided by the JRE.
                 gnu.crypto.hash.Sha384 is an alternate implementation and it is
                 used if you have specified option -A.
 
 
-    sha512, sha-512
+    sha-512, sha512
             algorithm:
                 SHA-512
+
             length:
                 512 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2001
+
             broken:
                 no
+
             standard:
                 NIST FIPS 180-2
 
@@ -4362,29 +4941,35 @@
 
             since:
                 Jacksum 1.3.0
+
             implementation:
                 java.security.MessageDigest as provided by the JRE.
                 gnu.crypto.hash.Sha512 is an alternate implementation and it is
                 used if you have specified option -A.
 
 
-    sha512/224, sha-512/224, sha512t224
+    sha-512/224, sha512/224, sha512t224
             algorithm:
                 SHA-512/224
+
             length:
                 224 bits
+
             type:
                 cryptographic hash function
+
             published:
                 03/2012
+
             broken:
                 no
+
             standard:
                 NIST FIPS 180-4
 
             comment:
                 In March 2012, the secure hash standard was updated in
-                FIPS PUB 180-4, adding the hash functions SHA-512/224.
+                FIPS PUB 180-4, adding the hash function SHA-512/224.
 
             compatibility:
                 - 7z:              -
@@ -4427,23 +5012,28 @@
                 org.bouncycastle.crytpo.digests.SHA512tDigest
 
 
-    sha512/256, sha-512/256, sha512t256
+    sha-512/256, sha512/256, sha512t256
             algorithm:
                 SHA-512/256
+
             length:
                 256 bits
+
             type:
                 cryptographic hash function
+
             published:
                 03/2012
+
             broken:
                 no
+
             standard:
                 NIST FIPS 180-4
 
             comment:
                 In March 2012, the secure hash standard was updated in
-                FIPS 180-4, adding the hash functions SHA-512/256.
+                FIPS 180-4, adding the hash function SHA-512/256.
 
             compatibility:
                 - 7z:              -
@@ -4481,6 +5071,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 org.bouncycastle.crytpo.digests.SHA512tDigest
 
@@ -4488,14 +5079,19 @@
     sha3-224, sha-3-224
             algorithm:
                 SHA-3
+
             length:
                 224 bits
+
             type:
                 cryptographic hash function
+
             published:
                 08/2015
+
             broken:
                 no
+
             standard:
                 NIST FIPS 202 (SHA-3 Standard)
 
@@ -4544,6 +5140,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 java.security.MessageDigest, the alternate implementation
                 org.bouncycastle.crytpo.digests.SHA3Digest will be used if your
@@ -4554,14 +5151,19 @@
     sha3-256, sha-3-256
             algorithm:
                 SHA-3
+
             length:
                 256 bits
+
             type:
                 cryptographic hash function
+
             published:
                 08/2015
+
             broken:
                 no
+
             standard:
                 NIST FIPS 202 (SHA-3 Standard)
 
@@ -4609,6 +5211,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 java.security.MessageDigest, the alternate implementation
                 org.bouncycastle.crytpo.digests.SHA3Digest will be used if your
@@ -4619,14 +5222,19 @@
     sha3-384, sha-3-384
             algorithm:
                 SHA-3
+
             length:
                 384 bits
+
             type:
                 cryptographic hash function
+
             published:
                 08/2015
+
             broken:
                 no
+
             standard:
                 NIST FIPS 202 (SHA-3 Standard)
 
@@ -4675,6 +5283,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 java.security.MessageDigest, the alternate implementation
                 org.bouncycastle.crytpo.digests.SHA3Digest will be used if your
@@ -4685,14 +5294,19 @@
     sha3-512, sha-3-512
             algorithm:
                 SHA-3
+
             length:
                 512 bits
+
             type:
                 cryptographic hash function
+
             published:
                 08/2015
+
             broken:
                 no
+
             standard:
                 NIST FIPS 202 (SHA-3 Standard)
 
@@ -4740,6 +5354,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 java.security.MessageDigest, the alternate implementation
                 org.bouncycastle.crytpo.digests.SHA3Digest will be used if your
@@ -4750,16 +5365,22 @@
     shake128
             algorithm:
                 SHAKE128 (Secure Hash Algorithm KECCAK, 128 bit security)
+
             length:
                 256 bits
+
             type:
                 XOF as a cryptographic hash function with a fixed output length
+
             published:
                 08/2015
+
             broken:
                 no
+
             website:
                 https://csrc.nist.gov/publications/detail/fips/202/final
+
             standard:
                 NIST FIPS PUB 202 (SHA-3 Standard)
 
@@ -4820,6 +5441,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 org.bouncycastle.crypto.digests.SHAKEDigest
 
@@ -4827,16 +5449,22 @@
     shake256
             algorithm:
                 SHAKE256 (Secure Hash Algorithm KECCAK, 256 bit security)
+
             length:
                 512 bits
+
             type:
                 XOF as a cryptographic hash function with a fixed output length
+
             published:
                 08/2015
+
             broken:
                 no
+
             website:
                 https://csrc.nist.gov/publications/detail/fips/202/final
+
             standard:
                 NIST FIPS PUB 202 (SHA-3 Standard)
 
@@ -4897,22 +5525,28 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 org.bouncycastle.crypto.digests.SHAKEDigest
 
 
-    skein-256, skein-256-<w>, skein256
+    skein-256, skein-256-<length>, skein256
             algorithm:
                 Skein-256
+
             length:
-                customizable (w > 0 and w % 8 = 0),
-                w = 256 bits if w is not specified
+                customizable (<length> > 0 and <length> % 8 = 0),
+                <length> = 256 bits if <length> is not specified
+
             type:
                 cryptographic hash function
+
             published:
                 10/2010
+
             broken:
                 no
+
             website:
                 http://www.skein-hash.info/
                 https://www.schneier.com/academic/skein/
@@ -4962,22 +5596,28 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 org.bouncycastle.crypto.digests.SkeinDigest
 
 
-    skein-512, skein-512-<w>, skein512
+    skein-512, skein-512-<length>, skein512
             algorithm:
                 Skein-512
+
             length:
-                customizable (w > 0 and w % 8 = 0),
-                w = 512 bits if w is not specified
+                customizable (w > 0 and <length> % 8 = 0),
+                <length> = 512 bits if <length> is not specified
+
             type:
                 cryptographic hash function
+
             published:
                 10/2010
+
             broken:
                 no
+
             website:
                 http://www.skein-hash.info/
                 https://www.schneier.com/academic/skein/
@@ -5027,22 +5667,28 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 org.bouncycastle.crypto.digests.SkeinDigest
 
 
-    skein-1024, skein-1024-<w>, skein1024
+    skein-1024, skein-1024-<length>, skein1024
             algorithm:
                 Skein-1024
+
             length:
-                customizable (w > 0 and w % 8 = 0),
-                w = 1024 bits if w is not specified
+                customizable (w > 0 and <length> % 8 = 0),
+                <length> = 1024 bits if <length> is not specified
+
             type:
                 cryptographic hash function
+
             published:
                 10/2010
+
             broken:
                 no
+
             website:
                 http://www.skein-hash.info/
                 https://www.schneier.com/academic/skein/
@@ -5092,6 +5738,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 org.bouncycastle.crypto.digests.SkeinDigest
 
@@ -5099,18 +5746,24 @@
     streebog256, streebog-256
             algorithm:
                 Streebog Hash Function (GOST R 34.11-2012)
+
             length:
                 256 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2012
+
             broken:
                 attack demonstrated in theory (attack breaks all rounds and has
                 lower complexity than security claim)
                 see also https://eprint.iacr.org/2014/675
+
             website:
                 https://www.streebog.net
+
             standards:
                 GOST R 34.11-2012
                 RFC 6986
@@ -5154,6 +5807,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 org.bouncycastle.crypto.digests.GOST3411_2012_256Digest
 
@@ -5161,16 +5815,22 @@
     streebog512, streebog-512
             algorithm:
                 Streebog Hash Function (GOST R 34.11-2012)
+
             length:
                 512 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2012
+
             broken:
                 no
+
             website:
                 https://www.streebog.net
+
             standards:
                 GOST R 34.11-2012
                 RFC 6986
@@ -5221,12 +5881,16 @@
     sm3
             algorithm:
                 SM3
+
             length:
                 256 bits
+
             type:
                 cryptographic hash function
+
             published:
                 12/2010
+
             broken:
                 no
 
@@ -5235,7 +5899,7 @@
                 National Standard". It was published by the State Cryptography
                 Administration on December 17, 2010 as GM/T 0004-2012.
 
-                Use -C tagged or -F "SM3 (#FILENAME) = #DIGEST" to get the
+                Use -C linux-tagged or -F "SM3 (#FILENAME) = #DIGEST" to get the
                 "cksum -a sm3" output format from the GNU Core Utilities 9.0.
 
             compatibility:
@@ -5273,17 +5937,19 @@
                 Jacksum 3.0.0
 
 
-    sum<w>, sum-<w>
+    sum<length>, sum-<length>
             algorithm:
                 Sum
+
             length:
                 8, 16, 24, 32, 40, 48, or 56 bits
+
             type:
                 checksum
 
             comment:
                 classic checksum, value is computed by adding together all
-                values in the input data stream modulo 2^<w>.
+                values in the input data stream modulo 2^<length>.
                 This algorithm doesn't care about the arrangement of bytes.
                 The default encoding is decimal.
                 sum8 is used by the Intel HEX file format for example.
@@ -5291,6 +5957,7 @@
             since:
                 Jacksum 1.3.0; 40, 48, and 56 bits are available since
                 Jacksum 3.0.0
+
             implementation:
                 net.jacksum.algorithms.checksums.Sum*
 
@@ -5298,8 +5965,10 @@
     sum_bsd, bsd, bsdsum, sumbsd
             algorithm:
                 BSD checksum algorithm
+
             length:
                 16 bits
+
             type:
                 checksum
 
@@ -5354,6 +6023,7 @@
             since:
                 Jacksum 1.0.0, alias "bsdsum" since 1.2.0, alias "sumbsd"
                 since 1.6.0, "sum_bsd" since 2.0.0)
+
             implementation:
                 net.jacksum.algorithms.checksums.SumBSD
 
@@ -5361,8 +6031,10 @@
     sum_minix
             algorithm:
                 Minix' sum
+
             length:
                 16 bits
+
             type:
                 checksum
 
@@ -5395,6 +6067,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 net.jacksum.algorithms.SumBSD_Minix
 
@@ -5402,8 +6075,10 @@
     sum_plan9, crc32_fddi
             algorithm:
                 FDDI CRC / Plan 9 sum
+
             length:
                 32 bits
+
             type:
                 CRC
 
@@ -5444,6 +6119,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 crc:32,04C11DB7,0,true,true,0,true,CC55CC55
 
@@ -5451,10 +6127,13 @@
     sum_sysv, sysv, sysvsum, sumsysv
             algorithm:
                UNIX System V checksum algorithm
+
             length:
                 16 bits
+
             type:
                 checksum
+
             published:
                 1985
 
@@ -5507,8 +6186,9 @@
                 - OpenSSL:         -
 
             since:
-                Jacksum 1.2.0, alias "sumsysv" since 1.6.0 alias "sum_sysv"
-                since 2.0.0
+                Jacksum 1.2.0, alias "sumsysv" since 1.6.0,
+                alias "sum_sysv" since 2.0.0
+
             implementation:
                 net.jacksum.algorithms.checksums.SumSysV
 
@@ -5516,12 +6196,16 @@
     tiger128, tiger-128
             algorithm:
                 Tiger 128
+
             length:
                 128 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1995
+
             broken:
                 yes
 
@@ -5559,6 +6243,7 @@
 
             since:
                 Jacksum 1.6.0
+
             implementation:
                 gnu.crypto.hash.Tiger160 (by jonelo)
 
@@ -5566,12 +6251,16 @@
     tiger160, tiger-160
             algorithm:
                 Tiger 160
+
             length:
                 160 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1995
+
             broken:
                 yes
 
@@ -5609,6 +6298,7 @@
 
             since:
                 Jacksum 1.6.0
+
             implementation:
                 gnu.crypto.hash.Tiger160 (by jonelo)
 
@@ -5616,12 +6306,16 @@
     tiger, tiger192, tiger-192
             algorithm:
                 Tiger
+
             length:
                 192 bits
+
             type:
                 cryptographic hash function
+
             published:
                 1995
+
             broken:
                 yes
 
@@ -5659,6 +6353,7 @@
 
             since:
                 Jacksum 1.4.0
+
             implementation:
                 gnu.crypto.hash.Tiger
 
@@ -5666,12 +6361,16 @@
     tiger2
             algorithm:
                 Tiger2
+
             length:
                 192 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2005
+
             broken:
                 no
 
@@ -5681,6 +6380,7 @@
 
             since:
                 Jacksum 1.6.0
+
             implementation:
                 gnu.crypto.hash.Tiger2 (by jonelo)
 
@@ -5688,10 +6388,13 @@
     tth, tree:tiger, tree:tiger192, tree:tiger-192
             algorithm:
                 Tiger Tree Hash (based on a Hash tree/Merkle tree)
+
             length:
                 192 bits
+
             published:
                 Merkle tree was published in 1979, tiger was published in 1995.
+
             type:
                 hash tree
 
@@ -5707,6 +6410,7 @@
 
             since:
                 Jacksum 1.7.0
+
             implementation:
                 net.jacksum.algorithms.wrappers.MDTigerTree
 
@@ -5714,10 +6418,13 @@
     tth2, tree:tiger2
             algorithm:
                 Tiger Tree Hash 2 (based on a Hash tree/Merkle tree)
+
             length:
                 192 bits
+
             published:
                 Merkle tree was published in 1979, tiger2 was published in 2005.
+
             type:
                 hash tree
 
@@ -5733,6 +6440,7 @@
 
             since:
                 Jacksum 1.7.0
+
             implementation:
                 net.jacksum.algorithms.wrappers.MDTigerTree
 
@@ -5740,14 +6448,19 @@
     vsh, vsh-1024
             algorithm:
                 VSH (Very Smooth Hash)
+
             length:
                 1024 bits
+
             type:
                 cryptographic hash function
+
             published:
                 11/2005
+
             broken:
                 no
+
             website:
                 http://www.nist.gov/hash-function (archived)
                 http://www.csrc.nist.gov/pki/HashWorkshop/2005/Nov1_Presentations/LENSTRA_vsh.pdf (archived)
@@ -5767,6 +6480,7 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 de.flexiprovider.core.md.VSH
 
@@ -5774,12 +6488,16 @@
     whirlpool0, whirlpool-0
             algorithm:
                 Whirlpool-0
+
             length:
                 512 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2000
+
             broken:
                 yes
 
@@ -5791,6 +6509,7 @@
 
             since:
                 Jacksum 1.6.0
+
             implementation:
                 gnu.crypto.hash.Whirlpool (by jonelo)
 
@@ -5798,12 +6517,16 @@
     whirlpool1, whirlpool-1, whirlpool-t
             algorithm:
                 Whirlpool-1
+
             length:
                 512 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2001
+
             broken:
                 yes
 
@@ -5820,6 +6543,7 @@
 
             since:
                 Jacksum 1.2.0
+
             implementation:
                 gnu.crypto.hash.Whirlpool
 
@@ -5827,12 +6551,16 @@
     whirlpool, whirlpool2, whirlpool-2
             algorithm:
                 Whirlpool
+
             length:
                 512 bits
+
             type:
                 cryptographic hash function
+
             published:
                 2003
+
             broken:
                 no
 
@@ -5880,6 +6608,7 @@
 
             since:
                  Jacksum 1.6.0
+
             implementation:
                  gnu.crypto.hash.Whirlpool (by jonelo)
 
@@ -5887,8 +6616,10 @@
     xor8, xor-8
             algorithm:
                 Exclusive-OR
+
             length:
                 8 bits
+
             type:
                 checksum
 
@@ -5899,6 +6630,7 @@
 
             since:
                 Jacksum 1.3.0
+
             implementation:
                 net.jacksum.algorithms.checksums.Xor8
 
@@ -5906,10 +6638,13 @@
     xxhash32, xxh32
             algorithm:
                 xxHash32 (XXH32)
+
             length:
                 32 Bits
+
             type:
                 non-cryptographic hash function
+
             website:
                 http://www.xxhash.com/
 
@@ -5924,31 +6659,57 @@
 
             since:
                 Jacksum 3.0.0
+
             implementation:
                 org.apache.commons.codec.digest.XXHash32
 ```
 
 ## OUTPUT FORMAT
 ```
-
     The output format of Jacksum:
 
-            If you specify neither a predefined format (option -C) nor a
-            custom format (option -F), the following format is used:
+            If you specify neither a predefined format (option -C/--style) nor a
+            customized format (option -F), the following default format is used.
+            Actually it is a very flexible format which is based on the BSD
+            reversed mode format (it doesn't use a character to distinguish
+            binary and text mode), but it allows you to include optionally file
+            size, and time stamp, and to flag/enable filename escaping as
+            suggested by the GNU coreutils.
 
-            <checksum><sep>[<filesize><sep>][<timestamp><sep>]<filename>
+            [escchar]checksum<sep>[filesize<sep>][timestamp<sep>]<filename>
 
-            checksum  is a checksum, CRC or a hash; output
-                      depends on options -a, -E, -g, -G, -x, and -X
-            sep       is a separator; it can be modified by -s,
-                      otherwise it is dependent on -a
-            filesize  is the size (in bytes or blocks) of a file, it depends
-                      on -a, the filesize won't be written by any
-                      message digest algorithm
-            timestamp is the optional timestamp of a file; timestamps
-                      can be requested with -t
-            filename  is a filename, paths can be part of the output,
-                      output depends on -P.
+            escchar   optional. The escape character can only be a backslash.
+                      The existance of the backslash represents whether file
+                      name escaping is required or not for the line. You can
+                      enable GNU escaping by setting the option
+                      --gnu-filename-escaping.
+
+            checksum  is a checksum, CRC or a hash value; by default the
+                      encoding/representation of the hash value depends on the
+                      option -a, but you can specify the encoding explicitly
+                      by setting -E, -g, -G, -x, and -X.
+
+            <sep>     is the separator string; it can be modified by -s,
+                      otherwise it depends on the -a setting.
+
+            filesize  optional. It is the size (in bytes or blocks) of a file,
+                      the actual representation for the size depends on the -a
+                      setting, often it is a normal decimal representation.
+                      The filesize won't be written by any crytographic hash
+                      function, but it can be forced by setting the option
+                      called --filesize.
+
+            timestamp optional. It is the timestamp of a file; timestamps
+                      can be requested and configured with option -t.
+
+            filename  is the name of a file. Paths can be omitted by option
+                      --no-path, made absolute by option --path-absolute, and
+                      made relative to another path by setting the option called
+                      --path-relative-to. Furthermore the path separator can be
+                      specified by -P, and problematic characters in file names
+                      can be escaped by setting --gnu-filename-escaping.
+
+
 ```
 
 ## EXIT STATUS
@@ -5990,11 +6751,11 @@
 
         `jacksum -a all:128 --list`
         prints a list of all supported algorithm IDs that produce a digest
-        width of 128 bits.
+        length of 128 bits.
 
         `jacksum -a all:8 --list --info`
         prints a list of all supported algorithms IDs that produce a digest
-        width of 8 bits, and for each algorithm ID additional information is
+        length of 8 bits, and for each algorithm ID additional information is
         printed.
 
 
@@ -6213,10 +6974,10 @@
     Find the algorithm that produces a particular hash:
 
         `jacksum -a unknown:16 -q hex:050000 -E hex -e d893`
-        Finds all algorithms with a digest width of 16 bits that can produce the
-        hex output d893 for the hex input 050000. The example above returns 20
-        potential algorithms, each of those returns the same checksum. Test with
-        more input/output sequences in order to find the right algorithm.
+        Finds all algorithms with a digest length of 16 bits that can produce
+        the hex output d893 for the hex input 050000. The example above returns
+        20 potential algorithms, each of those returns the same checksum. Test
+        with more input/output sequences in order to find the right algorithm.
 
 
     Customize the output format:
@@ -6345,9 +7106,9 @@
             of the software that Jacksum licensed.
 
 
-    Working with the help:
-        jacksum -h -h
-            prints the help on the -h option
+    Working with the help: print entire sections
+        jacksum -h license
+            prints the entire LICENSE section
 
         jacksum -h synopsis
             prints the entire SYNOPSIS section
@@ -6358,21 +7119,33 @@
         jacksum -h examples
             prints the entire EXAMPLES section
 
+        jacksum -h ex
+            prints the sections exit and examples
+
+
+    Working with the help: print information about algorithms
+
         jacksum -h whirlpool
-            prints all information about the algorithms starting with whirlpool
+            prints information about all algorithms that starting with whirlpool
+
+
+    Working with the help: search for options
+        jacksum -h -h
+            prints the help on the -h option
+
+        jacksum -h --path
+            prints information about all available options starting with --path
 
         jacksum -h -
-            prints all information about all options (since each option starts
-            with a minis sign), - and -- options are listed at the end of the
-            output.
+            prints all options (since each option starts with a minis sign)
 
         jacksum -h | more
-            prints the entire help, pagewise
+            prints the entire help, pagewise (more should work on all OS)
 ```
 
 ## AUTHOR
 ```
-    Copyright (c) 2001-2022, Dipl.-Inf. (FH) Johann N. Loefflmann
+    Copyright (c) 2001-2006, 2021-2022, Dipl.-Inf. (FH) Johann N. Loefflmann
     <https://jacksum.net>
 ```
 
