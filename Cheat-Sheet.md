@@ -40,6 +40,36 @@ If you don't want to see the obsolete SHA-0, and also not the SHAKE-algorithms w
 jacksum -a sha1+sha224+sha256+sha384+sha512+sha512/224+sha512/256+sha3-224+sha3-256+sha3-384+sha3-512 -F "#ALGONAME{i}(#FILENAME) = #HASH{i}" .
 ```
 
+### How to calculate test vectors?
+
+We want to create a csv with fields "name,input data (as hex),hash (as hex)", input data should be the string "0123456789".
+
+```
+jacksum -a all:crc -F "#ALGONAME{i},#SEQUENCE,#HASH{i,hex}" -q txt:0123456789
+```
+
+<details>
+<summary>Result (for Jacksum 3.3.0)</summary>
+
+```
+crc8,30313233343536373839,45
+crc16,30313233343536373839,443d
+crc16_minix,30313233343536373839,f833
+crc24,30313233343536373839,d08ea3
+crc32,30313233343536373839,a684c7c6
+crc32_mpeg2,30313233343536373839,694f1b1f
+crc32_bzip2,30313233343536373839,96b0e4e0
+crc32_fddi,30313233343536373839,9d14a594
+crc32_ubi,30313233343536373839,597b3839
+crc32_php,30313233343536373839,e0e4b096
+crc32c,30313233343536373839,280c069e
+crc64,30313233343536373839,469959388a5beffe
+crc64_ecma,30313233343536373839,2a71ab4164c3bbe8
+crc64_go-iso,30313233343536373839,b966f5c775a41001
+crc64_xz,30313233343536373839,2765cf2c7f12731e
+fcs16,30313233343536373839,3c16
+```
+</details>
 
 ## Get information
 
