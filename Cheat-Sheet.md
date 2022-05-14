@@ -1,12 +1,10 @@
 The cheat sheet covers both the Command Line Interface (CLI) and the Java API (Application Programming Interface).
 
-## How to calculate and verify hashes?
+## Calculate and verify hashes for a set of files
 
 ### How to calculate hash values for a later file integrity check?
 
 It is good practise to explicitly specify the algorithm(s) with option `-a`, because the default algorithm could change in later releases. You also should specify how the hash value should be encoded for the output, because by default the encoding depends on the algorithm (a checksum usually is encoded in decimal, while one-way hash function is usually encoded in hex). Alternatively you can use a compatibility file which specifies the algorithm, the encoding of the hash value and the output format. A compat file also has regex information for the parser to read checkfiles again. A compat file can set a lot of command line options for you. In this case we use the linux comatibility file and we overwrite the options that are coming from that file with our own algorithm selection. For more information about compatibility files enter `jacksum -h -C`
-
-#### CLI
 
 ```
 jacksum -a sha3-256 -C linux -O checkfile .
@@ -14,19 +12,24 @@ jacksum -a sha3-256 -C linux -O checkfile .
 
 ### How to verify the hash values again?
 
-#### CLI
-
 If you specify the same folders that you entered while you were calculating the hashes, Jacksum can also detect files that have been added after the checkfile was created.
 
 ```
 jacksum -a sha3-256 -C linux -c checkfile .
 ```
 
+### How to verify Debian packages?
+
+On Debian there are precalculated hash files located in `/var/lib/dpkg/info/`. MD5 hashes are used, and the paths are stored relatively to the root folder. With Jacksum you can verify those packages by using the linux style for reading, and making the paths absolute by specifying the option `--path-relative-to /`. Example to verify files from the sudo package:
+
+```
+jacksum --check-file /var/lib/dpkg/info/sudo.md5sums --style linux -a md5 --path-relative-to /
+```
+
+
 ## Calculate hashes
 
 ### How to calculate SHA-1, SHA-2, and SHA-3 hash values at once?
-
-#### CLI
 
 Jacksum supports algorithm filtering. Since all algorithms have the "sha" in the name, you can simply search for that string by using `-a all:sha`. 
 By default all algorithms that have been found are concatenated togeter by a + sign. You can get the full list by entering `jacksum -a all:sha --list` or `jacksum -a all:sha --info`. By default also all message digests are concatenated together as bytes, because it is very easy to perform integrity checks on single hashes only. If you want to list the hashes for each algorithm separately you can use option -F. To get more information about the format option, enter `jacksum -h -F`. The dot at the end of the command represents the current working directory. In order to output all hashes in the BSD-format from all files in and below the current working directory, the full command would be:
