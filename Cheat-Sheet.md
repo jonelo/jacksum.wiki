@@ -25,7 +25,7 @@ On Debian there are precalculated hash files located in `/var/lib/dpkg/info/`. M
 ```
 jacksum --check-file /var/lib/dpkg/info/sudo.md5sums --style linux -a md5 --path-relative-to /
 ```
-
+If you want to verfiy packages including all their dependencies you could install the debsums package and call rdebsums.
 
 ## Calculate hashes
 
