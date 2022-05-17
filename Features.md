@@ -156,7 +156,7 @@
 
 ## Find the algorithm to a hash
 
-  - Find the algorithm that were used to calculate a checksum/CRC/hash
+  - Find the algorithm that was used to calculate a checksum/CRC/hash
 
 ## Find files by a hash
 
