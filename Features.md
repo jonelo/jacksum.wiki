@@ -82,16 +82,18 @@
 
 ## Multi-core system/multi-CPU support
 
-  - Supports multi-threading on multi-processor and multi-core computer systems
-  - Calculates multiple hashes simultaneously, files are read only once, and the calculation load is distributed on the available cores
-  - Processes multiple files simultaneously, i.e. files are read in parallel
+  - Supports multi-threading on both multi-processor and multi-core computer systems
+  - Can calculate multiple hashes simultaneously, i.e. files are read only once, and the calculation load is distributed on the available cores
+  - Control the number of threads if multiple algorithms should run in parallel
+  - Can processes multiple files simultaneously, i.e. files can be read in parallel on SSDs
+  - Control the number of threads if multiple files should be read in parallel
 
 ## Algorithm selection
 
   - Select one, a few, many, or all algorithms for hash calculation and verification
-  - Select algorithms manually, filter them by name or message digest width
+  - Select algorithms manually, filter them by name or a message digest width
   - Select any of the predefined CRCs
-  - Customize your own CRC, because Jacksum supports the standard "Rocksoft (tm) Model CRC Algorithm", and an extended model of it
+  - Customize your own CRC, because Jacksum supports the standard "Rocksoft (tm) Model CRC Algorithm", and even an extended model of it
   - Algorithms can be concatenated in order to calculate many algorithms in one pass
 
 ## Input related features
@@ -152,11 +154,16 @@
   - Use predefined compatibility files to read and write popular 3rd party format styles (GNU/Linux, BSD, SFV, FCIV, openssl, etc.)
   - Create and use your own compatibility files
 
-## Find objects with Jacksum
-  - Find the algorithm that was used to calculate a checksum/CRC/hash
+## Find the algorithm to a hash
+
+  - Find the algorithm that were used to calculate a checksum/CRC/hash
+
+## Find files by a hash
+
   - Find all files that match a given hash value (find duplicates of a file)
 
 ## Cross-platform support
+
   - Operating Systems
     - Microsoft Windows (e.g. Microsoft Windows 10, and 11)
     - GNU/Linux (e.g. Ubuntu)
