@@ -1,5 +1,9 @@
 ## Johann's blog
 
+- CVE-2021-44832: Find vulnerable .jar files using Jacksum 3.4.0 or later
+
+  https://loefflmann.blogspot.com/2022/06/CVE-2021-44832%20Find%20vulnerable%20.jar%20files%20using%20Jacksum%203.4.0%20or%20later.html
+
 - Find algorithms to a hash value using Jacksum 
 
   https://loefflmann.blogspot.com/2021/09/find-algorithms-to-a-hash-value-using-jacksum.html
