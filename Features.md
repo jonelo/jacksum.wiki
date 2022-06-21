@@ -1,6 +1,6 @@
 ## Comprehensive algorithm support
 
-  - Jacksum supports 471 algorithms including
+  - Jacksum supports 472 algorithms including
   - National and international standards of cryptographic hash functions:
     - United States of America (USA)
       - SHA-3-family: SHA3-[224,256,384,512], SHAKE[128,256] (NIST FIPS 202)
@@ -84,17 +84,16 @@
 
   - Supports multi-threading on both multi-processor and multi-core computer systems
   - Can calculate multiple hashes simultaneously, i.e. files are read only once, and the calculation load is distributed on the available cores
-  - Control the number of threads if multiple algorithms should run in parallel
   - Can processes multiple files simultaneously, i.e. files can be read in parallel on SSDs
-  - Control the number of threads if multiple files should be read in parallel
+  - The user can control the number of threads if multiple algorithms should run in parallel
+  - The user can control the number of threads if multiple files should be read in parallel
 
 ## Algorithm selection
 
   - Select one, a few, many, or all algorithms for hash calculation and verification
   - Select algorithms manually, filter them by name or a message digest width
   - Select any of the predefined CRCs
-  - Customize your own CRC, because Jacksum supports the standard "Rocksoft (tm) Model CRC Algorithm", and even an extended model of it
-  - Algorithms can be concatenated in order to calculate many algorithms in one pass
+  - The user can customize a CRC, because Jacksum supports the standard "Rocksoft (tm) Model CRC Algorithm", and even an extended model of it
 
 ## Input related features
 
@@ -158,9 +157,11 @@
 
   - Find the algorithm that was used to calculate a checksum/CRC/hash
 
-## Find files by a hash
+## Find files by hashes
 
-  - Find all files that match a given hash value (find duplicates of a file)
+  - Find all files on a computer that match a given hash value (find the duplicates of a file)
+  - Find all files on a computer that match the hash values in a precalculated hash set
+  - Find all files on a computer that don't match the hash values in a precalculated hash set
 
 ## Cross-platform support
 
@@ -196,4 +197,4 @@
   - The project has been mavenized with a pom.xml which makes it easy to work in your preferred IDE
   - Jacksum provides an API, so you can incorporate Jacksum in your own projects
   - Javadoc is available
-  - Jacksum keeps compatibility with JDK 11, but takes all the advantages of JDK 11+ if available
+  - Jacksum keeps compatibility with JDK 11, but it takes all the advantages of JDK 11+ if available
