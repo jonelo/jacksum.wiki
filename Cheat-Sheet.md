@@ -602,6 +602,10 @@ String versionString = JacksumAPI.getVersionString();
 
 - [https://github.com/jonelo/jacksum/releases/latest](https://github.com/jonelo/jacksum/releases/latest)
 
+## Find files by their hashes
+
+Example: [CVE-2021-44832: Find vulnerable .jar files using Jacksum](https://loefflmann.blogspot.com/2022/06/CVE-2021-44832%20Find%20vulnerable%20.jar%20files%20using%20Jacksum%203.4.0%20or%20later.html)
+
 
 ## Find the algorithm to a hash value
 
