@@ -663,10 +663,10 @@ c0ed39397f308807bc53c7dd6958745dff16b90f044c2639ad98da78c85746aa *log4j-core-2.6
 
 ### Find files by their hashes
 
-We take the log4j.hashes from above and search the entire server for those hashes. Since we are only interested in the matches, we can rely on the default filter settings, but if you like you can specify the filter explicitly by setting `--wanted-list-filter match`. Since the files on that system have been stored on a SSD we will benefit from increasing the number of threads while reading files in parallel. This can be done by setting `--threads-reading` to a reasonable value.
+We take the log4j.hashes from above and search the entire server for those hashes. The log4j.hashes file has been stored in linux style so we specify that - although we don't need to, because the default parser also understands the Linux style format. Since we are only interested in the matches, we can rely on the default filter settings, but if you like you can specify the filter explicitly by setting `--wanted-list-filter match`. Since the files on that system have been stored on a SSD we will benefit from increasing the number of threads while reading files in parallel. This can be done by setting `--threads-reading` to a reasonable value.
 
 ```
-jacksum --wanted-list log4j.hashes --threads-reading 8 /
+jacksum --wanted-list log4j.hashes --style linux --threads-reading 8 /
 ```
 
 <details>
