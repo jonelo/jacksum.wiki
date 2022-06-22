@@ -663,11 +663,51 @@ c0ed39397f308807bc53c7dd6958745dff16b90f044c2639ad98da78c85746aa *log4j-core-2.6
 
 ### Find files by their hashes
 
-We take the log4j.hashes from above and search the entire server for those hashes. Since we are only interested in the matches, we can rely on the default filter settings, but if you like you can specify the filter explicitly by setting `--wanted-list-filter match`.
+We take the log4j.hashes from above and search the entire server for those hashes. Since we are only interested in the matches, we can rely on the default filter settings, but if you like you can specify the filter explicitly by setting `--wanted-list-filter match`. Since the files on that system have been stored on a SSD we will benefit from increasing the number of threads while reading files in parallel. This can be done by setting `--threads-reading` to a reasonable value.
 
 ```
-jacksum --wanted-list log4j.hashes /
+jacksum --wanted-list log4j.hashes --threads-reading 8 /
 ```
+
+<details>
+<summary>standard output ...</summary>
+
+```
+    MATCH  \log4j\CVE-2021-44228\log4j-api-2.10.0.jar (log4j-api-2.10.0.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-api-2.11.1.jar (log4j-api-2.11.1.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.0-beta9.jar (log4j-core-2.0-beta9.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.0-rc2.jar (log4j-core-2.0-rc2.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.0-rc1.jar (log4j-core-2.0-rc1.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.0.1.jar (log4j-core-2.0.1.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.0.jar (log4j-core-2.0.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.0.2.jar (log4j-core-2.0.2.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.1.jar (log4j-core-2.1.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.11.0.jar (log4j-core-2.11.0.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.12.0.jar (log4j-core-2.12.0.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.11.2.jar (log4j-core-2.11.2.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.12.1.jar (log4j-core-2.12.1.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.13.0.jar (log4j-core-2.13.0.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.13.1.jar (log4j-core-2.13.1.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.13.2.jar (log4j-core-2.13.2.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.13.3.jar (log4j-core-2.13.3.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.14.0.jar (log4j-core-2.14.0.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.2.jar (log4j-core-2.2.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.3.jar (log4j-core-2.3.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.4.1.jar (log4j-core-2.4.1.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.14.1.jar (log4j-core-2.14.1.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.4.jar (log4j-core-2.4.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.5.jar (log4j-core-2.5.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.6.1.jar (log4j-core-2.6.1.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.6.2.jar (log4j-core-2.6.2.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.6.jar (log4j-core-2.6.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.7.jar (log4j-core-2.7.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.8.1.jar (log4j-core-2.8.1.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.8.2.jar (log4j-core-2.8.2.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.8.jar (log4j-core-2.8.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.9.0.jar (log4j-core-2.9.0.jar)
+    MATCH  \log4j\CVE-2021-44228\log4j-core-2.9.1.jar (log4j-core-2.9.1.jar)
+```
+</details>
 
 See also [CVE-2021-44832: Find vulnerable .jar files using Jacksum](https://loefflmann.blogspot.com/2022/06/CVE-2021-44832%20Find%20vulnerable%20.jar%20files%20using%20Jacksum%203.4.0%20or%20later.html)
 
