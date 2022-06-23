@@ -1,12 +1,14 @@
 ## NAME
 ```
-    jacksum - a free, open source, cross-platform, feature-rich, multi-threaded
-              data integrity verification tool.
+    Jacksum - a free, open source, cross-platform, feature-rich, multi-threaded
+              command line tool for calculating hash values, verifying data
+              integrity, finding files by their fingerprints, and finding
+              algorithms to a hash.
 ```
 
 ## VERSION
 ```
-    3.3.0
+    3.4.0
 ```
 
 ## SYNOPSIS
@@ -31,19 +33,22 @@
         hash values to detect changes made to files. Actually it can detect
         matching, non-matching, missing, and new files.
 
-        Jacksum also allows you to identify files by their digital fingerprints,
-        find files that match a given hash value, find all duplicates of a file,
-        and even find the algorithm to a checksum/CRC/hash by calling a smart
-        brute force algorithm.
+        Jacksum also allows you to identify files by their digital fingerprints.
+        You can find all files that match a given set of known hash values, and
+        you can find all duplicates of a file set.
+
+        Jacksum also allows you to find the algorithm to a checksum/CRC/hash
+        by calling a fast and smart brute force algorithm.
 
         Since Jacksum supports a lot of features, features are explained briefly
         in the following sections:
 
             - Algorithm support
+            - Operating modes
             - Processing
+            - Performance
             - Input
             - Output
-            - Performance
             - System requirements
 
         Type `jacksum -h examples` and go to https://jacksum.net to learn more
@@ -191,22 +196,113 @@
               const ISO), CRC-64 (.xz and prog lang GO, const ECMA)
 
 
-    Processing:
+    Operating modes:
 
         Jacksum selects the appropriate operating mode dependent on the options
-        and parameters that you set. Any operation can be cancelled at any time
-        by hitting Ctrl+C in the terminal.
+        and parameters that you set.
 
-        Jacksum traverses directory trees recursively by default. You can
-        control the walking depth by option -r. You can also set the options -f
-        and -d in order to disallow Jacksum to follow symlinks to files and/or
-        directories.
+            Operating mode description        | Mode is activated if the
+                                              | the following option is set
+            __________________________________|_________________________________
+            calculate hash values of files    | files and/or directories and/or
+                                              | --file-list
+                                              |
+            verify file integrity by reading  | -c resp. --check-file or
+            precalculated hash values         | --check-line
+                                              |
+            find the algorithm that was       | -a resp. --algorithm is set to
+            used to produce a hash            | unknown:<length>
+                                              |
+            find all files that matches one   | -e resp. --expect-hash
+            particular hash                   |
+                                              |
+            find all files that matches any   | -w resp. --wanted-list
+            of the hashes in a precalculated  |
+            file                              |
+                                              |
+            provide input as program argument | -q resp. --quick
+            (max. 128 MiB) and hash it        |
+                                              |
+            provide input as program argument | -q, and -e
+            (max. 128 MiB) and verify data    |
+            integrity                         |
 
-        Jacksum supports many charsets for reading and writing files properly,
-        and it comes with full support for all common Unicode aware charsets
-        such as UTF-8, UTF-16, UTF-16BE, UTF-16LE, UTF-32, UTF-32LE, UTF-32BE,
-        and GB18030. A Byte-Order Mark (BOM) is supported for both input and
-        output, even if a BOM is optional for the selected charset.
+        In addition to the modes above that deal with actual data, there are
+        also non-data modes that don't deal with data, but queries the
+        application itself. Jacksum supports the following non-data modes:
+
+            print the copyright               | --copyright
+                                              |
+            print the English manpage         | --help
+                                              |
+            print detailed information        | --info
+            about the application             |
+                                              |
+            print detailed information        | -a, and --info
+            about the algorithm               |
+                                              |
+            print each algorithm id on a      | -a, and -l resp. --list
+            separate line                     |
+                                              |
+            print detailed information        | -a, -l, and --info
+            about each algorithm              |
+                                              |
+            print properties of a style       | --style, and --info
+                                              |
+            print the license                 | --license
+                                              |
+            print the application version     | --version
+
+
+    Processing:
+
+        Recursive file tree walking:
+
+            Jacksum traverses directory trees recursively by default. You can
+            control the walking depth by option -r. You can also set the
+            options -f and -d in order to disallow Jacksum to follow symlinks
+            to files and/or directories.
+
+        Statistics:
+            If you specify option --verbose summary, statistics about the
+            processing will be printed.
+
+        Cancelling:
+            Any operation can be cancelled at any time by hitting Ctrl+C in the
+            terminal.
+
+
+    Performance:
+
+        Jacksum supports multi-threading on multi-processor and multi-core
+        computer systems. Jacksum can compute multiple hashes simultaneously,
+        and it can process multiple files simultaneously.
+
+        Many algorithms:
+            If more than one algorithm is chosen for the calculation or
+            verification process, Jacksum distributes that load across multiple
+            cores. In that case the slowest algorithm selected determines the
+            minimum computation time. Any file is read only once in any case.
+            By default Jacksum uses all available cores if multiple algorithms
+            have been chosen. You can limit that behaviour by setting
+            --threads-hashing.
+
+        Many files:
+            Jacksum can use the computing power of multi-core processors if
+            available. This allows simultaneous/parallel calculation or
+            verification of hashes for many files that are stored on
+            direct access medias such as modern SSD. By default only one
+            thread is used since Jacksum does not know on which medium the
+            files are located. You can contol that behaviour by setting
+            --threads-reading.
+
+        Alternative implementations:
+            Jacksum comes with pure Java implementations for all supported
+            algorithms. By default Jacksum checks whether an algorithm is
+            provided by the JRE/JDK and if it is, it uses the implementation
+            from the JRE/JDK, because often that gives the best performance.
+            Because exceptions confirm the rule, this behaviour can also be
+            disabled by setting the -A option.
 
 
     Input:
@@ -217,16 +313,6 @@
         Streams (ADS) on Microsoft Windows, and block devices, character
         devices, named pipes (FIFOs), and sockets (Unix-like OS only), and doors
         (Solaris only) are supported and can be hashed.
-
-        Pointers to the input data can be given by command line arguments, by
-        walking file trees recursively with a specific depth (-r), by file lists
-        (-L), or by check lists (-c). In the case of lists, many different
-        charsets can be selected in order to read localized, non-ASCII filenames
-        properly (see also options --charset-check-file, --charset-file-list).
-        You can specify the format of file-lists by setting --file-list-format.
-        You can specify the format of a check-file by selecting a predefined
-        parser or by defining your own parser (see also option --compat) so you
-        can process input even if it was not produced by Jacksum.
 
         All platforms:
             On all supported platforms (Microsoft Windows, GNU/Linux, and Unix)
@@ -301,17 +387,55 @@
                   and/or partitions in update releases or in new versions of
                   Microsoft Windows.
 
+        File pointers:
+            Pointers to the input data can be given by command line arguments,
+            by walking file trees recursively with a specific depth (-r) and
+            gathering the file names found in each directory, by file lists
+            (-L), and by check lists (-c).
+
+        Format of input text files:
+            You can specify the format of file-lists by setting the option
+            --file-list-format.
+            You can specify the format of a check-file by selecting a predefined
+            style/parser or by defining your own style/parser (see also option
+            --compat or --style) so you can process input even if it was not
+            produced by Jacksum.
+
+        Charsets:
+            For file lists stored in text files, many different charsets can be
+            set in order to read localized, non-ASCII filenames properly (see
+            options --charset-check-file, --charset-file-list).
+
+            By default UTF-8 is used if you read from a file list. If UTF-8 does
+            not meet your needs, you can set any charset for any file that
+            Jacksum should read for you as long as it is supported by your JDK.
+            Usually any OpenJDK comes with full support for all common Unicode
+            aware charsets such as UTF-8, UTF-16, UTF-16BE, UTF-16LE, UTF-32,
+            UTF-32LE, UTF-32BE, and GB18030. In addition to that, Jacksum will
+            ignore a Byte-Order Mark (BOM) if a BOM is optional for a particular
+            charset.
+
 
     Output:
 
         Output can occur in default format, predefined standard formats or in a
-        user-defined format which is highly customizable.
+        user-defined format which is highly customizable. Also charsets can
+        be set for all kind of outputs if the default charset does not meet your
+        needs.
 
         Default output:
             By default the output format is standardized and behaves like well
             known checksum resp. cryptographic hash tools on GNU/Linux such as
-            sha1sum, md5sum, b2sum, digest, etc. However, the format also
-            supports multiple algorithms, file size, and time stamps.
+            sha1sum, md5sum, b2sum, digest, etc. The default format also
+            supports GNU filename escaping to ensure one single line per file on
+            standard output - even if the file name has problematic characters
+            such as newlines or carriage returns.
+            Since Jacksum v3 reads files in binary format by default, it is not
+            necessary to flag that mode by a star or a 2nd blank.
+            In addition to that well known GNU/Linux hash value output format,
+            Jacksum also supports multiple algorithms and not just one by
+            concatenating hash values, optional file size, and an optional time
+            stamp for the files.
 
         Predefined output:
             The output format can also be made compatible to the output that
@@ -342,32 +466,20 @@
             Timestamps can be customized by using the option -t. Predefined
             formats for timestamps such as ISO8601 or Unixtime are available.
 
+       Charsets:
+            By default UTF-8 is used if output goes to a file, and the system
+            charset is used for both standard output channel (stdout) and
+            standard error channel (stderr). You can use option -8 to force
+            UTF-8 also for both stdout and stderr.
 
-    Performance:
-
-        Jacksum supports multi-threading on multi-processor and multi-core
-        computer systems. Jacksum can compute multiple hashes simultaneously,
-        and it can process multiple files simultaneously.
-
-        Many algorithms:
-            If more than one algorithm is chosen for the calculation or
-            verification process, Jacksum distributes that load across multiple
-            cores. In that case the slowest algorithm selected determines the
-            minimum computation time. Any file is read only once in any case.
-
-        Many files:
-            Jacksum uses the computing power of multi-core processors if
-            available. This allows simultaneous/parallel calculation or
-            verification of hashes for many files that are stored on
-            direct access medias such as modern SSD.
-
-        Alternative implementations:
-            Jacksum comes with pure Java implementations for all supported
-            algorithms. By default Jacksum checks whether an algorithm is
-            provided by the JRE/JDK and if it is, it uses the implementation
-            from the JRE/JDK, because often that gives the best performance.
-            Because exceptions confirm the rule, this behaviour can also be
-            disabled by setting the -A option.
+            If UTF-8 does not meet your needs, you can set any charset for any
+            file that Jacksum should write for you as long as it is supported
+            by your JDK. Usually any OpenJDK comes with full support for all
+            common Unicode aware charsets such as UTF-8, UTF-16, UTF-16BE,
+            UTF-16LE, UTF-32, UTF-32LE, UTF-32BE, and GB18030. In addition to
+            that, Jacksum also allows to write a Byte-Order Mark (BOM), even if
+            a BOM is optional for a particular charset. See option --bom for
+            more information.
 
 
     System requirements:
@@ -384,6 +496,7 @@
 
 ## PARAMETERS
 ```
+
     The following parameters are supported:
 
     files and directories
@@ -398,6 +511,7 @@
 
 ## OPTIONS
 ```
+
     The following options are supported:
 
     -a <algo>[+<algo>]... | all[:<length|string>] | crc:<crc> | unknown:<length>
@@ -467,16 +581,15 @@
             Find an unknown algorithm (-a unknown:<length>):
                 If you only know both the input and the output, and if you want
                 to know the algorithm that has been used to produce the output,
-                you can set <algorithm> to unknown:<length>. Replace
-                <length> with the length of the digest in bits. In that case,
-                all supported algorithms will be tested whether there is one
-                which can produce the expected output. Also a list of well known
-                CRCs will be checked, and finally all CRC-algorithms will be
-                tested by brute force (init and xorOut are set to either
-                all bits zero or all bits one while refIn and refOut are set to
-                either true or false for all potential polynomials of the given
-                length). Please be patient! Both options -q and -e are required
-                in this case.
+                you can set <algorithm> to unknown:<length>. Replace <length>
+                with the length of the digest in bits. In that case, all
+                supported algorithms will be tested whether there is one which
+                can produce the expected output. Also a list of well known CRCs
+                will be checked, and finally all CRC-algorithms will be tested
+                by brute force (init and xorOut are set to either all bits zero
+                or all bits one while refIn and refOut are set to either true or
+                false for all potential polynomials of the given length). Please
+                be patient! Both options -q and -e are required in this case.
                 Available since Jacksum 3.0.0, see also -V, -e, -E, -q
 
 
@@ -517,12 +630,9 @@
             Verify (check) files against a list of hashes. The list can either
             be a former output of Jacksum or an output of a different hash
             application.
-            You have to specify at least the options -a and -E,
-            because Jacksum must know which algorithm and which encoding
-            were used when <list> was generated.
-            In addition to that you need to set all options that could
-            generate <list> again, e. g. the options -g, -G, -t, -d, -f may
-            become necessary as well. The option -F will be ignored.
+            You need to set all non-default options that could generate <list>
+            again. The options -a, -E, -g, -G, -t, -d, -f may become necessary.
+            The option -F is ignored.
 
             If you have used option -F or if the output of <list> is not in the
             quasi-standard output format like
@@ -543,7 +653,7 @@
             To exclude files from being checked, just remove the lines from the
             list. This can be done with findstr /V (on Windows) and with grep -v
             (on both Linux and Unix). Example: check all files in md5.check, but
-            exclude any .iso  files:
+            exclude any .iso files:
             findstr /V .iso$ hashes.md5 | jacksum -E hex -a md5 -c -
 
             For each file in <list> Jacksum shows the status of the file's
@@ -912,6 +1022,14 @@
                     32-bit UCS Transformation Format, little-endian byte order.
 
             Available since Jacksum 3.0.0.
+
+
+    --charset-wanted-list <charset>
+    --wanted-list-charset <charset>
+            Specifies the charset for the file that you can specify with -w.
+            If you don't specify this option, UTF-8 will be used.
+            See also -w resp. --wanted-list.
+            Available since Jacksum 3.4.0.
 
 
     --charset-file-list <charset>
@@ -1315,6 +1433,8 @@
             If option -a is set, it lists the IDs of the algorithms only.
             If option -c and --list-filter is set, it lists the filenames only
             without the status OK, FAILED, MISSING or NEW.
+            If options --wanted-list and --wanted-list-filter are set, it lists
+            the filenames only without the status MATCH or NO MATCH.
 
 
     --list-filter <filter>
@@ -1335,6 +1455,7 @@
                 good            <filter> is set to none,ok,new
                 bad             <filter> ist set to none,failed,missing
 
+            If this option is omitted, <filter> is set to all.
             Only if the filter is set to ok or failed or both, the hashing
             occurs. For detecting missing or new files, hashing is not required.
             Available since Jacksum 3.0.0, see also -c, and --list
@@ -1820,6 +1941,42 @@
             The keywords all and none are available since Jacksum 3.0.0
 
 
+    -w <hash-file>
+    --wanted-list <hash-file>
+            This option puts Jacksum in wanted-list mode. In wanted-list mode,
+            Jacksum only prints files that matches or not matches files in the
+            <hash-file>, dependent on --wanted-list-filter.
+            The format of the <hash-file> is expected to be the default output,
+            but it can be specified by --style if it is not the default.
+            Available since Jacksum 3.4.0, see also --wanted-list-charset, and
+            --style
+
+
+    --wanted-list-filter <filter>
+            Filters the output that is being produced by -w.
+            <filter> has to be one or more of the following keywords,
+            separated by a comma:
+
+                match           show MATCHing files (with real name in brackets)
+                nomatch         show NOt MATCHing files (with hash in brackets)
+
+                all             <filter> is set to match,nomatch
+                default         <filter> is set to match
+                none            does not print anything (useful if you are
+                                interested in the summary only) or if you want
+                                to define your own filter
+                positive        <filter> is set to none,match (default)
+                negative        <filter> ist set to none,nomatch
+
+            Matching file names are being printed with the name in brackets
+            that is given in the wanted hash list.
+            Non-matching file names are being printed with the hash in brackets,
+            because the hash was not found in the wanted hash list.
+            If this option is omitted, the <filter> is set to positive.
+            Hashing occurs in any case, independent on the filter set.
+            Available since Jacksum 3.4.0, see also -w, and --list
+
+
     -x
     --hex-lowercase
             lowercase hex output for the checksum, it is an alias for -E hex
@@ -1852,6 +2009,7 @@
 
 ## ALGORITHMS
 ```
+
     The following algorithms are supported:
 
     adler32, adler-32
@@ -6662,10 +6820,12 @@
 
             implementation:
                 org.apache.commons.codec.digest.XXHash32
+
 ```
 
 ## OUTPUT FORMAT
 ```
+
     The output format of Jacksum:
 
             If you specify neither a predefined format (option -C/--style) nor a
@@ -6708,12 +6868,12 @@
                       --path-relative-to. Furthermore the path separator can be
                       specified by -P, and problematic characters in file names
                       can be escaped by setting --gnu-filename-escaping.
-
-
 ```
 
 ## EXIT STATUS
 ```
+    If Jacksum exists, the exit code reflects the following:
+
     0  - everything is OK
     1  - there was at least one mismatch during the verification process
     >1 - in case of a parameter-, .jacksum- or I/O-error
@@ -6721,6 +6881,7 @@
 
 ## EXAMPLES
 ```
+
     Get information about one algorithm:
 
         `jacksum --help md5`
@@ -7049,7 +7210,7 @@
         and sha1 hash and for each of those algorithms print the digest encoded
         in hex, uppercase hex and base64
 
-        `jacksum -a sha3-512+blake2b -q txtf:"Hello World\x0a" -s \n -F
+                          `jacksum -a sha3-512+blake2b -q txtf:"Hello World\x0a" -s \n -F
         "#ALGONAME{0} (#SEQUENCE)[hex] = #DIGEST{0,hex}#SEPARATOR
          #ALGONAME{1} (#SEQUENCE)[bb] = #DIGEST{1,bb}"`
         Returns the SHA3-512 digest hexadecimal and the blake2b Digest in the
@@ -7141,12 +7302,16 @@
 
         jacksum -h | more
             prints the entire help, pagewise (more should work on all OS)
+
+
 ```
 
 ## AUTHOR
 ```
     Copyright (c) 2001-2006, 2021-2022, Dipl.-Inf. (FH) Johann N. Loefflmann
     <https://jacksum.net>
+
+
 ```
 
 ## LICENSE
