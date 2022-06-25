@@ -2,11 +2,11 @@
 
 Note that there was never an official Jacksum 2 release and I lifted the version number immediately to 3 due to the feature richness of Jacksum 3.
 
-|Feature|Jacksum 1.0.0|Jacksum 1.7.0|Jacksum 3.2.0|
+|Feature|Jacksum 1.0.0|Jacksum 1.7.0|Jacksum 3.4.0|
 |-------|-------------|-------------|-------------|
 |**Core Attribues**||||
 |Release in year|2002|2006|2022|
-|Supported Algorithms|8|58|471|
+|Supported Algorithms|8|58|472|
 |Supported CRCs|2|1.0399*10^267|1.0399*10^267|
 |Manpage|English+German|English+German|English|
 |Default algorithm|crc32|sha1|sha3-256|
@@ -496,6 +496,7 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |skein-1024-1000|-|-|yes|
 |skein-1024-1008|-|-|yes|
 |skein-1024-1016|-|-|yes|
+|sm3|-|-|yes|
 |streebog-256|-|-|yes|
 |streebog-512|-|-|yes|
 |sum_bsd|yes|yes|yes|
