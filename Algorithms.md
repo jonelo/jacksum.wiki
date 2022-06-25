@@ -88,9 +88,12 @@ Jacksum supports 472 algorithms including cryptographic and non-cryptographic ha
   - cksum (Unix)
   - ELF (Unix)
   - Fletcher's Checksum
-  - FNV-0_[32,64,128,256,512,1024], FNV-1_[32,64,128,256,512,1024], FNV-1a_[32,64,128,256,512,1024],
+  - FNV-0_[32,64,128,256,512,1024]
+  - FNV-1_[32,64,128,256,512,1024]
+  - FNV-1a_[32,64,128,256,512,1024],
   - joaat
-  - sum (BSD Unix), sum (Minix), sum (System V Unix), sum [8,16,24,32,40,48,56]
+  - sum (BSD Unix), sum (Minix), sum (System V Unix)
+  - sum [8,16,24,32,40,48,56]
   - xor8
   - XXH32
 
