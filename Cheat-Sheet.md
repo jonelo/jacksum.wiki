@@ -1,8 +1,8 @@
-The cheat sheet covers both the Command Line Interface (CLI) and the Java API (Application Programming Interface).
+This cheat sheet covers the usage of Jacksum on the command line.
 
-## Calculate and verify hashes for a set of files
+# Calculate and verify hashes for a set of files
 
-### How to calculate hash values for a later file integrity check?
+## How to calculate hash values for a later file integrity check?
 
 It is good practise to explicitly specify the algorithm(s) with option `-a`, because the default algorithm could change in later releases. You also should specify how the hash value should be encoded for the output, because by default the encoding depends on the algorithm (a checksum usually is encoded in decimal, while one-way hash function is usually encoded in hex). Alternatively you can use a compatibility file which specifies the algorithm, the encoding of the hash value and the output format. A compat file also has regex information for the parser to read checkfiles again. A compat file can set a lot of command line options for you. In this case we use the linux comatibility file and we overwrite the options that are coming from that file with our own algorithm selection. For more information about compatibility files enter `jacksum -h -C`
 
@@ -10,7 +10,7 @@ It is good practise to explicitly specify the algorithm(s) with option `-a`, bec
 jacksum -a sha3-256 -C linux -O checkfile .
 ```
 
-### How to verify the hash values again?
+## How to verify the hash values again?
 
 If you specify the same folders that you entered while you were calculating the hashes, Jacksum can also detect files that have been added after the checkfile was created.
 
@@ -18,7 +18,7 @@ If you specify the same folders that you entered while you were calculating the 
 jacksum -a sha3-256 -C linux -c checkfile .
 ```
 
-### How to verify Debian packages?
+## How to verify Debian packages?
 
 On Debian there are precalculated hash files located in `/var/lib/dpkg/info/`. MD5 hashes are used, and the paths are stored relatively to the root folder. With Jacksum you can verify those packages by using the linux style for reading, and making the paths absolute by specifying the option `--path-relative-to /`. Example to verify files from the sudo package:
 
@@ -27,9 +27,9 @@ jacksum --check-file /var/lib/dpkg/info/sudo.md5sums --style linux -a md5 --path
 ```
 If you want to verfiy packages including all their dependencies you could install the debsums package and call rdebsums.
 
-## Calculate hashes
+# Calculate hashes
 
-### How to calculate SHA-1, SHA-2, and SHA-3 hash values at once?
+## How to calculate SHA-1, SHA-2, and SHA-3 hash values at once?
 
 Jacksum supports algorithm filtering. Since all algorithms have the "sha" in the name, you can simply search for that string by using `-a all:sha`. 
 By default all algorithms that have been found are concatenated togeter by a + sign. You can get the full list by entering `jacksum -a all:sha --list` or `jacksum -a all:sha --info`. By default also all message digests are concatenated together as bytes, because it is very easy to perform integrity checks on single hashes only. If you want to list the hashes for each algorithm separately you can use option -F. To get more information about the format option, enter `jacksum -h -F`. The dot at the end of the command represents the current working directory. In order to output all hashes in the BSD-format from all files in and below the current working directory, the full command would be:
@@ -43,7 +43,7 @@ If you don't want to see the obsolete SHA-0, and also not the SHAKE-algorithms w
 jacksum -a sha1+sha224+sha256+sha384+sha512+sha512/224+sha512/256+sha3-224+sha3-256+sha3-384+sha3-512 -F "#ALGONAME{i}(#FILENAME) = #HASH{i}" .
 ```
 
-### How to calculate test vectors?
+## How to calculate test vectors?
 
 We want to create a csv with fields "name,input data (as hex),hash (as hex)", input data should be the string "0123456789".
 
@@ -74,9 +74,9 @@ fcs16,30313233343536373839,3c16
 ```
 </details>
 
-## Find files by their hashes
+# Find files by their hashes
 
-### Create hashes from particular files
+## Create hashes from particular files
 
 In this example we are gathering hashes from all log4j*.jar files that are vulnerable to [CVE-2021-44832](https://www.cve.org/CVERecord?id=CVE-2021-44832) and store the hases in Linux style to log4j.hashes. We use the SHA3-256 hash function, because it is a modern, non-broken cryptographic hash function which minimizes hash collisions resp. false positives.
 
@@ -133,7 +133,7 @@ c0ed39397f308807bc53c7dd6958745dff16b90f044c2639ad98da78c85746aa *log4j-core-2.6
 ```
 </details>
 
-### Find files by their hashes
+## How to find files by their hashes?
 
 We take the log4j.hashes from above and search the entire server for those hashes. The log4j.hashes file has been stored in linux style so we specify that - although we don't need to, because the default parser also understands the Linux style format. Since we are only interested in the matches, we can rely on the default filter settings, but if you like you can specify the filter explicitly by setting `--wanted-list-filter match`. Since the files on that system have been stored on a SSD we will benefit from increasing the number of threads while reading files in parallel. This can be done by setting `--threads-reading` to a reasonable value.
 
@@ -199,7 +199,7 @@ Jacksum: elapsed time: 8 min, 38 s, 215 ms
 See also [CVE-2021-44832: Find vulnerable .jar files using Jacksum](https://loefflmann.blogspot.com/2022/06/CVE-2021-44832%20Find%20vulnerable%20.jar%20files%20using%20Jacksum%203.4.0%20or%20later.html)
 
 
-## Find the algorithm to a hash value
+# How to find the algorithm to a hash value?
 
 ```
 jacksum -a unknown:16 -q hex:050000 -E hex -e d893
@@ -254,11 +254,15 @@ jacksum -a crc:16,1021,FFFF,false,false,FFFF -E hex -q txt:"Hello World"
 ```
 </details>
 
-## Get information
+# Obtain information
 
-### How to get all available algorithms
+## How to get the application/lib version?
 
-#### CLI
+```
+jacksum --version
+```
+
+## What algorithms are available?
 
 ```
 jacksum --info
@@ -718,6 +722,7 @@ skein-1024-1000
 skein-1024-1008
 skein-1024-1016
 skein-1024-1024
+sm3
 streebog256
 streebog512
 sum_bsd
@@ -744,42 +749,3 @@ xor8
 xxhash32
 ```
 </details>
-
-#### API
-
-```java
-Map<String, String> availableAlgorithms = JacksumAPI.getAvailableAlgorithms();
-```
-
-#### See also
-
-- [Supported Algorithms](https://github.com/jonelo/jacksum/wiki/Supported-Algorithms)
-
-
-### Get application/lib version
-
-#### CLI
-
-```
-jacksum --version
-```
-
-#### API
-
-```java
-JacksumAPI.VERSION;
-```
-or
-```java
-Version version = JacksumAPI.getVersion();
-```
-or
-```java
-String versionString = JacksumAPI.getVersionString();
-```
-
-#### See also
-
-- [https://github.com/jonelo/jacksum/releases/latest](https://github.com/jonelo/jacksum/releases/latest)
-
-
