@@ -1,96 +1,101 @@
-## Hash function support
+# Hash functions
 
-  - Jacksum supports 472 algorithms including
+Jacksum supports 472 algorithms. For a full detail list, go to https://github.com/jonelo/jacksum/wiki/Supported-Algorithms
 
-  - National and international standards of cryptographic hash functions:
-    - United States of America (USA)
-      - SHA-3-family: SHA3-[224,256,384,512], SHAKE[128,256] (NIST FIPS 202)
-      - SHA-2-family: SHA-[224,256,384,512], SHA-512/[224,256] (NIST FIPS 180-4)
-      - SHA-1
-    - People's Republic of China (PRC)
-      - SM3
-    - Russian Federation
-      - Streebog-[256,512] (GOST R 34.11-2012)
-      - GOST Crypto-Pro (GOST R 34.11-94)
-      - GOST (GOST R 34.11-94)
-    - Ukraine
-      - Kupyna[256,384,512] (DSTU 7564:2014)
-    - Republic of Korea (ROK)
-      - LSH-256-[224,256], LSH-512-[224,256,384,512] (KS X 3262)
-      - HAS-160 (KISA)
+## Cryptographic hash functions
 
-  - All 5 candidates from round 3 the NIST SHA-3 competition (2007-2012):
-    - BLAKE-[224,256,348,512]
-    - Groestl-[224,256,384,512]
-    - JH[224,256,284,512]
-    - Keccak[224,256,384,512]
-    - Skein-256-[8..256], Skein-512-[8..512], Skein-1024-[8..1024]
-
-  - 3 candidates from round 2 of the NIST SHA-3 competition (2007-2012):
-    - ECHO-[224,256,348,512]
-    - Fugue-[224,256,348,512]
-    - Luffa-[224,256,348,512]
-
-  - Proposals from the 2005 NIST workshops before the SHA-3 competition:
-    - DHA-256
-    - FORK-256
-    - VSH-1024
-
-  - International accepted, modern strong cryptographic hash functions:
-    - BLAKE2s-[8..256]
-    - BLAKE2b-[8..512]
-    - BLAKE3
-    - ed2k
-    - HAVAL-[160,192,224,256]-[3,4,5]
-    - RadioGatun[32,64]
-    - RIPEMD[160,256,320]
-    - Tiger2
-    - Whirlpool
-
-  - eXtendable Output Functions (XOF) as cryptographic hash functions with a fixed length:
-    - SHAKE128
-    - SHAKE256
-    - KangarooTwelve
-    - MarsupilamiFourteen
-
-  - Broken cryptographic hash functions for education and backwards compatibility purposes:
-    - HAVAL-128-[3,4,5]
-    - MD2
-    - MD4
-    - MD5
-    - MDC2
-    - PANAMA
-    - RIPEMD-128
-    - SHA-0
+- National and international standards of cryptographic hash functions:
+  - United States of America (USA)
+    - SHA-3-family: SHA3-[224,256,384,512], SHAKE[128,256] (NIST FIPS 202)
+    - SHA-2-family: SHA-[224,256,384,512], SHA-512/[224,256] (NIST FIPS 180-4)
     - SHA-1
-    - Tiger
-    - Tiger/128
-    - Tiger/160
-    - Whirpool-0
-    - Whirlpool-T
+  - People's Republic of China (PRC)
+    - SM3
+  - Russian Federation
+    - Streebog-[256,512] (GOST R 34.11-2012)
+    - GOST Crypto-Pro (GOST R 34.11-94)
+    - GOST (GOST R 34.11-94)
+  - Ukraine
+    - Kupyna[256,384,512] (DSTU 7564:2014)
+    - Republic of Korea (ROK)
+    - LSH-256-[224,256], LSH-512-[224,256,384,512] (KS X 3262)
+    - HAS-160 (KISA)
 
-  - Checksums that can be found in software products and operating systems:
-    - Adler-32
-    - cksum (Minix)
-    - cksum (Unix)
-    - ELF (Unix)
-    - Fletcher's Checksum
-    - FNV-0_[32,64,128,256,512,1024], FNV-1_[32,64,128,256,512,1024], FNV-1a_[32,64,128,256,512,1024],
-    - joaat
-    - sum (BSD Unix), sum (Minix), sum (System V Unix), sum [8,16,24,32,40,48,56]
-    - xor8
-    - XXH32
+- All 5 candidates from round 3 the NIST SHA-3 competition (2007-2012):
+  - BLAKE-[224,256,348,512]
+  - Groestl-[224,256,384,512]
+  - JH[224,256,284,512]
+  - Keccak[224,256,384,512]
+  - Skein-256-[8..256], Skein-512-[8..512], Skein-1024-[8..1024]
 
-  - CRCs that are being used in many software products and protocols:
-    - CRC-8 (FLAC)
-    - CRC-16 (LHA/ARC), CRC-16 (Minix), FCS-16
-    - CRC-24 (OpenPGP)
-    - CRC-32 (FCS-32), CRC-32 (MPEG-2), CRC-32 (bzip2), CRC-32 (FDDI), CRC-32 (UBICRC32), CRC-32 (PHP's crc32)
-    - CRC-64 (ISO 3309), CRC-64 (ECMA-182), CRC-64 (prog lang GO, const ISO), CRC-64 (.xz and prog lang GO, const ECMA)
+- 3 candidates from round 2 of the NIST SHA-3 competition (2007-2012):
+  - ECHO-[224,256,348,512]
+  - Fugue-[224,256,348,512]
+  - Luffa-[224,256,348,512]
 
-  - for a full detail list, go to https://github.com/jonelo/jacksum/wiki/Supported-Algorithms
+- Proposals from the 2005 NIST workshops before the SHA-3 competition:
+  - DHA-256
+  - FORK-256
+  - VSH-1024
 
-## Multi-core system/multi-CPU support
+- International accepted, modern strong cryptographic hash functions:
+  - BLAKE2s-[8..256]
+  - BLAKE2b-[8..512]
+  - BLAKE3
+  - ed2k
+  - HAVAL-[160,192,224,256]-[3,4,5]
+  - RadioGatun[32,64]
+  - RIPEMD[160,256,320]
+  - Tiger2
+  - Whirlpool
+
+- eXtendable Output Functions (XOF) as cryptographic hash functions with a fixed length:
+  - SHAKE128
+  - SHAKE256
+  - KangarooTwelve
+  - MarsupilamiFourteen
+
+- Broken cryptographic hash functions for education and backwards compatibility purposes:
+  - HAVAL-128-[3,4,5]
+  - MD2
+  - MD4
+  - MD5
+  - MDC2
+  - PANAMA
+  - RIPEMD-128
+  - SHA-0
+  - SHA-1
+  - Tiger
+  - Tiger/128
+  - Tiger/160
+  - Whirpool-0
+  - Whirlpool-T
+
+## Non-cryptographic hash functions
+
+- CRCs
+
+  - CRC-8 (FLAC)
+  - CRC-16 (LHA/ARC), CRC-16 (Minix), FCS-16
+  - CRC-24 (OpenPGP)
+  - CRC-32 (FCS-32), CRC-32 (MPEG-2), CRC-32 (bzip2), CRC-32 (FDDI), CRC-32 (UBICRC32), CRC-32 (PHP's crc32)
+  - CRC-64 (ISO 3309), CRC-64 (ECMA-182), CRC-64 (prog lang GO, const ISO), CRC-64 (.xz and prog lang GO, const ECMA)
+
+- Classic checksums
+
+  - Adler-32
+  - cksum (Minix)
+  - cksum (Unix)
+  - ELF (Unix)
+  - Fletcher's Checksum
+  - FNV-0_[32,64,128,256,512,1024], FNV-1_[32,64,128,256,512,1024], FNV-1a_[32,64,128,256,512,1024],
+  - joaat
+  - sum (BSD Unix), sum (Minix), sum (System V Unix), sum [8,16,24,32,40,48,56]
+  - xor8
+  - XXH32
+
+
+# Multi-core system/multi-CPU support
 
   - Supports multi-threading on both multi-processor and multi-core computer systems
 
@@ -102,14 +107,14 @@
     - Can read multiple files simultaneously, i.e. files can be read in parallel on SSDs
     - The user can control the number of threads if multiple files should be read in parallel
 
-## Algorithm selection
+# Algorithm selection
 
   - Select one, a few, many, or all algorithms for hash calculation and verification
   - Select algorithms manually, filter them by name or a message digest width
   - Select any of the predefined CRCs
   - The user can customize a CRC, because Jacksum supports the standard "Rocksoft (tm) Model CRC Algorithm", and even an extended model of it
 
-## Input related features
+# Input related features
 
   - Recursively directory traversal
     - Processes directories recursively, and allows to limit the depth
@@ -134,7 +139,7 @@
     - Handles allowed max. length of paths properly (e.g. 32,767 max. characters for the entire path on Microsoft Windows NTFS file systems)
     - It is large file aware, it can process file sizes up to 8 Exbibytes (= 8,000,000,000 Gibibytes), presupposed your operating system respectively your file system is large file aware, too.
 
-## Output related features
+# Output related features
 
   - Predefined standard formats
     - Output can occur in predefined standard formats (BSD-, GNU/Linux-, openssl-, and Solaris style, SFV, and FCIV)
@@ -165,24 +170,24 @@
     - Allows you to specify the character set for output files: GB18030, UTF-8, UTF-16, UTF-16BE, UTF-16LE, UTF-32, UTF-32BE, UTF-32LE, etc.
     - Adds an optional Byte-Order-Mark (BOM) to the output if a BOM is allowed, but not required by the selected charset
 
-## Integrity verification features
+# Integrity verification features
 
   - Include not only the hash, but also the file size and/or file modification timestamp of files for performing reliable integrity checks
   - Perform integrity checks, and detect ok, failed, missing, and new files
   - Use predefined compatibility files to read and write popular 3rd party format styles (GNU/Linux, BSD, SFV, FCIV, openssl, etc.)
   - Create and use your own compatibility files
 
-## Find files by hashes
+# Find files by hashes
 
   - Find all files on a computer that match a given hash value (find the duplicates of a file)
   - Find all files on a computer that match the hash values in a precalculated hash set
   - Find all files on a computer that don't match the hash values in a precalculated hash set
 
-## Find the algorithm to a hash
+# Find the algorithm to a hash
 
   - Find the algorithm that was used to calculate a checksum/CRC/hash
 
-## Cross-platform support
+# Cross-platform support
 
   - Operating Systems
     - Microsoft Windows (e.g. Microsoft Windows 10, and 11)
@@ -199,20 +204,20 @@
   - written entirely in Java
     - no recompilation required
 
-## Interaction with other tools
+# Interaction with other tools
 
   - Works with the SendTo-feature on many file browsers (e.g. macOS Finder, Microsoft Windows Explorer, Gnome Nautilus, KDE Konqueror, ROX Filer, etc.)
   - As it has a command line interface, Jacksum can be used in cronjobs and autostart environments
   - Jacksum returns an exit status which is dependent on the result of the calculation/verification process, so you can use Jacksum in scripts and batches and control the code flow in your own scripts
   - Use predefined compatibility files to read and write popular 3rd party format styles in order to interact with other tools (GNU/Linux, BSD, SFV, FCIV, openssl, etc.)
 
-## Other
+# Other
 
   - The program is mature and very stable
   - Specify your preferred level of verbosity
   - Obtain details for each algorithm, including comprehensive compatibility lists
 
-## Developer support
+# Developer support
 
   - Entire source code has been opened, is hosted on GitHub, and accessible using git
   - The project has been mavenized with a pom.xml which makes it easy to work in your preferred IDE
