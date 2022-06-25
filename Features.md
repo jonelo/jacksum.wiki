@@ -97,8 +97,10 @@ Jacksum supports 472 algorithms. For a full detail list, go to https://github.co
 ## Customized hash functions
 
   - Concatenate algorithms (e.g. sha1+sha256+sha3-256) to obtain a combined hash value
-  - Specify the parameters of a CRC by the "Rocksoft (tm) Model CRC Algorithm" schema
-  - Use the extended model of the "Rocksoft (tm) Model CRC Algorithm" to specify CRCs that incorporate the length of the input data
+
+  - The "Rocksoft (tm) Model CRC Algorithm" schema is supported
+     - Specify all parameters of that model (width, poly, init, refIn, refOut, xorOut)
+     - Use the extended model (suggested by the Jacksum project) to specify CRCs that incorporate the length of the input data (incLen, xorLen)
 
 # Multi-core system/multi-CPU support
 
