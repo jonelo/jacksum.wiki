@@ -2,32 +2,33 @@
 
 - Download the Javadoc jarball at [https://github.com/jonelo/jacksum/releases/latest](https://github.com/jonelo/jacksum/releases/latest)
 
-# FAQs
+# Cookbook
 
-## How to get the application/lib version?
+## How to clone/compile/package/install it?
 
-```java
-JacksumAPI.VERSION;
+Jacksum can be build by Maven. On the command line you can simply clone the source code by calling `git clone` and compile/package/install by calling `mvn install`. After installation, the .jar file can be found unter the target directory and in your $HOME/.m2/ directory structure. You should set JAVA_HOME properly so that the JDK tools such as javac and javadoc can be found.
+
+<details>
+<summary>Details ...</summary>
+
+Example on Ubuntu 20.04.4 LTS:
+
 ```
-or
-```java
-Version version = JacksumAPI.getVersion();
+$ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+$ git clone https://github.com/jonelo/jacksum.git
+$ cd jacksum
+$ git tag -l
+v3.0.0
+v3.0.1
+v3.1.0
+v3.2.0
+v3.3.0
+$ git checkout tags/v3.3.0 -b three-three-zero
+$ mvn install
 ```
-or
-```java
-String versionString = JacksumAPI.getVersionString();
-```
+Call `mvn -version` to check whether your maven would use at least Java 11. Alternatively use an IDE which supports both cloning from a GitHub repo and Maven.
 
-See also [https://github.com/jonelo/jacksum/releases/](https://github.com/jonelo/jacksum/releases/)
-
-
-## How to get all available algorithms?
-
-```java
-Map<String, String> availableAlgorithms = JacksumAPI.getAvailableAlgorithms();
-```
-
-See also [Supported Algorithms](https://github.com/jonelo/jacksum/wiki/Supported-Algorithms)
+</details>
 
 ## How to add a new algorithm to Jacksum?
 
@@ -112,3 +113,32 @@ To learn how to calculate weights, please go to the source code net/jacksum/mult
 
 Compile Jacksum again and test your algorithm by feeding it with available test vectors using the command line interface.
 If all tests pass, feel free to submit your code to the Jacksum project by creating a pull request on GitHub.
+
+
+# API usage examples
+
+## How to get the application/lib version?
+
+```java
+JacksumAPI.VERSION;
+```
+or
+```java
+Version version = JacksumAPI.getVersion();
+```
+or
+```java
+String versionString = JacksumAPI.getVersionString();
+```
+
+See also [https://github.com/jonelo/jacksum/releases/](https://github.com/jonelo/jacksum/releases/)
+
+
+## How to get all available algorithms?
+
+```java
+Map<String, String> availableAlgorithms = JacksumAPI.getAvailableAlgorithms();
+```
+
+See also [Supported Algorithms](https://github.com/jonelo/jacksum/wiki/Supported-Algorithms)
+
