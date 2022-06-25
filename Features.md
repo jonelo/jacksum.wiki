@@ -1,4 +1,4 @@
-# Standard hash functions
+# Hash functions
 
 Jacksum supports 472 algorithms. For a full detail list, go to https://github.com/jonelo/jacksum/wiki/Supported-Algorithms
 
@@ -94,7 +94,7 @@ Jacksum supports 472 algorithms. For a full detail list, go to https://github.co
   - xor8
   - XXH32
 
-# Customized hash functions
+## Customized hash functions
 
   - Concatenate algorithms (e.g. sha1+sha256+sha3-256) to obtain a combined hash value
   - Specify the parameters of a CRC by the "Rocksoft (tm) Model CRC Algorithm" schema
