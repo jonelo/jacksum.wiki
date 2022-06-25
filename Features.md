@@ -17,7 +17,7 @@ Jacksum supports 472 algorithms. For a full detail list, go to https://github.co
     - GOST (GOST R 34.11-94)
   - Ukraine
     - Kupyna[256,384,512] (DSTU 7564:2014)
-    - Republic of Korea (ROK)
+  - Republic of Korea (ROK)
     - LSH-256-[224,256], LSH-512-[224,256,384,512] (KS X 3262)
     - HAS-160 (KISA)
 
