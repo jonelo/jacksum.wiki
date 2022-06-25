@@ -14,3 +14,14 @@ The result of a hash function is the hash value.
 
 - Manpage, section [EXAMPLES](https://github.com/jonelo/jacksum/wiki/Manpage#examples)
 - [Cheat-Sheet](https://github.com/jonelo/jacksum/wiki/Cheat-Sheet)
+
+## For developers
+
+- https://github.com/jonelo/jacksum/wiki/Developer-Guide
+- https://github.com/jonelo/jacksum/wiki/Release-Notes
+
+## Articles
+
+- https://github.com/jonelo/jacksum/wiki/Multi-Core-Processor-Support
+- [Johann's blog articles](https://github.com/jonelo/jacksum/wiki/Blogs)
+
