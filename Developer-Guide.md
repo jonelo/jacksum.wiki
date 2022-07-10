@@ -42,10 +42,10 @@ If you think there should be a new algorithm which is not listed there, please f
 
 Actually you can suggest any new algorithm to Jacksum preasumed
 
-- the algorithm does not have input length limitations. For example some password hashing algorithms can work on very short Strings only, and not on large files, because they are designed that way. However, those algorithms aren't of any interest for the Jacksum project, because we can only support algorithms that can work on input of any length.
-- the algorithm processes all bytes of the input data. There are algorithms that process only a few input bytes and claim to be faster. However those algorithms aren't of any interest for the Jacksum project, because those algorithms simply ignore bytes and it is not possible to use them for reliable integrity checks.
+- the algorithm does not have input length limitations. For example some password hashing algorithms can work on very short strings only, and not on large files, because they are designed that way. However, those algorithms aren't of any interest for the Jacksum project, because we would like support algorithms only that can work on input of any length.
+- the algorithm processes all bytes of the input data. There are a few algorithms that process only a few input bytes. However those algorithms aren't of any interest for the Jacksum project, because those algorithms simply ignore bytes and it is not possible to use them for reliable file integrity checks for example.
 - the algorithm implementation code is written entirely in Java
-- the source code is available under a free license that is compatible with the license of Jacksum (GPLv3 and later)
+- the source code is available under a free license (not necessarily the GPLv3) that is compatible with the license of Jacksum (GPLv3 and later)
   See also https://www.gnu.org/licenses/license-list.en.html#GPLCompatibleLicenses
 
 A component using JNI is not preferreed, because it will require compiliation on many different architectures and operating systems and it will
