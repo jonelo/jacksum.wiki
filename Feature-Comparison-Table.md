@@ -58,16 +58,17 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |Finding hash/crc algorithms (smart brute force) by providing both input and output|-|-|yes|
 |||||
 |**Output**||||
-|output style like the corresponding native application (e.g. cksum)|yes|yes|yes|
-|GNU filename escaping|-|-|yes|
-|customizable style|-|yes|yes|
-|predefined BSD/tagged style|-|-|yes|
-|predefined FCIV style|-|-|yes|
-|predefined Linux/untagged style|-|-|yes|
-|predefined openssl style|-|-|yes|
-|predefined SFV (legacy) style|-|-|yes|
-|predefined Solaris/tagged style|-|-|yes|
-|predefined Solaris/untagged style|-|-|yes|
+|Character set can be specified (e. g. UTF-8, UTF-16)|-|-|yes|
+|GNU filename escaping can be enabled/disabld|-|-|yes|
+|Output style like the corresponding native application (e.g. cksum)|yes|yes|yes|
+|Customizable style|-|yes|yes|
+|BSD/tagged style|-|-|yes|
+|FCIV style|-|-|yes|
+|Linux/untagged style|-|-|yes|
+|openssl style|-|-|yes|
+|SFV (legacy) style|-|-|yes|
+|Solaris/tagged style|-|-|yes|
+|Solaris/untagged style|-|-|yes|
 |||||
 |**Performance**||||
 |Alternate algorithm implementations provided|-|yes|yes|
