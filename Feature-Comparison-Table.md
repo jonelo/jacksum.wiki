@@ -52,8 +52,10 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |Verifying ADS|-|-|yes|
 |Verifying special Unix file types|-|-|yes|
 |Verifying stdin|-|-|yes|
-|Finding files by providing the algorithm and hash|-|yes|yes|
-|Finding hash/crc algorithms by providing input and output (brute force)|-|-|yes|
+|Finding files by providing both algorithm and hash|-|yes|yes|
+|Finding all files that match a hash set|-|-|yes|
+|Finding all files that don't match a hash set|-|-|yes|
+|Finding hash/crc algorithms (smart brute force) by providing both input and output|-|-|yes|
 |||||
 |**Output**||||
 |output style like the corresponding native application (e.g. cksum)|yes|yes|yes|
