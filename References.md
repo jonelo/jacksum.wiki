@@ -10,11 +10,13 @@ https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen
 
 ## Books
 
+See also https://www.google.com/search?q=jacksum&hl=en&tbm=bks
+
 - ![](https://jacksum.net/downloads/book-practical-digital-preservation.jpg) Practical Digital Preservation: A How-to Guide for Organizations of Any Size; Adrian Brown; Facet Publishing; ISBN 9781856047555; 2013; Appendices, page 311
 
 - ![](https://jacksum.net/downloads/book-learn-computer-forensics.jpg) Learn Computer Forensics: A beginner's guide to searching, analyzing, and securing digital evidence; William Oettinger; Packt Publishing; ISBN 13: 9781838648176; April 2020; Chapter "Understanding the analysis process", pages 55-56
 
-- ![](https://jacksum.net/downloads/book-spring-recipes-3rd-edition.jpg) Spring Recipes - A Problem-Solution Approach, 3rd edition; Marten Deinum, Daniel Rubio, Josh Long, Gary Mak; Apress; ISBN 13: 978-1-4302-5908-4; November 8, 2014; Chapter "How it works", page 356
+- ![](https://jacksum.net/downloads/book-spring-recipes-3rd.jpg) Spring Recipes - A Problem-Solution Approach, 3rd edition; Marten Deinum, Daniel Rubio, Josh Long, Gary Mak; Apress; ISBN 13: 978-1-4302-5908-4; November 8, 2014; Chapter "How it works", page 356
 
 - ![](https://jacksum.net/downloads/book-spring-recipes-2nd-edition.jpg) Spring Recipes - A Problem-Solution Approach, 2rd edition; Gary Mak, Josh Long, Daniel Rubio; Apress; ISBN 13: 978-1-4302-5908-4; November 8, 2014; Chapter "How it works", page 193
 
