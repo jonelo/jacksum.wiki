@@ -18,7 +18,7 @@ See also https://www.google.com/search?q=jacksum&hl=en&tbm=bks
 
 - ![](https://jacksum.net/downloads/book-spring-recipes-3rd.jpg) Spring Recipes - A Problem-Solution Approach, 3rd edition; Marten Deinum, Daniel Rubio, Josh Long, Gary Mak; Apress; ISBN 13: 978-1-4302-5908-4; November 8, 2014; Chapter "How it works", page 356
 
-- ![](https://jacksum.net/downloads/book-spring-recipes-2nd-edition.jpg) Spring Recipes - A Problem-Solution Approach, 2rd edition; Gary Mak, Josh Long, Daniel Rubio; Apress; ISBN 13: 978-1-4302-5908-4; November 8, 2014; Chapter "How it works", page 193
+- ![](https://jacksum.net/downloads/book-spring-recipes-2nd-edition.jpg) Spring Recipes - A Problem-Solution Approach, 2rd edition; Gary Mak, Josh Long, Daniel Rubio; Apress; ISBN 13: 978-1-4302-5908-4; September, 2010; Chapter "How it works", page 193
 
 - ![](https://jacksum.net/downloads/book-spring-security-3x-cookbook.jpg) Spring Security 3.x Cookbook; Anjana Mankale; Packt Publishing; ISBN 978-1-78216-752-5 (Print) 978-1-78216-753-2 (Online); November 22, 2013; Chapter "Using Struts 2 with digest/hashing-based Spring Security"
 
