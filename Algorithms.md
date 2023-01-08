@@ -1,6 +1,6 @@
 # Hash functions
 
-Jacksum supports 472 algorithms including cryptographic and non-cryptographic hash functions.
+Jacksum supports 477 algorithms including cryptographic and non-cryptographic hash functions.
 
 ## Cryptographic hash functions
 
