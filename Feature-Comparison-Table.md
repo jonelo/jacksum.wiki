@@ -2,12 +2,12 @@
 
 Note that there was never an official Jacksum 2 release and I lifted the version number immediately to 3 due to the feature richness of Jacksum 3.
 
-|Feature|Jacksum 1.0.0|Jacksum 1.7.0|Jacksum 3.4.0|
+|Feature|Jacksum 1.0.0|Jacksum 1.7.0|Jacksum 3.5.0|
 |-------|-------------|-------------|-------------|
 |**Core Attribues**||||
-|Release in year|2002|2006|2022|
-|Supported standard algorithms|8|58|472|
-|Supported CRCs|2|1.0399*10^267|1.0399*10^267|
+|Release in year|2002|2006|2023|
+|Supported standard algorithms|8|58|477|
+|Supported CRCs|2|1.0399*10^267|4.0774*10^208|
 |Manpage|English+German|English+German|English|
 |Default algorithm|crc32|sha1|sha3-256|
 |||||
@@ -192,6 +192,7 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |crc32_ubi|-|-|yes|
 |crc32_php|-|-|yes|
 |crc32c|-|-|yes|
+|crc82_darc|-|-|yes|
 |ed2k|-|yes|yes|
 |elf|-|yes|yes|
 |fcs16|-|yes|yes|
@@ -510,12 +511,19 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |sum16|-|yes|yes|
 |sum24|-|yes|yes|
 |sum32|-|yes|yes|
+|sum40|-|-|yes|
+|sum48|-|-|yes|
+|sum56|-|-|yes|
+|sum64|-|-|yes|
 |tiger128|-|yes|yes|
 |tiger160|-|yes|yes|
 |tiger|-|yes|yes|
 |tiger2|-|yes|yes|
 |tree:tiger|-|yes|yes|
 |tree:tiger2|-|yes|yes|
+|tiger-192-4-php|-|-|yes|
+|tiger-160-4-php|-|-|yes|
+|tiger-128-4-php|-|-|yes|
 |whirlpool0|-|yes|yes|
 |whirlpool1|-|yes|yes|
 |whirlpool2|-|yes|yes|
