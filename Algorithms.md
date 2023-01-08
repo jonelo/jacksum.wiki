@@ -47,6 +47,7 @@ Jacksum supports 472 algorithms including cryptographic and non-cryptographic ha
   - RadioGatun[32,64]
   - RIPEMD[160,256,320]
   - Tiger2
+  - PHP's variants on Tiger ("tiger192,4", "tiger160,4", and "tiger128,4")
   - Whirlpool
 
 - eXtendable Output Functions (XOF) as cryptographic hash functions with a fixed length:
@@ -80,6 +81,7 @@ Jacksum supports 472 algorithms including cryptographic and non-cryptographic ha
   - CRC-24 (OpenPGP)
   - CRC-32 (FCS-32), CRC-32 (MPEG-2), CRC-32 (bzip2), CRC-32 (FDDI), CRC-32 (UBICRC32), CRC-32 (PHP's crc32)
   - CRC-64 (ISO 3309), CRC-64 (ECMA-182), CRC-64 (prog lang GO, const ISO), CRC-64 (.xz and prog lang GO, const ECMA)
+  - CRC-82 (DARC)
 
 - Classic checksums
 
@@ -93,7 +95,7 @@ Jacksum supports 472 algorithms including cryptographic and non-cryptographic ha
   - FNV-1a_[32,64,128,256,512,1024],
   - joaat
   - sum (BSD Unix), sum (Minix), sum (System V Unix)
-  - sum [8,16,24,32,40,48,56]
+  - sum [8,16,24,32,40,48,56,64]
   - xor8
   - XXH32
 
