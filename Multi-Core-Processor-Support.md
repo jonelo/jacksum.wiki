@@ -105,7 +105,7 @@ Notes:
 ### Support for multi-core systems
 - No
 
-For an algorithm to do its work internally in parallel, its design of the algorithm must allow it to do so. Many algorithms aren't designed that way and they simply cannot benefit from a multi-core system. However, there are algorithm designs that are parallelizable such BLAKE2sp and BLAKE2bp, tree hashing algorithms, and most of the proposals from the "NIST SHA-3 competition". However implementing a multi-threaded version of an algorithm usually helps that particular algorithm only, and not any other algorithm.
+For an algorithm to do its work internally in parallel, its design of the algorithm must allow it to do so. Many algorithms aren't designed that way and they simply cannot benefit from a multi-core system. However, there are algorithm designs that are parallelizable such as BLAKE2sp, BLAKE2bp, BLAKE3, tree hashing algorithms, and most of the proposals from the "NIST SHA-3 competition". However implementing a multi-threaded version of an algorithm usually helps that particular algorithm only, and not any other algorithm.
 
 Jacksum supports multiple threads if the solution is valid for all algorithms - for instance if you have multiple algorithms selected or if want to hash values from many files. That are esay tasks to achieve parallelism.
 
