@@ -4,24 +4,35 @@ Jacksum supports 477 algorithms including cryptographic and non-cryptographic ha
 
 ## Cryptographic hash functions
 
-- National and international standards of cryptographic hash functions:
+- National and international standards of cryptographic hash functions (descending alphabetical sorting of the countries):
+
   - United States of America (USA)
+
     - SHA-3-family: SHA3-[224,256,384,512], SHAKE[128,256] (NIST FIPS 202)
     - SHA-2-family: SHA-[224,256,384,512], SHA-512/[224,256] (NIST FIPS 180-4)
     - SHA-1
-  - People's Republic of China (PRC)
-    - SM3
+
+  - Ukraine
+
+    - Kupyna[256,384,512] (DSTU 7564:2014)
+
   - Russian Federation
+
     - Streebog-[256,512] (GOST R 34.11-2012)
     - GOST Crypto-Pro (GOST R 34.11-94)
     - GOST (GOST R 34.11-94)
-  - Ukraine
-    - Kupyna[256,384,512] (DSTU 7564:2014)
+
   - Republic of Korea (ROK)
+
     - LSH-256-[224,256], LSH-512-[224,256,384,512] (KS X 3262)
     - HAS-160 (KISA)
 
+  - People's Republic of China (PRC)
+
+    - SM3
+
 - All 5 candidates from round 3 the NIST SHA-3 competition (2007-2012):
+
   - BLAKE-[224,256,348,512]
   - Groestl-[224,256,384,512]
   - JH[224,256,284,512]
@@ -29,16 +40,19 @@ Jacksum supports 477 algorithms including cryptographic and non-cryptographic ha
   - Skein-256-[8..256], Skein-512-[8..512], Skein-1024-[8..1024]
 
 - 3 candidates from round 2 of the NIST SHA-3 competition (2007-2012):
+
   - ECHO-[224,256,348,512]
   - Fugue-[224,256,348,512]
   - Luffa-[224,256,348,512]
 
 - Proposals from the 2005 NIST workshops before the SHA-3 competition:
+
   - DHA-256
   - FORK-256
   - VSH-1024
 
 - International accepted, modern strong cryptographic hash functions:
+
   - BLAKE2s-[8..256]
   - BLAKE2b-[8..512]
   - BLAKE3
@@ -51,12 +65,14 @@ Jacksum supports 477 algorithms including cryptographic and non-cryptographic ha
   - Whirlpool
 
 - eXtendable Output Functions (XOF) as cryptographic hash functions with a fixed length:
+
   - SHAKE128
   - SHAKE256
   - KangarooTwelve
   - MarsupilamiFourteen
 
 - Broken cryptographic hash functions for education and backwards compatibility purposes:
+
   - HAVAL-128-[3,4,5]
   - MD2
   - MD4
@@ -74,7 +90,7 @@ Jacksum supports 477 algorithms including cryptographic and non-cryptographic ha
 
 ## Non-cryptographic hash functions
 
-- CRCs
+- Cyclic Redundancy Checks (CRCs)
 
   - CRC-8 (FLAC)
   - CRC-16 (LHA/ARC), CRC-16 (Minix), FCS-16
@@ -83,7 +99,7 @@ Jacksum supports 477 algorithms including cryptographic and non-cryptographic ha
   - CRC-64 (ISO 3309), CRC-64 (ECMA-182), CRC-64 (prog lang GO, const ISO), CRC-64 (.xz and prog lang GO, const ECMA)
   - CRC-82 (DARC)
 
-- Classic checksums
+- Classic Checksums
 
   - Adler-32
   - cksum (Minix)
@@ -92,7 +108,7 @@ Jacksum supports 477 algorithms including cryptographic and non-cryptographic ha
   - Fletcher's Checksum
   - FNV-0_[32,64,128,256,512,1024]
   - FNV-1_[32,64,128,256,512,1024]
-  - FNV-1a_[32,64,128,256,512,1024],
+  - FNV-1a_[32,64,128,256,512,1024]
   - joaat
   - sum (BSD Unix), sum (Minix), sum (System V Unix)
   - sum [8,16,24,32,40,48,56,64]
@@ -103,4 +119,3 @@ Jacksum supports 477 algorithms including cryptographic and non-cryptographic ha
 
 - [All available algorithms with details](https://github.com/jonelo/jacksum/wiki/Manpage#algorithms)
 - Usage Cheet Sheet: [What algorithms are available](https://github.com/jonelo/jacksum/wiki/Cheat-Sheet#what-algorithms-are-available)
-
