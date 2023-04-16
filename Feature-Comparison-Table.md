@@ -2,11 +2,11 @@
 
 Note that there was never an official Jacksum 2 release and I lifted the version number immediately to 3 due to the feature richness of Jacksum 3.
 
-|Feature|Jacksum 1.0.0|Jacksum 1.7.0|Jacksum 3.5.0|
+|Feature|Jacksum 1.0.0|Jacksum 1.7.0|Jacksum 3.6.0|
 |-------|-------------|-------------|-------------|
 |**Core Attribues**||||
 |Release in year|2002|2006|2023|
-|Supported standard algorithms|8|58|477|
+|Supported standard algorithms|8|58|489|
 |Supported CRCs|2|1.0399*10^267|4.0774*10^208|
 |Manpage|English+German|English+German|English|
 |Default algorithm|crc32|sha1|sha3-256|
@@ -77,6 +77,11 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |||||
 |**Algorithm support**||||
 |adler32|yes|yes|yes|
+|ascon-hash|-|-|yes|
+|ascon-hasha|-|-|yes|
+|ascon-xof|-|-|yes|
+|ascon-xofa|-|-|yes|
+|ast|-|-|yes|
 |blake224|-|-|yes|
 |blake256|-|-|yes|
 |blake384|-|-|yes|
@@ -177,6 +182,8 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |blake2s-232|-|-|yes|
 |blake2s-240|-|-|yes|
 |blake2s-248|-|-|yes|
+|blake2sp|-|-|yes|
+|blake2bp|-|-|yes
 |blake3|-|-|yes|
 |cksum_minix|-|-|yes|
 |cksum|yes|yes|yes|
@@ -195,6 +202,8 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |crc82_darc|-|-|yes|
 |ed2k|-|yes|yes|
 |elf|-|yes|yes|
+|esch256|-|-|yes|
+|esch384|-|-|yes|
 |fcs16|-|yes|yes|
 |fnv-0_32|-|-|yes|
 |fnv-0_64|-|-|yes|
@@ -253,7 +262,9 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |md4|-|yes|yes|
 |md5|yes|yes|yes|
 |mdc2|-|-|yes|
+|photon-beetle|-|-|yes|
 |panama|-|-|yes|
+|prng|-|-|yes|
 |radiogatun:32|-|-|yes|
 |radiogatun:64|-|-|yes|
 |ripemd128|-|yes|yes|
@@ -527,6 +538,7 @@ Note that there was never an official Jacksum 2 release and I lifted the version
 |whirlpool0|-|yes|yes|
 |whirlpool1|-|yes|yes|
 |whirlpool2|-|yes|yes|
+|xoodyak|-|-|yes|
 |xor8|-|yes|yes|
 
 ## See also
