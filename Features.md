@@ -2,7 +2,7 @@
 
 ## Standard hash functions
 
-Jacksum supports 472 standard algorithms. For a full detail list, go to https://github.com/jonelo/jacksum/wiki/Algorithms
+Jacksum supports 489 standard algorithms. For a full detail list, go to https://github.com/jonelo/jacksum/wiki/Algorithms
 
 ## Customized hash functions
 
