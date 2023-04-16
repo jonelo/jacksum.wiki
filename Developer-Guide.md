@@ -23,6 +23,9 @@ v3.0.1
 v3.1.0
 v3.2.0
 v3.3.0
+v3.4.0
+v3.5.0
+v3.6.0
 $ git checkout tags/v3.3.0 -b three-three-zero
 $ mvn install
 ```
