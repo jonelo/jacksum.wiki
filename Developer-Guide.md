@@ -26,7 +26,7 @@ v3.3.0
 v3.4.0
 v3.5.0
 v3.6.0
-$ git checkout tags/v3.3.0 -b three-three-zero
+$ git checkout tags/v3.3.0 -b three-six-zero
 $ mvn install
 ```
 Call `mvn -version` to check whether your maven would use at least Java 11. Alternatively use an IDE which supports both cloning from a GitHub repo and Maven.
