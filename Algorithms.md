@@ -31,6 +31,14 @@ Jacksum supports 477 algorithms including cryptographic and non-cryptographic ha
 
     - SM3
 
+- All finalists that support hashing of the NIST Lightweight Cryptography competition (2019–2023):
+
+  - Ascon-Hash and Ascon-Hasha
+  - Ascon-xof and Ascon-xofa
+  - Esch[256, 384]
+  - PHOTON-Beetle Hash
+  - Xoodyak
+
 - All 5 candidates from round 3 the NIST SHA-3 competition (2007-2012):
 
   - BLAKE-[224,256,348,512]
@@ -55,6 +63,8 @@ Jacksum supports 477 algorithms including cryptographic and non-cryptographic ha
 
   - BLAKE2s-[8..256]
   - BLAKE2b-[8..512]
+  - BLAKE2sp-256
+  - BLAKE2bp-512
   - BLAKE3
   - ed2k
   - HAVAL-[160,192,224,256]-[3,4,5]
@@ -102,6 +112,7 @@ Jacksum supports 477 algorithms including cryptographic and non-cryptographic ha
 - Classic Checksums
 
   - Adler-32
+  - AST strsum PRNG hash
   - cksum (Minix)
   - cksum (Unix)
   - ELF (Unix)
@@ -110,6 +121,7 @@ Jacksum supports 477 algorithms including cryptographic and non-cryptographic ha
   - FNV-1_[32,64,128,256,512,1024]
   - FNV-1a_[32,64,128,256,512,1024]
   - joaat
+  - PRNG hash (including parameters)
   - sum (BSD Unix), sum (Minix), sum (System V Unix)
   - sum [8,16,24,32,40,48,56,64]
   - xor8
