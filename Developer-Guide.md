@@ -144,5 +144,5 @@ See also [https://github.com/jonelo/jacksum/releases/](https://github.com/jonelo
 Map<String, String> availableAlgorithms = JacksumAPI.getAvailableAlgorithms();
 ```
 
-See also [Supported Algorithms](https://github.com/jonelo/jacksum/wiki/Supported-Algorithms)
+See also [Supported Algorithms](https://github.com/jonelo/jacksum/wiki/Algorithms)
 
