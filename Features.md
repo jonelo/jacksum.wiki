@@ -43,22 +43,25 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
     - Can read multiple files simultaneously, i.e. files can be read in parallel on SSDs
     - The user can control the number of threads if multiple files should be read in parallel
 
-# Integrity verification features
+# User Cases
+
+## Integrity verification features
 
   - Use predefined compatibility/style files to read and write popular 3rd party format styles (GNU/Linux, BSD, SFV, FCIV, openssl, etc.)
   - Perform integrity checks, and detect ok, failed, missing, and new files
   - Include not only the hash, but also the file size and/or file modification timestamp of files for performing reliable integrity checks
   - Create and use your own compatibility/style files
 
-# Find files by hashes
+## Find files by hashes
 
   - Find all files that match a given hash value (find the duplicates of a file)
   - Find all files that match the hash values in a precalculated hash set
   - Find all files that don't match the hash values in a precalculated hash set
 
-# Find the algorithm to a hash
+## Find the algorithm to a hash
 
   - Find the algorithm that was used to calculate a checksum/CRC/hash
+
 
 # Input related features
 
