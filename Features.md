@@ -22,7 +22,7 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
     - Unix (e.g. BSD-flavors, macOS, Solaris)
     - any other operating system or architecture with an OpenJDK compatible Java Runtime Environment (JRE) or Java Development Kit (JDK)
 
-  - Supported architectures are dependent on the JDK
+  - Supported hardware architectures are dependent on the JDK/JRE
     - x86 64 bit (x64)
     - x86 32 bit (x86)
     - ARM 64 bit (AArch64, resp. M1)
@@ -43,7 +43,7 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
     - Can read multiple files simultaneously, i.e. files can be read in parallel on SSDs
     - The user can control the number of threads if multiple files should be read in parallel
 
-# User Cases
+# Use Cases
 
 ## Integrity verification features
 
