@@ -14,7 +14,9 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
      - Specify all parameters of that model (width, poly, init, refIn, refOut, xorOut) to get your own CRC
      - Use the extended model of it (suggested by the Jacksum project) to specify CRCs that incorporate the length of the input data (incLen, xorLen)
 
-# Cross-platform support
+# Platform support
+
+## Cross-platform support
 
   - Operating Systems
     - Microsoft Windows (e.g. Microsoft Windows 10, and 11)
@@ -31,7 +33,7 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
   - written entirely in Java
     - no recompilation required
 
-# Multi-core system/multi-CPU support
+## Multi-core system/multi-CPU support
 
   - Supports multi-threading on both multi-processor and multi-core computer systems
 
@@ -62,8 +64,9 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
 
   - Find the algorithm that was used to calculate a checksum/CRC/hash
 
+# Input and Output
 
-# Input related features
+## Input related features
 
   - Recursively directory traversal
     - Processes directories recursively, and allows to limit the depth
@@ -88,7 +91,7 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
     - Handles allowed max. length of paths properly (e.g. 32,767 max. characters for the entire path on Microsoft Windows NTFS file systems)
     - It is large file aware, it can process file sizes up to 8 Exbibytes (= 8,000,000,000 Gibibytes), presupposed your operating system respectively your file system is large file aware, too.
 
-# Output related features
+## Output related features
 
   - Predefined standard formats
     - Output can occur in predefined standard formats (BSD-, GNU/Linux-, openssl-, and Solaris style, SFV, and FCIV)
@@ -119,14 +122,16 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
     - Allows you to specify the character set for output files: GB18030, UTF-8, UTF-16, UTF-16BE, UTF-16LE, UTF-32, UTF-32BE, UTF-32LE, etc.
     - Adds an optional Byte-Order-Mark (BOM) to the output if a BOM is allowed, but not required by the selected charset
 
-# Interaction with other tools
+# 3rd party support
+
+## Interaction with other tools
 
   - Works with the SendTo-feature on many file browsers (e.g. macOS Finder, Microsoft Windows Explorer, Gnome Nautilus, KDE Konqueror, ROX Filer, etc.)
   - As it has a command line interface, Jacksum can be used in cronjobs and autostart environments
   - Jacksum returns an exit status which is dependent on the result of the calculation/verification process, so you can use Jacksum in scripts and batches and control the code flow in your own scripts
   - Use predefined compatibility files to read and write popular 3rd party format styles in order to interact with other tools (GNU/Linux, BSD, SFV, FCIV, openssl, etc.)
 
-# Developer support
+## Developer support
 
   - Entire source code has been opened, is hosted on GitHub, and accessible using git
   - The project has been mavenized with a pom.xml which makes it easy to work in your preferred IDE
