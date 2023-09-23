@@ -6,7 +6,9 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
 
 ## Customized hash functions
 
-  - Concatenate algorithms (e.g. sha1+sha256+sha3-256) to obtain a combined hash value
+  - Concatenate algorithms (e.g. ascon-hash+sha256+crc32c) to obtain a combined hash value
+
+  - The keyed-hash message authentication code (HMAC) is supported, including truncated output of HMAC
 
   - The "Rocksoft (tm) Model CRC Algorithm" schema is supported
      - Specify all parameters of that model (width, poly, init, refIn, refOut, xorOut) to get your own CRC
