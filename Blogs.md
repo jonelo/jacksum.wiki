@@ -1,5 +1,9 @@
 ## Johann's blog
 
+- How to create unique and secure passwords for websites with a master password and Jacksum 
+
+  https://loefflmann.blogspot.com/2023/09/how-to-generate-unique-and-secure-passwords-for-websites-with-a-master-password-and-jacksum.html
+
 - CVE-2021-44832: Find vulnerable .jar files using Jacksum 3.4.0 or later
 
   https://loefflmann.blogspot.com/2022/06/CVE-2021-44832%20Find%20vulnerable%20.jar%20files%20using%20Jacksum%203.4.0%20or%20later.html
