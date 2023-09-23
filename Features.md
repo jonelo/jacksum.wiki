@@ -1,10 +1,10 @@
-# Hash functions
+# Hundreds of Hash Functions
 
-## Standard hash functions
+## Standard Hash Functions
 
 Jacksum supports 489 standard algorithms. For a full detail list, go to https://github.com/jonelo/jacksum/wiki/Algorithms
 
-## Customized hash functions
+## Customized Hash Functions
 
   - Concatenate algorithms (e.g. ascon-hash+sha256+crc32c) to obtain a combined hash value
 
@@ -14,7 +14,7 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
      - Specify all parameters of that model (width, poly, init, refIn, refOut, xorOut) to get your own CRC
      - Use the extended model of it (suggested by the Jacksum project) to specify CRCs that incorporate the length of the input data (incLen, xorLen)
 
-# Platform support
+# Broad Platform Support
 
 ## Cross-platform support
 
@@ -40,6 +40,10 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
   - Multiple algorithms
     - Can calculate multiple hashes simultaneously, i.e. files are read only once, and the calculation load is distributed on the available cores
     - The user can control the number of threads if multiple algorithms should run in parallel
+
+## Solid-State-Disk (SSD) support
+
+  - Supports multi-reading of files on fast SATA-SSDs, and NVME M.2-SSDs.
 
   - Multiple files
     - Can read multiple files simultaneously, i.e. files can be read in parallel on SSDs
