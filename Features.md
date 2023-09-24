@@ -116,7 +116,8 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
       - Base64 (with and without padding)
       - Base64url (with and without padding)
       - BubbleBabble
-      - z-base-32      
+      - z-base-32
+      - z85
     - Many different charsets are supported in order to write localized filenames properly (see also options --charset-stdout, --charset-stderr, and --charset-output-file, --charset-error-file).
     - Paths can be customized. See also options -P, --no-path, --path-relative-to, and --path-absolute.
     - Timestamps can be customized. Predefined formats for timestamps such as ISO8601 or Unixtime are available.
