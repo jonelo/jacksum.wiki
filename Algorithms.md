@@ -108,6 +108,7 @@ Jacksum supports 489 algorithms including cryptographic and non-cryptographic ha
   - CRC-32 (FCS-32), CRC-32 (MPEG-2), CRC-32 (bzip2), CRC-32 (FDDI), CRC-32 (UBICRC32), CRC-32 (PHP's crc32)
   - CRC-64 (ISO 3309), CRC-64 (ECMA-182), CRC-64 (prog lang GO, const ISO), CRC-64 (.xz and prog lang GO, const ECMA)
   - CRC-82 (DARC)
+  - sum (Plan 9)
 
 - Classic Checksums
 
