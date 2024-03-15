@@ -100,7 +100,7 @@ Jacksum supports 489 algorithms including cryptographic and non-cryptographic ha
 
 ## Non-cryptographic hash functions
 
-- Cyclic Redundancy Checks (CRCs)
+- Standard Cyclic Redundancy Checks (CRCs)
 
   - CRC-8 (FLAC)
   - CRC-16 (LHA/ARC), CRC-16 (Minix), FCS-16
@@ -108,6 +108,10 @@ Jacksum supports 489 algorithms including cryptographic and non-cryptographic ha
   - CRC-32 (FCS-32), CRC-32 (MPEG-2), CRC-32 (bzip2), CRC-32 (FDDI), CRC-32 (UBICRC32), CRC-32 (PHP's crc32)
   - CRC-64 (ISO 3309), CRC-64 (ECMA-182), CRC-64 (prog lang GO, const ISO), CRC-64 (.xz and prog lang GO, const ECMA)
   - CRC-82 (DARC)
+
+- Cyclic Redundancy Checks (CRCs) with more than 6 parameters
+
+  - cksum (Unix, POSIX 1003.2)
   - sum (Plan 9)
 
 - Classic Checksums
@@ -115,7 +119,6 @@ Jacksum supports 489 algorithms including cryptographic and non-cryptographic ha
   - Adler-32
   - AST strsum PRNG hash
   - cksum (Minix)
-  - cksum (Unix)
   - ELF (Unix)
   - Fletcher's Checksum
   - FNV-0_[32,64,128,256,512,1024]
@@ -123,7 +126,9 @@ Jacksum supports 489 algorithms including cryptographic and non-cryptographic ha
   - FNV-1a_[32,64,128,256,512,1024]
   - joaat
   - PRNG hash (including parameters)
-  - sum (BSD Unix), sum (Minix), sum (System V Unix)
+  - sum (BSD Unix)
+  - sum (Minix)
+  - sum (System V Unix)
   - sum [8,16,24,32,40,48,56,64]
   - xor8
   - XXH32
