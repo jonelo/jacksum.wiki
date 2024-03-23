@@ -31,7 +31,7 @@ Jacksum supports 489 algorithms including cryptographic and non-cryptographic ha
 
     - SM3
 
-- All finalists that support hashing of the NIST Lightweight Cryptography competition (2019–2023):
+- 4 of 10 finalists that support hashing of the NIST Lightweight Cryptography competition (2019–2023):
 
   - Ascon-Hash and Ascon-Hasha
   - Ascon-xof and Ascon-xofa
@@ -47,7 +47,7 @@ Jacksum supports 489 algorithms including cryptographic and non-cryptographic ha
   - Keccak[224,256,384,512]
   - Skein-256-[8..256], Skein-512-[8..512], Skein-1024-[8..1024]
 
-- 3 candidates from round 2 of the NIST SHA-3 competition (2007-2012):
+- 3 of 14 candidates from round 2 of the NIST SHA-3 competition (2007-2012):
 
   - ECHO-[224,256,348,512]
   - Fugue-[224,256,348,512]
