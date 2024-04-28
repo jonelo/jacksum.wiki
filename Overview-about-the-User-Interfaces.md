@@ -6,6 +6,6 @@
 | Access by Microsoft File Explorer | Access by Finder's Script Menu | TBD |
 | ![grafik](https://github.com/jonelo/jacksum/assets/10409423/3817bc73-2805-4a24-837c-f1e1f8ac737b) | ![grafik](https://github.com/jonelo/jacksum/assets/10409423/f9f0816d-a04b-4100-a1e6-36019c25acc2) | |
 | The GUI | The GUI | The GUI |
-| ![grafik](https://github.com/jonelo/jacksum/assets/10409423/7142192c-a58d-4f67-806b-d1ed7788afb7) | |
+| ![grafik](https://github.com/jonelo/jacksum/assets/10409423/7142192c-a58d-4f67-806b-d1ed7788afb7) | <img width="741" alt="Screenshot 2024-04-28 at 23 55 25" src="https://github.com/jonelo/jacksum/assets/10409423/3cc31043-ab27-4487-8392-8b89d1c9f94c"> |
 | Command Prompt | Terminal | Terminal |
-| ![grafik](https://github.com/jonelo/jacksum/assets/10409423/215387de-7bc6-40fa-ad14-b794056ac451) | | 
+| ![grafik](https://github.com/jonelo/jacksum/assets/10409423/215387de-7bc6-40fa-ad14-b794056ac451) | <img width="682" alt="Screenshot 2024-04-29 at 00 02 39" src="https://github.com/jonelo/jacksum/assets/10409423/ce6fae36-4a4b-4433-bc13-6aefb089b1c8"> | 
