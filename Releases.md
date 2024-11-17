@@ -54,3 +54,9 @@ You can run Jacksum in the AppImage on the command line by typing
 ## Investigate it
 
 To extract the contents of the AppImage, simply run the AppImage with `--appimage-extract`. You find all files in a directory called `squashfs-root`. The `AppRun` script in the root directory starts Jacksum.
+
+# jacksum-x.y.z.zip
+
+## zip file
+
+The zip file contains jacksum-x.y.z.jar and simple launch scritps for Unix/Linux and Windows.
