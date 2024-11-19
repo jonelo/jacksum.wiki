@@ -2,13 +2,13 @@
 
 ![grafik](https://github.com/user-attachments/assets/87d4e0e1-78dc-444f-bb0a-5a5b5cf62514)
 
-### Footnotes
+## Footnotes
 
 1) Windows Subsystem for Linux (WSL) required
 2) Docker Desktop required
 3) not yet released
 
-## Releases Download Locations
+# Releases Download Locations
 
 | Release format           | Download Page |
 |--------------------------|---------------|
