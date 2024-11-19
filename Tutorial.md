@@ -1,6 +1,6 @@
 # Basic knowledge
 
-## Hash functions
+## Hash function
 
 Hash functions play an important role in many cryptographic and non-cryptographic mechanisms, for example when verifying data integrity or identifying files. They map a bit string m ∈ {0, 1}<sup>*</sup> of arbitrary length to a bit string h ∈ {0, 1}<sup>n</sup> of fixed length n ∈ ℕ.
 
@@ -8,13 +8,17 @@ Jacksum 3.6.0 supports 489 hash functions, both cryptographic and non-cryptograp
 
 The result of a hash function is the hash value.
 
+## API
+
+Jacksum provides an Application Programming Interface (API). Other tools can call the API to use features that Jacksum provides. HashGarten calls the Jacksum API for example.
+
 ## CLI
 
-Jacksum provides a command line interface which is consistent on Windows, Linux, and macOS. The CLI has many advantages. You could use Jacksum on a headless server, in scripts, in cronjobs and process the output further with other command line tools.
+Jacksum provides a Command Line Interface (CLI) which is consistent on Windows, Linux, and macOS. The CLI has many advantages. You could use Jacksum on a headless server, in scripts, in cronjobs and process the output further with other command line tools.
 
 ## GUI
 
-The graphical user interface. A GUI is proided by HashGarten which requires Jacksum.
+A Graphical User Interface (GUI) is proided by HashGarten.
 
 ## FBI
 
@@ -22,7 +26,7 @@ The Jacksum File Browser Integration is available on Windows, Linux, and macOS f
 
 ## HashGarten
 
-See also [HashGarten](https://github.com/jonelo/HashGarten)
+HashGarten is the GUI to access features of Jacksum by the API. See also [HashGarten](https://github.com/jonelo/HashGarten)
 
 # CLI usage
 
