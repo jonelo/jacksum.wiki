@@ -31,12 +31,13 @@ Jacksum supports 489 algorithms including cryptographic and non-cryptographic ha
 
     - SM3
 
-- 4 of 5 finalists that support hashing of the NIST Lightweight Cryptography competition (2019–2023):
+- 5 of 5 finalists that support hashing of the NIST Lightweight Cryptography competition (2019–2023):
 
   - Ascon-Hash and Ascon-Hasha
   - Ascon-xof and Ascon-xofa
   - Esch[256, 384]
   - PHOTON-Beetle Hash
+  - Romulus-H (3.8.0-SNAPSHOT)
   - Xoodyak
 
 - All 5 candidates from round 3 the NIST SHA-3 competition (2007-2012):
@@ -47,11 +48,16 @@ Jacksum supports 489 algorithms including cryptographic and non-cryptographic ha
   - Keccak[224,256,384,512]
   - Skein-256-[8..256], Skein-512-[8..512], Skein-1024-[8..1024]
 
-- 3 of 14 candidates from round 2 of the NIST SHA-3 competition (2007-2012):
+- 8 of 14 candidates from round 2 of the NIST SHA-3 competition (2007-2012):
 
   - ECHO-[224,256,348,512]
   - Fugue-[224,256,348,512]
   - Luffa-[224,256,348,512]
+  - BlueMidnightWish-[224,256,384,512] (3.8.0-SNAPSHOT)
+  - SIMD-[224,256,384,512] (3.8.0-SNAPSHOT)
+  - CubeHash-[224,256,384,512] (3.8.0-SNAPSHOT)
+  - Hamsi-[224,256,384,512] (3.8.0-SNAPSHOT)
+  - Shabal-[192,224,256,384,512] (3.8.0-SNAPSHOT)
 
 - Proposals from the 2005 NIST workshops before the SHA-3 competition:
 
@@ -105,8 +111,8 @@ Jacksum supports 489 algorithms including cryptographic and non-cryptographic ha
   - CRC-8 (FLAC)
   - CRC-16 (LHA/ARC), CRC-16 (Minix), FCS-16
   - CRC-24 (OpenPGP)
-  - CRC-32 (FCS-32), CRC-32 (MPEG-2), CRC-32 (bzip2), CRC-32 (FDDI), CRC-32 (UBICRC32), CRC-32 (PHP's crc32)
-  - CRC-64 (ISO 3309), CRC-64 (ECMA-182), CRC-64 (prog lang GO, const ISO), CRC-64 (.xz and prog lang GO, const ECMA)
+  - CRC-32 (FCS-32), CRC-32 (MPEG-2), CRC-32 (bzip2), CRC-32 (FDDI), CRC-32 (UBICRC32), CRC-32 (PHP's crc32), CRC-32 (GO KOOPMAN)
+  - CRC-64 (ISO 3309), CRC-64 (ECMA-182), CRC-64 (prog lang GO, const ISO), CRC-64 (.xz and prog lang GO, const ECMA), CRC-64 (NVM Express 64b CRC)
   - CRC-82 (DARC)
 
 - Cyclic Redundancy Checks (CRCs) with more than 6 parameters
