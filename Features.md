@@ -143,14 +143,30 @@ Since Jacksum is written entirely in Java, no recompilation is required. Just ex
     - Allows you to specify the character set for output files: GB18030, UTF-8, UTF-16, UTF-16BE, UTF-16LE, UTF-32, UTF-32BE, UTF-32LE, etc.
     - Adds an optional Byte-Order-Mark (BOM) to the output if a BOM is allowed, but not required by the selected charset
 
-# 3rd party support
+# Support for 3rd party Software
 
-## Interaction with other tools
+## I/O
 
-  - Works with the SendTo-feature on many file browsers (e.g. macOS Finder, Microsoft Windows Explorer, Gnome Nautilus, KDE Konqueror, ROX Filer, etc.)
-  - As it has a command line interface, Jacksum can be used in cronjobs and autostart environments
-  - Jacksum returns an exit status which is dependent on the result of the calculation/verification process, so you can use Jacksum in scripts and batches and control the code flow in your own scripts
   - Use predefined compatibility files to read and write popular 3rd party format styles in order to interact with other tools (GNU/Linux, BSD, SFV, FCIV, openssl, etc.)
+
+## CLI (interaction with other tools)
+
+  - Jacksum can be used in cronjobs and/or autostart environments
+  - Works with the SendTo-feature on many file browsers on all major operating systems (e.g. macOS Finder, Microsoft Windows Explorer, Gnome Nautilus, KDE Konqueror, ROX Filer, etc.)
+  - Jacksum returns an exit status which is dependent on the result of the calculation/verification process, so you can use Jacksum in scripts and batches and control the code flow in your own scripts
+
+## API
+
+  - Jacksum supports a Java API and you can use it for your own programs
+  - the GUI of Jacksum called HashGarten uses the API
+
+# Learner support
+
+  - Investigate ploynomials of CRCs
+  - Investigate the avalance effect on all algorithms
+  - Specify your preferred level of verbosity
+  - Obtain details for each algorithm, including comprehensive compatibility lists
+  - 10000+ lines of manpage
 
 ## Developer support
 
@@ -160,8 +176,7 @@ Since Jacksum is written entirely in Java, no recompilation is required. Just ex
   - Javadoc is available
   - Jacksum keeps compatibility with JDK 11, but it takes all the advantages of JDK 11+ if available
 
-# Other
+# Quality, Mature and Stable
 
-  - The program is mature and very stable
-  - Specify your preferred level of verbosity
-  - Obtain details for each algorithm, including comprehensive compatibility lists
+  - The author was working for Sun Microsystems and Oracle to support Java and he is SCJP, SCJD, and OCP certified
+  - [Testcases to test new releases and find regressions](https://github.com/jonelo/jacksum-testcases) with the CLI are available
