@@ -1,39 +1,52 @@
-# Hundreds of Hash Functions
+# 500+ Hash Functions
 
 ## Standard Hash Functions
 
-Jacksum supports 489 standard algorithms. For a full detail list, go to https://github.com/jonelo/jacksum/wiki/Algorithms
+Jacksum supports more than 500 standard algorithms including crypto and non-crypto hash functions, CRCs, and checksum. For details on all algorithms, go to [Algorithms Wiki Page](https://github.com/jonelo/jacksum/wiki/Algorithms) or the [Algorithms Section of the Manpage](https://github.com/jonelo/jacksum/wiki/Manpage#algorithms)
+
 
 ## Customized Hash Functions
 
-  - Concatenate algorithms (e.g. ascon-hash+sha256+crc32c) to obtain a combined hash value
+  - Concatenate algorithms (e. g. ascon-hash+sha256+crc32c) to obtain a combined hash value (one value or separated values)
+  - The keyed-hash message authentication code (HMAC) is supported (e.g. hmac:sha256)
+  - Truncated output of the HMAC is supported (e. g. hmac:sha256:64)
 
-  - The keyed-hash message authentication code (HMAC) is supported, including truncated output of HMAC
+## Customized CRCs
 
-  - The "Rocksoft (tm) Model CRC Algorithm" schema is supported
-     - Specify all parameters of that model (width, poly, init, refIn, refOut, xorOut) to get your own CRC
-     - Use the extended model of it (suggested by the Jacksum project) to specify CRCs that incorporate the length of the input data (incLen, xorLen)
+  - The "Rocksoft (tm) Model CRC Algorithm" schema (6 parameters width, poly, init, refIn, refOut, xorOut) is fully supported with a width from 1 to 64 bits
+  - Use an extended model (7 or 8 parameters incLen, xorLen) to specify CRCs that incorporate the length of the input data
 
-# Broad Platform Support
+## Algorithm selection
 
-## Cross-platform support
+  - Select one, a few, many, or all algorithms for hash calculation, integrity verification or information gathering
+  - Specify algorithms manually, or filter them by name or a message digest width
 
-  - Operating Systems
-    - Microsoft Windows (e.g. Microsoft Windows 10, and 11)
-    - GNU/Linux (e.g. Ubuntu)
-    - Unix (e.g. BSD-flavors, macOS, Solaris)
-    - any other operating system or architecture with an OpenJDK compatible Java Runtime Environment (JRE) or Java Development Kit (JDK)
 
-  - Supported hardware architectures are dependent on the JDK/JRE
-    - x86 64 bit (x64)
-    - x86 32 bit (x86)
-    - ARM 64 bit (AArch64, resp. M1)
-    - ARM 32 bit (AArch32)
-    - PPC 64 bit (ppc64)
-  - written entirely in Java
-    - no recompilation required
+# Support for many platforms
 
-## Multi-core system/multi-CPU support
+
+## Multiple Operating Systems
+
+  - Microsoft Windows (e.g. Microsoft Windows 10, and 11)
+  - GNU/Linux (e.g. Ubuntu)
+  - Unix (e.g. BSD-flavors, macOS, Solaris)
+  - any other operating system or architecture with an OpenJDK compatible Java Runtime Environment (JRE) or Java Development Kit (JDK)
+
+## Multiple CPU architectures
+
+The Supported hardware architectures are dependent on the JDK/JRE. Usually the supported hardware are
+
+  - x86 64 bit (x64)
+  - x86 32 bit (x86)
+  - ARM 64 bit (AArch64, resp. M1)
+  - ARM 32 bit (AArch32)
+  - PPC 64 bit (ppc64)
+
+## No recompilation required
+
+Since Jacksum is written entirely in Java, no recompilation is required. Just execute the .jar file using your Java Runtime Envorinment (JDK) or Java Development Kit (JDK).
+
+## Support for multi-core/multi-CPU computer systems
 
   - Supports multi-threading on both multi-processor and multi-core computer systems
 
@@ -41,7 +54,7 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
     - Can calculate multiple hashes simultaneously, i.e. files are read only once, and the calculation load is distributed on the available cores
     - The user can control the number of threads if multiple algorithms should run in parallel
 
-## Solid-State-Disk (SSD) support
+## Support for fast Solid-State-Disks (SSD)
 
   - Supports multi-reading of files on fast SATA-SSDs, and NVME M.2-SSDs.
 
@@ -53,15 +66,18 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
 
 ## Integrity verification features
 
+  - Any algorithm Jacksum supports can be used for integrity verification purposes, including combined algorithms
   - Use predefined compatibility/style files to read and write popular 3rd party format styles (GNU/Linux, BSD, SFV, FCIV, openssl, etc.)
   - Perform integrity checks, and detect ok, failed, missing, and new files
-  - Include not only the hash, but also the file size and/or file modification timestamp of files for performing reliable integrity checks
+  - Option to include the file size for performing faster integrity checks
+  - Option to include modification timestamp of files for performing integrity checks also for meta data
+  - Options to ignore checks for hash values, file sizes and/or timestamps
   - Create and use your own compatibility/style files
 
 ## Find files by hashes
 
   - Find all files that match a given hash value (find the duplicates of a file)
-  - Find all files that match the hash values in a precalculated hash set
+  - Find all files that match the hash values in a precalculated hash set (e.g. find vulnerable or illegal software on a computer independent of their actual file names)
   - Find all files that don't match the hash values in a precalculated hash set
 
 ## Find the algorithm to a hash
@@ -143,11 +159,6 @@ Jacksum supports 489 standard algorithms. For a full detail list, go to https://
   - Jacksum provides an API, so you can incorporate Jacksum in your own projects
   - Javadoc is available
   - Jacksum keeps compatibility with JDK 11, but it takes all the advantages of JDK 11+ if available
-
-# Algorithm selection
-
-  - Select one, a few, many, or all algorithms for hash calculation, integrity verification or information gathering
-  - Specify algorithms manually, or filter them by name or a message digest width
 
 # Other
 
