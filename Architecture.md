@@ -1,4 +1,4 @@
-## Architecture of Interaction
+## Architecture of the Interaction of the Components
 
 Jacksum, HashGarten, and the File Browser Integration in an eagle view picture.
 
