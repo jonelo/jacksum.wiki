@@ -4,7 +4,7 @@ Jacksum supports 513 algorithms including cryptographic and non-cryptographic ha
 
 ## Cryptographic hash functions
 
-- National and international standards of cryptographic hash functions (descending alphabetical sorting of the countries):
+- International and national standards of cryptographic hash functions (descending alphabetical sorting of the countries):
 
   - United States of America (USA)
 
@@ -31,7 +31,7 @@ Jacksum supports 513 algorithms including cryptographic and non-cryptographic ha
 
     - SM3
 
-- 5 of 5 finalists that support hashing of the NIST Lightweight Cryptography competition (2019–2023):
+- All 5 finalists that support hashing of the NIST Lightweight Cryptography competition (2019–2023):
 
   - Ascon-Hash and Ascon-Hasha
   - Ascon-xof and Ascon-xofa
