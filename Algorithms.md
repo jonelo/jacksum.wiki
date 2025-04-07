@@ -8,9 +8,9 @@ Jacksum supports 513 algorithms including cryptographic and non-cryptographic ha
 
   - United States of America (USA)
 
-    - SHA-3-family: SHA3-[224,256,384,512], SHAKE[128,256] (NIST FIPS 202)
-    - SHA-2-family: SHA-[224,256,384,512], SHA-512/[224,256] (NIST FIPS 180-4)
     - SHA-1
+    - SHA-2-family: SHA-[224,256,384,512], SHA-512/[224,256] (NIST FIPS 180-4)
+    - SHA-3-family: SHA3-[224,256,384,512], SHAKE[128,256] (NIST FIPS 202)
 
   - Ukraine
 
@@ -18,18 +18,40 @@ Jacksum supports 513 algorithms including cryptographic and non-cryptographic ha
 
   - Russian Federation
 
-    - Streebog-[256,512] (GOST R 34.11-2012)
-    - GOST Crypto-Pro (GOST R 34.11-94)
     - GOST (GOST R 34.11-94)
+    - GOST Crypto-Pro (GOST R 34.11-94)
+    - Streebog-[256,512] (GOST R 34.11-2012)
 
   - Republic of Korea (ROK)
 
-    - LSH-256-[224,256], LSH-512-[224,256,384,512] (KS X 3262)
     - HAS-160 (KISA)
+    - LSH-256-[224,256], LSH-512-[224,256,384,512] (KS X 3262)
 
   - People's Republic of China (PRC)
 
     - SM3
+
+- eXtendable Output Functions (XOF) as cryptographic hash functions with a fixed length:
+
+  - KangarooTwelve
+  - MarsupilamiFourteen
+  - SHAKE128
+  - SHAKE256
+
+- International accepted, modern strong cryptographic hash functions:
+
+  - BLAKE2s-[8..256]
+  - BLAKE2b-[8..512]
+  - BLAKE2sp-256
+  - BLAKE2bp-512
+  - BLAKE3
+  - ed2k
+  - HAVAL-[160,192,224,256]-[3,4,5]
+  - RadioGatun[32,64]
+  - RIPEMD[160,256,320]
+  - Tiger2
+  - PHP's variants on Tiger ("tiger192,4", "tiger160,4", and "tiger128,4")
+  - Whirlpool
 
 - All 5 finalists that support hashing of the NIST Lightweight Cryptography competition (2019–2023):
 
@@ -64,28 +86,6 @@ Jacksum supports 513 algorithms including cryptographic and non-cryptographic ha
   - DHA-256
   - FORK-256
   - VSH-1024
-
-- International accepted, modern strong cryptographic hash functions:
-
-  - BLAKE2s-[8..256]
-  - BLAKE2b-[8..512]
-  - BLAKE2sp-256
-  - BLAKE2bp-512
-  - BLAKE3
-  - ed2k
-  - HAVAL-[160,192,224,256]-[3,4,5]
-  - RadioGatun[32,64]
-  - RIPEMD[160,256,320]
-  - Tiger2
-  - PHP's variants on Tiger ("tiger192,4", "tiger160,4", and "tiger128,4")
-  - Whirlpool
-
-- eXtendable Output Functions (XOF) as cryptographic hash functions with a fixed length:
-
-  - SHAKE128
-  - SHAKE256
-  - KangarooTwelve
-  - MarsupilamiFourteen
 
 - Broken cryptographic hash functions for education and backwards compatibility purposes:
 
