@@ -7,7 +7,7 @@
    - [CRCs with 8 parameters](#crcs_with_8_parameters)
  - [Investigate CRC parameters](#investigate_crc_parameters)
  - [Find the CRC algorithm that had generated a certain check value](#find_crcs)
- - [References](#see_also)
+ - [Links](#see_also)
 
 <a name="what_is_a_crc"/>
 
@@ -221,9 +221,15 @@ Once you have identified the correct algorithm, you can calculate your own input
 
 <a name="see_also"/>
 
-## References
+## Links
 
-- [Cyclic Redundancy Check (Wikipedia)](https://en.wikipedia.org/wiki/Cyclic_redundancy_check)
+### References
+
+- [Cyclic Redundancy Check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) by the Wikipedia Community
+- [A Painless Guide to CRC Error Detection Algorithms](http://www.ross.net/crc/crcpaper.html) by Ross N. Williams, Australia
 - [Catalogue of parametrised CRC algorithms](https://reveng.sourceforge.io/crc-catalogue/) by Gregory Cook
+
+### Further Readings
+
 - [Best CRC Polynomials](https://users.ece.cmu.edu/~koopman/crc/) by [Professor Philip Koopman](https://www.blogger.com/profile/11849599272360094243), Carnegie Mellon University, USA
 - [Understanding and implementing CRC (Cyclic Redundancy Check) calculation](https://www.sunshine2k.de/articles/coding/crc/understanding_crc.html) by Bastian Molkenthin, Germany
