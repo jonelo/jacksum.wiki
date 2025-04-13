@@ -40,31 +40,34 @@ Jacksum and Hashcat are both hash tools. However, there is a significant differe
 [Get-FileHash Documentation](https://go.microsoft.com/fwlink/?LinkId=517145)
 
 | Feature                                | Get-FileHash | Jacksum 3.8           |
-|----------------------------------------|--------------|-----------------------|
-| **General**                            |              |                       |
-| Open Source                            | no           | yes                   |
-| Supported OS                           | Windows      | Windows, macOS, Linux |
-| Additional Requirements                | PowerShell   | JRE or JDK            |
-| Supported Algorithms                   | 5            | 500+                  |
-| Supported CRCs                         | no           | 1 to 64 bit polys     |
-| Supported Checksum                     | no           | 38                    |
-| **Major Operating Modes**              |              |                       |
-| Calculate Hashes from Files            | yes          | yes                   |
-| Calculate Hashes from Strings          | yes *)       | yes                   |
-| Calculate Hashes from Strings in Files | yes *)       | yes                   |
-| Verify Data Integrity (check lists)    | no           | yes                   |
-| Find Files by Hash Values              | no           | yes                   |
-| Find Hash Functions                    | no           | yes                   |
-| **Major Features**                     |              |                       |
-| Supports Wildcards                     | yes          | yes                   |
-| Recursive Tree Traversal               | no           | yes                   |
-| Detects file system cycles             | no           | yes                   |
-| Include File Size                      | no           | yes, optional         |
-| Include File Timestamps                | no           | yes, optional         |
-| Can read own file format               | no           | yes                   |
-| Can read other file formats            | no           | 18                    |
-| Can write other file formats           | no           | 18                    |
-| User defined formats formats possible  | no           | yes                   |
+|------------------------------------------------|--------------|-----------------------|
+| **General**                                    |              |                       |
+| Open Source                                    | no           | yes                   |
+| Supported OS                                   | Windows      | Windows, macOS, Linux |
+| Additional Requirements                        | PowerShell   | JRE or JDK            |
+| Supported Algorithms                           | 5            | 500+                  |
+| Supported CRCs                                 | no           | 1 to 64 bit polys     |
+| Supported Checksums                            | no           | 38                    |
+| **Major Operating Modes**                      |              |                       |
+| Calculate Hashes from Files                    | yes          | yes                   |
+| Calculate Hashes from Strings                  | yes *)       | yes                   |
+| Calculate Hashes from Strings in Files         | yes *)       | yes                   |
+| Verify Data Integrity (using Check Lists)      | no           | yes                   |
+| Find Files by Hash Values                      | no           | yes                   |
+| Find Hash Functions                            | no           | yes                   |
+| **Major Features**                             |              |                       |
+| Multi-Threading for Calcuation                 | no           | yes                   |
+| Multi-Threading for Reading Files              | no           | yes                   |
+| Supports Wildcards                             | yes          | yes                   |
+| Recursive Tree Traversal                       | no           | yes                   |
+| Detects file system cycles                     | no           | yes                   |
+| Include File Size                              | no           | yes, optional         |
+| Include File Timestamps                        | no           | yes, optional         |
+| Can read own file format                       | no           | yes                   |
+| Supports readings file formats of other tools  | no           | 18                    |
+| Supports writing file formats of other tools   | no           | 18                    |
+| User defined output formats possible           | no           | yes                   |
+| User defined input formats possible            | no           | yes                   |
 
 *) some scripting required
 
