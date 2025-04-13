@@ -96,3 +96,6 @@ A larger input, such as the gpl-3.0.txt license file reveals that sha256 is very
 ...
 ```
 
+## Investigate CRC polys
+
+Go to https://github.com/jonelo/jacksum/wiki/Working-with-CRCs#investigate_crc_parameters
