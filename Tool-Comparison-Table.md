@@ -56,7 +56,7 @@ Jacksum and Hashcat are both hash tools. However, there is a significant differe
 | Verifying Data Integrity of a Single File      | yes *)       | yes                   |
 | Verifying Data Integrity of Multiple Files     | no           | yes                   |
 | Find Files by Hash Values                      | no           | yes                   |
-| Find Hash Functions                            | no           | yes                   |
+| Find Hash Functions using Hash Values          | no           | yes                   |
 | **Major Features**                             |              |                       |
 | Multi-Threading for Calcuation                 | no           | yes                   |
 | Multi-Threading for Reading Files              | no           | yes                   |
