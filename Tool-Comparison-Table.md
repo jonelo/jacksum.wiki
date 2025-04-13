@@ -53,7 +53,8 @@ Jacksum and Hashcat are both hash tools. However, there is a significant differe
 | Calculate Hashes from Strings                  | yes *)       | yes                   |
 | Calculate Hashes from Strings in Files         | yes *)       | yes                   |
 | Calculate Hashes from an Online Data Stream    | yes *)       | no                    |
-| Verify Data Integrity (using Check Lists)      | no           | yes                   |
+| Verifying Data Integrity of a Single File      | yes *)       | yes                   |
+| Verifying Data Integrity of Multiple Files     | no           | yes                   |
 | Find Files by Hash Values                      | no           | yes                   |
 | Find Hash Functions                            | no           | yes                   |
 | **Major Features**                             |              |                       |
