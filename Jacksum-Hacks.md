@@ -1,5 +1,5 @@
 
-> [!NOTE]
+> [!TIP]
 > Jacksum's primary purpose is to deal with hashes. However, since **Jacksum supports both many encodings and customized formatting** you get additional features that can be quite useful sometimes.
 > **The Jacksum Hacks were not planned.** I was also quite surprised about this side effect which works pretty well.
 
