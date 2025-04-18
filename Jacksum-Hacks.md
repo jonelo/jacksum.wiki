@@ -1,7 +1,7 @@
 
 > [!NOTE]
 > Jacksum's primary purpose is to deal with hashes. However, since **Jacksum supports both many encodings and customized formatting** you get additional features that can be quite useful sometimes.
-> **The Jacksum Hacks were not planned. I was also quite surprised about this side effect which works pretty well.**
+> **The Jacksum Hacks were not planned.** I was also quite surprised about this side effect which works pretty well.
 
 For all examples below we set `-a none`, because we are not interested in hashing at all.
 
@@ -66,7 +66,7 @@ For all examples below we set `-a none`, because we are not interested in hashin
 ### Bin to everything in JSON
 
     $ jacksum -a none -q bin:1010101010101010 -F '{ "bin": "#SEQUENCE{bin}", "dec": "#SEQUENCE{dec}", "oct": "0#SEQUENCE{oct}", "hex": "0x#SEQUENCE{hex-uppercase}" }'
-    { bin: 1010101010101010, dec: 43690, oct: 0125252, hex: 0xAAAA }
+    { "bin": "1010101010101010", "dec": "43690", "oct": "0125252", "hex": "0xAAAA" }
 
 ### Bin to base64
 
@@ -105,7 +105,7 @@ For all examples below we set `-a none`, because we are not interested in hashin
 ### Decimal to everything in JSON
 
     $ jacksum -a none -q dec:42 -F '{ "bin": "#SEQUENCE{bin}", "dec": "#SEQUENCE{dec}", "oct": "0#SEQUENCE{oct}", "hex": "0x#SEQUENCE{hexup}" }'
-    { bin: 00101010, dec: 42, oct: 052, hex: 0x2A }
+    { "bin": "00101010", "dec": "42", "oct": "052", "hex": "0x2A" }
 
 
 ### Decimal to base64
