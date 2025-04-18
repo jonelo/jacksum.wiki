@@ -7,6 +7,8 @@
    - [CRCs with 8 parameters](#crcs_with_8_parameters)
  - [Investigate CRC parameters](#investigate_crc_parameters)
  - [Find the CRC algorithm that had generated a certain check value](#find_crcs)
+   - [Knowing both a byte sequence and the CRC value](#knowing_bytes_and_value)
+   - [Knowing both a file and the CRC value](#knowing_file_and_value)
  - [Links](#see_also)
 
 <a name="what_is_a_crc"/>
@@ -168,7 +170,15 @@ or by specifying all of the CRC's parameters explicitly:
 
 Since Jacksum supports customized algorithms, Jacksum also helps you to find the CRC algorithm to a CRC check value by calling a fast and smart brute force algorithm if the hash is unknown, but the data is known.
 
-If it is a well known CRC definition, Jacksum will find the CRC within a fraction of a second. If the CRC is not-well known, Jacksum will use brute force which is very fast for CRCs having a width of 1 to 16 bits on a normal computer. If it has more than 16 bits, it can take a very long time to finish.
+If it is a well known CRC definition, Jacksum will find the CRC algorithm within seconds. If the CRC is not-well known, Jacksum will use brute force which is very fast for CRCs having a width of 1 to 16 bits on a normal computer. If it has more than 16 bits, it can take a very long time to print all CRCs that produce the output for the input given.
+
+<a name="knowing_bytes_and_value"/>
+
+### Knowing both a byte sequence and the CRC value
+
+If you know both a byte sequence and the corresponding CRC value, you can query Jacksum with that information on the command line by specifying `-a unknown:<bit width>`, `-quick <sequence>`, and `--expect`.
+
+In the following example we know one 16 bit CRC value and its hexadecimal representation (`--encoding hex --expect d893` or in short `-E hex -e d893`), and the input bytes in hex that have generated it (`-q hex:050000`). What we do not know is the 16 bit algorithm that generated the value (`-a unknown:16`):
 
 ```
     $ jacksum -a unknown:16 -q hex:050000 -E hex -e d893
@@ -220,6 +230,16 @@ Once you have identified the correct algorithm, you can calculate your own input
     $ jacksum -a crc:16,1021,FFFF,false,false,FFFF -E hex -q txt:"Hello World"
 ```
 </details>
+
+<a name="knowing_file_and_value"/>
+
+### Knowing both a file and the CRC value
+
+If you do not know the byte sequence, but the content of a file that generated the CRC value you can specify `-q file:<file>` for the input. Note that the file will be read entirely into memory once in order to avoid repeated read operations that the brute force algorithm would trigger. Therefore the size of <file> is limited to 128 MiB.
+
+```
+    $ jacksum -a unknown:16 -q file:input01.dat -E hex -e 42ff
+```
 
 <a name="see_also"/>
 
