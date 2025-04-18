@@ -235,7 +235,7 @@ Once you have identified the correct algorithm, you can calculate your own input
 
 ### Knowing both a file and the CRC value
 
-If you do not know the byte sequence, but the content of a file that generated the CRC value you can specify `-q file:<file>` for the input. Note that the file will be read entirely into memory once in order to avoid repeated read operations that the brute force algorithm would trigger. Therefore the size of <file> is limited to 128 MiB.
+If you do not know the byte sequence, but the content of a file that generated the CRC value you can specify `-q file:<file>` for the input. Note that the file will be read entirely into memory once in order to avoid repeated read operations that the brute force algorithm would trigger. Therefore the size of `<file>` is limited to 128 MiB.
 
 ```
     $ jacksum -a unknown:16 -q file:input01.dat -E hex -e 42ff
