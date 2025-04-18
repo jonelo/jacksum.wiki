@@ -168,6 +168,8 @@ or by specifying all of the CRC's parameters explicitly:
 
 Since Jacksum supports customized algorithms, Jacksum also helps you to find the CRC algorithm to a CRC check value by calling a fast and smart brute force algorithm if the hash is unknown, but the data is known.
 
+If it is a well known CRC definition, Jacksum will find the CRC within a fraction of a second. If the CRC is not-well known, Jacksum will use brute force which is very fast for CRCs having a width of 1 to 16 bits on a normal computer. If it has more than 16 bits, it can take a very long time to finish.
+
 ```
     $ jacksum -a unknown:16 -q hex:050000 -E hex -e d893
 ```
