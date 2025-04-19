@@ -1,4 +1,4 @@
-#### Table of Contents
+**Table of Contents**
  - [What is a CRC?](#what_is_a_crc)  
  - [Standard CRCs](#standard_crcs)
  - [Customized CRCs](#customized_crcs)
