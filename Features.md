@@ -1,6 +1,6 @@
-# 500+ Hash Functions
+# Hash Functions
 
-## Standard Hash Functions
+## 500+ Standard Hash Functions
 
 Jacksum supports more than 500 standard algorithms including crypto and non-crypto hash functions, CRCs, and checksum. For details on all algorithms, go to [Algorithms Wiki Page](https://github.com/jonelo/jacksum/wiki/Algorithms) or the [Algorithms Section of the Manpage](https://github.com/jonelo/jacksum/wiki/Manpage#algorithms)
 
