@@ -219,6 +219,32 @@ skein-1024-1024=Skein1024
 ##### BSD style in action
 
 ```
+> jacksum --style bsd --info
+algorithm.default=sha3-256
+algorithm.userSelectable=true
+compat.authors=Johann N. Löfflmann <https://johann.loefflmann.net>
+compat.description=Parser and formatter for compatibility with hash tools on macOS and BSD systems (e.g. md5, sha1)
+compat.name=BSD (Berkeley Software Distribution), default (tagged) format
+compat.syntaxVersion=3
+compat.version=20220403
+formatter.ALGONAME.defaultReplacement=#ALGONAME{uppercase}
+formatter.ALGONAME.exceptionMappings=sha-512/224=SHA512t224;sha-512/256=SHA512t256;skein-256-256=Skein256;skein-512-512=Skein512;skein-1024-1024=Skein1024
+formatter.format=#ESCAPETAG#ALGONAME (#FILENAME) = #CHECKSUM{hex}
+formatter.gnuescaping.enabled=true
+formatter.gnuescaping.userSelectable=true
+formatter.hash.encoding=hex
+formatter.lineSeparator=
+
+formatter.stdinName=<stdin>
+parser.ignoreEmptyLines=false
+parser.ignoreLinesStartingWithString=#
+parser.regexp.algonamePos=2
+parser.regexp.filenamePos=3
+parser.regexp.gnuEscapingPos=1
+parser.regexp.hashPos=4
+parser.regexp.nibbles=64
+parser.regexp=^([\\]?)([^ ]+) \((.+)\) = ([a-z0-9]{#NIBBLES})$
+
 > jacksum --style bsd g*.txt
 SHA3-256 (gpl-3.0.txt) = edb0016d9f8bafb54540da34f05a8d510de8114488f23916276bdead05509a53
 
