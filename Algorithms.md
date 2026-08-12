@@ -97,7 +97,7 @@ Adler-32, ascon-hash, ascon-hasha, ascon-xof, ascon-xofa, AST strsum PRNG hash, 
   - Ascon-xof and Ascon-xofa
   - Esch[256, 384]
   - PHOTON-Beetle Hash
-  - Romulus-H (3.8.0-SNAPSHOT)
+  - Romulus-H
   - Xoodyak
 
 - All 5 candidates from round 3 the NIST SHA-3 competition (2007-2012):
