@@ -119,7 +119,7 @@ Adler-32, ascon-hash, ascon-hasha, ascon-xof, ascon-xofa, AST strsum PRNG hash, 
   - Hamsi-[224,256,384,512] (3.8.0-SNAPSHOT)
   - Shabal-[192,224,256,384,512] (3.8.0-SNAPSHOT)
 
-- 1 of 37 candidates from round 1 of the NIST SHA-3 competition, excluding round 2 and finalists (2007-2012):
+- 1 of 37 candidates from round 1 of the NIST SHA-3 competition, excluding round 2 candidates and finalists (2007-2012):
 
   - MD6-[8..512]
 
