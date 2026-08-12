@@ -108,7 +108,7 @@ Adler-32, ascon-hash, ascon-hasha, ascon-xof, ascon-xofa, AST strsum PRNG hash, 
   - Keccak[224,256,384,512]
   - Skein-256-[8..256], Skein-512-[8..512], Skein-1024-[8..1024]
 
-- 8 of 14 candidates from round 2 of the NIST SHA-3 competition (2007-2012):
+- 8 of 9 candidates from round 2 of the NIST SHA-3 competition, excluding the finalists (2007-2012):
 
   - ECHO-[224,256,348,512]
   - Fugue-[224,256,348,512]
@@ -118,6 +118,10 @@ Adler-32, ascon-hash, ascon-hasha, ascon-xof, ascon-xofa, AST strsum PRNG hash, 
   - CubeHash-[224,256,384,512] (3.8.0-SNAPSHOT)
   - Hamsi-[224,256,384,512] (3.8.0-SNAPSHOT)
   - Shabal-[192,224,256,384,512] (3.8.0-SNAPSHOT)
+
+- 1 of 37 candidates from round 1 of the NIST SHA-3 competition, excluding round 2 and finalists (2007-2012):
+
+  - MD6-[8..512]
 
 - Proposals from the 2005 NIST workshops before the SHA-3 competition:
 
