@@ -52,9 +52,9 @@ Adler-32, ascon-hash, ascon-hasha, ascon-xof, ascon-xofa, AST strsum PRNG hash, 
 
   - Russian Federation
 
-    - GOST (GOST R 34.11-94) <a href="#broken">broken</a></sup>
-    - GOST Crypto-Pro (GOST R 34.11-94) <a href="#broken">broken</a></sup>
-    - Streebog-[256,512] (GOST R 34.11-2012) <a href="#broken">partly broken</a></sup>
+    - GOST (GOST R 34.11-94) <sup><a href="#broken">broken</a></sup>
+    - GOST Crypto-Pro (GOST R 34.11-94) <sup><a href="#broken">broken</a></sup>
+    - Streebog-[256,512] (GOST R 34.11-2012) <sup><a href="#broken">partly broken</a></sup>
 
   - Republic of Korea (ROK)
 
@@ -120,7 +120,7 @@ Adler-32, ascon-hash, ascon-hasha, ascon-xof, ascon-xofa, AST strsum PRNG hash, 
   - BlueMidnightWish-[224,256,384,512]
   - SIMD-[224,256,384,512]
   - CubeHash-[224,256,384,512]
-  - Hamsi-[224,256,384,512] <a href="#broken">partly broken</a></sup>
+  - Hamsi-[224,256,384,512] <sup><a href="#broken">partly broken</a></sup>
   - Shabal-[192,224,256,384,512]
 
 - 1 of 37 candidates from round 1 of the NIST SHA-3 competition, excluding round 2 candidates and finalists (2007-2012):
@@ -131,20 +131,20 @@ Adler-32, ascon-hash, ascon-hasha, ascon-xof, ascon-xofa, AST strsum PRNG hash, 
 - Proposals from the 2005 NIST workshops before the SHA-3 competition:
 
   - DHA-256
-  - FORK-256 <a href="#broken">broken</a></sup>
+  - FORK-256 <sup><a href="#broken">broken</a></sup>
   - VSH-1024
 
 - Broken cryptographic hash functions for education and backwards compatibility purposes:
 
-  - ed2k <a href="#broken">broken</a></sup>
-  - HAVAL-[128,160,192,224,256]-[3,4,5] <a href="#broken">broken</a></sup>
-  - MD2 <a href="#broken">partly broken</a></sup>
-  - MD4 <a href="#broken">broken</a></sup>
-  - MD5 <a href="#broken">broken</a></sup>
-  - MDC2 <a href="#broken">broken</a></sup>
-  - PANAMA <a href="#broken">broken</a></sup>
-  - SHA-0 <a href="#broken">broken</a></sup>
-  - SHA-1 <a href="#broken">broken</a></sup>
+  - ed2k <sup><a href="#broken">broken</a></sup>
+  - HAVAL-[128,160,192,224,256]-[3,4,5] <sup><a href="#broken">broken</a></sup>
+  - MD2 <sup><a href="#broken">partly broken</a></sup>
+  - MD4 <sup><a href="#broken">broken</a></sup>
+  - MD5 <sup><a href="#broken">broken</a></sup>
+  - MDC2 <sup><a href="#broken">broken</a></sup>
+  - PANAMA <sup><a href="#broken">broken</a></sup>
+  - SHA-0 <sup><a href="#broken">broken</a></sup>
+  - SHA-1 <sup><a href="#broken">broken</a></sup>
 
 <a name="non-cryptographic_hash_functions"/>
 
@@ -192,6 +192,7 @@ Customized Hash Functions means concatenated algorithms, HMAC, truncated HMAC, a
 # Footnotes
 <a name="#broken"/>
 To see the security section with the actual broken explanation call
+
 ```
 jacksum -a <algorithm> --info --verbose details
 ```
