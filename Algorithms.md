@@ -42,7 +42,7 @@ Adler-32, ascon-hash, ascon-hasha, ascon-xof, ascon-xofa, AST strsum PRNG hash, 
 
   - United States of America (USA)
 
-    - SHA-1
+    - SHA-1 <sup><a href="#broken">broken</a></sup>
     - SHA-2-family: SHA-[224,256,384,512], SHA-512/[224,256] (NIST FIPS 180-4)
     - SHA-3-family: SHA3-[224,256,384,512], SHAKE[128,256] (NIST FIPS 202)
 
@@ -54,7 +54,8 @@ Adler-32, ascon-hash, ascon-hasha, ascon-xof, ascon-xofa, AST strsum PRNG hash, 
 
     - GOST (GOST R 34.11-94) <sup><a href="#broken">broken</a></sup>
     - GOST Crypto-Pro (GOST R 34.11-94) <sup><a href="#broken">broken</a></sup>
-    - Streebog-[256,512] (GOST R 34.11-2012) <sup><a href="#broken">partly broken</a></sup>
+    - Streebog-256 (GOST R 34.11-2012)
+    - Streebog-512 (GOST R 34.11-2012) <sup><a href="#broken">partly broken</a></sup>
 
   - Republic of Korea (ROK)
 
