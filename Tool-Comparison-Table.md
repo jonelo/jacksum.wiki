@@ -17,6 +17,7 @@ Jacksum and Hashcat are both hash tools. However, there is a significant differe
 | **File/Data**  | available             | *wanted* (exists, must be located) | available                           | *wanted* (does not exist, must be guessed) |
 | **Algorithm**  | available             | available                          | *wanted*                            | available                                  |
 | **Hash**       | *wanted*              | available                          | available                           | available                                  |
+|                |                       |                                    |                                     |                           |
 | **Jacksum**    | supported             | supported                          | supported                           | limited *)                                 |
 | **Hashcat**    | –                     | –                                  | limited **)                         | supported                                  |
 
