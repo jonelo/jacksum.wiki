@@ -132,6 +132,10 @@ The format of each data line. See option -F.
 
 The encoding for the hash values. See option -E.
 
+#### formatter.leadingHeader
+
+A string that is being printed before the normal header.
+
 #### formatter.lineSeparator
 
 The line separator to be used for the check file, usually `\n` if compatibility is required for Linux styles.
