@@ -177,9 +177,6 @@ The whole file is treated as one big number, not as a list of byte values.
     $ jacksum -a none -q "txtf:tab\there\n" -F "#SEQUENCE" -E hex -g 1
     74 61 62 09 68 65 72 65 0a
 
-> [!IMPORTANT]
-> Write `\xhh` with **lowercase** hex digits. `\x0a` is interpreted, `\x0A` is not — it ends up in
-> the data as the four characters `\`, `x`, `0`, `A`.
 
 ### String to base64, base32, z85 and BubbleBabble
 
