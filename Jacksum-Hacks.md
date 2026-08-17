@@ -434,13 +434,8 @@ Octal input is a list of **byte** values, separated by commas or spaces.
 
 ### Base32 to everything
 
-    $ jacksum -a none -q base32:YDPMV7Q= -F "bin: #SEQUENCE{bin}, dec: #SEQUENCE{dec}, oct: 0#SEQUENCE{oct}, hex:#SEQUENCE{hex-uppercase}"
+    $ jacksum -a none -q base32:YDPMV7Q -F "bin: #SEQUENCE{bin}, dec: #SEQUENCE{dec}, oct: 0#SEQUENCE{oct}, hex:#SEQUENCE{hex-uppercase}"
     bin: 11000000110111101100101011111110, dec: 3235826430, oct: 030067545376, hex:C0DECAFE
-
-> [!IMPORTANT]
-> Keep the `=` padding on Base32 and Base32hex input. Unpadded input is only accepted if its length
-> happens to be a multiple of 5; otherwise Jacksum stops with `Invalid Base32 string.`
-> Base64, Base64url and Z85 input accept both padded and unpadded strings.
 
 
 ## Base32hex to ...
