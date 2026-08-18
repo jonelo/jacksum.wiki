@@ -32,6 +32,7 @@ that touches every single byte without producing a hash value.
   - [Base64 to ...](#base64-to-)
   - [Base64url to ...](#base64url-to-)
   - [Z85 to ...](#z85-to-)
+  - [z-base-32 to ...](#z-base-32-to-)
   - [All 19 encodings at a glance](#all-19-encodings-at-a-glance)
   - [Round trips](#round-trips)
 - [Part 2 — Hacks that have nothing to do with hashing nor encoding](#part2)
@@ -119,6 +120,8 @@ Safe for URLs and file names, because `+` and `/` are replaced by `-` and `_`.
 
     $ jacksum -a none -q file:myfile.dat -F "#SEQUENCE{z-base-32}"
     jjosg45uqiso
+
+Since 4.0.0 Jacksum also reads z-base-32 back in, see [z-base-32 to ...](#z-base-32-to-).
 
 ### BubbleBabble dump
 
@@ -525,6 +528,51 @@ Octal input is a list of **byte** values, separated by commas or spaces.
     wN7K_g==
 
 
+## z-base-32 to ...
+
+`-q z-base-32:` is new in Jacksum 4.0.0. Until then z-base-32 was an output encoding only, so a
+z-base-32 string could be produced but not read back.
+
+### Decode z-base-32 and encode to hex
+
+    $ jacksum -a none -q z-base-32:adxci9o -F "#SEQUENCE{hex-uppercase}"
+    C0DECAFE
+
+### Decode z-base-32 and encode to base32
+
+The same bytes, a different alphabet:
+
+    $ jacksum -a none -q z-base-32:adxci9o -F "#SEQUENCE{base32}"
+    YDPMV7Q=
+
+### Decode z-base-32 and encode to base64
+
+    $ jacksum -a none -q z-base-32:adxci9o -F "#SEQUENCE{base64}"
+    wN7K/g==
+
+### z-base-32 to everything
+
+    $ jacksum -a none -q z-base-32:adxci9o -F "bin: #SEQUENCE{bin}, dec: #SEQUENCE{dec}, oct: 0#SEQUENCE{oct}, hex:#SEQUENCE{hex-uppercase}"
+    bin: 11000000110111101100101011111110, dec: 3235826430, oct: 030067545376, hex:C0DECAFE
+
+### Read back a z-base-32 dump
+
+    $ jacksum -a none -q file:myfile.dat -F "#SEQUENCE{z-base-32}"
+    jjosg45uqiso
+
+    $ jacksum -a none -q z-base-32:jjosg45uqiso -F "#SEQUENCE{hex}"
+    4a61636b73756d
+
+> [!NOTE]
+> z-base-32 input is **lowercase only** and carries **no padding**. Both `ADXCI9O` and `adxci9o====`
+> are rejected with `Invalid z-base32 input data.`, and the alphabet has no `l`, `v`, `0` or `2`.
+
+The type is available for `-k` as well, because the secret key of an HMAC uses the same syntax as
+`-q`:
+
+    $ jacksum -a hmac:sha256 -k z-base-32:adxci9o myfile.dat
+
+
 ## All 19 encodings at a glance
 
 The same four bytes, `C0DECAFE`, through every encoding Jacksum knows:
@@ -554,8 +602,8 @@ The same four bytes, `C0DECAFE`, through every encoding Jacksum knows:
 | `bb` / `bubblebabble` | `xubat-vidyz-vexox` |
 
 The same 19 values are valid for `-E`, and the input side (`-q <type>:`) understands
-`bin`, `dec`, `oct`, `hex`, `base32`, `base32hex`, `base64`, `base64url`, `z85`, `txt`, `txtf` and
-`file`.
+`bin`, `dec`, `oct`, `hex`, `base32`, `base32hex`, `base64`, `base64url`, `z85`, `z-base-32` (new in
+4.0.0), `txt`, `txtf` and `file`.
 
 
 ## Round trips
@@ -569,7 +617,10 @@ you can chain conversions:
     $ jacksum -a none -q "z85:nm=QNzY&b1A+]m" -F "#SEQUENCE{hex}"
     48656c6c6f20576f726c64
 
-    $ jacksum -a none -q hex:48656c6c6f20576f726c64 -F "#SEQUENCE{base64}"
+    $ jacksum -a none -q hex:48656c6c6f20576f726c64 -F "#SEQUENCE{z-base-32}"
+    jb1sa5dxrbms6hucco
+
+    $ jacksum -a none -q z-base-32:jb1sa5dxrbms6hucco -F "#SEQUENCE{base64}"
     SGVsbG8gV29ybGQ=
 
 > [!NOTE]
