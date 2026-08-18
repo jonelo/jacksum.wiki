@@ -1030,7 +1030,7 @@ If nothing matches, the exit code is 1 — so you can test for the existence of 
 version, operating system, architecture, the working directory, and the exact arguments Jacksum was
 invoked with. Useful for reproducible reports and for bug reports.
 
-    $ jacksum --header --style names-only .
+    $ jacksum --header -q txt:
     #
     # created by: Jacksum (https://jacksum.net, version: 4.0.0)
     # invoked on JVM: OpenJDK 64-Bit Server VM (vendor: Eclipse Adoptium, version: 25.0.4+7-LTS)
@@ -1038,10 +1038,6 @@ invoked with. Useful for reproducible reports and for bug reports.
     # invoked on date: 2026-08-16T22:35:01.152+02:00
     #
     # invoked from: /private/tmp/jacksum-hacks-demo
-    # invocation args: --header --style names-only .
+    # invocation args: --header -q hex:
     #___________________________________________________________________________________________
-    ./myfile.dat
-    ./readme.txt
-    ./photos/2024/b.jpg
-    ./photos/a.jpg
-    ./strings.txt
+    a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a 
