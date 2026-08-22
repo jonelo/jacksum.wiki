@@ -51,12 +51,12 @@
     In order to achieve the goals above, Jacksum supports four major areas
 
         - Support for algorithms
-          - 510+ algorithms (crypto hash functions, CRCs, and checksums)
-          - HMAC support for 420+ hash functions
+          - 586 algorithms (crypto hash functions, CRCs, and checksums)
+          - HMAC support for 490+ hash functions
           - Customizable CRCs from 1 to 64 bit width
 
         - Cross-platform
-          - 60+ command line options to control Jacksum's behavior
+          - 70 command line options to control Jacksum's behavior
           - Cross-platform executability with identical behavior
           - Multi-threading for parallel hash calculations to take advantage of
             multiprocessors and multi-core processors
@@ -69,10 +69,12 @@
           - Wildcard support
           - Creation of checklists with check values such as checksums,
             file size, timestamp and file name
-          - 10 predefined standard styles for reading and writing check files
-          - 15 different encodings for representing hash values
+          - 18 predefined standard styles for reading and writing check files
+          - 15 predefined standard styles for reading and writing wanted lists
+          - 17 different encodings for representing hash values
           - 6 predefined styles for representing file timestamps
-          - 170+ different character sets to read and write check files correctly
+          - 170+ different character sets to read and write check files and
+            wanted lists correctly
           - Fully customizable output format on demand
 
         - Documentation
@@ -98,7 +100,7 @@
             jacksum [-a <algorithms>] {--quick|-q} <sequence>
                     [OPTION]...
 
-        Calculate hash values from strings
+        Calculate hash values from strings stored in files
             jacksum [-a <algorithms>] --string-list <file>
                     [OPTION]...
 
@@ -215,7 +217,7 @@
 
         Gather option information
 
-            jacksum {--help|-h} [<language>] { options | <option> }
+            jacksum [--exact] {--help|-h} [<language>] { options | <option> }
 
         Gather parameter information
 
@@ -297,7 +299,7 @@
             - File List Options
             - Directory Traversal Options
             - I/O Performance Options
-            - File/Path Format Options
+            - Path Format Options
 
         Examples:
 
@@ -325,7 +327,7 @@
         The following option types are also supported for OPTION:
 
             - Quick Mode Options
-            - File/Path Format Options
+            - Path Format Options
 
         Examples:
 
@@ -505,7 +507,7 @@
             - the option --scan-all-unix-file-types should be set on GNU/Linux
               and Unix, because we want to detect any non-regular files that
               have been added to FILES
-            - the option --strict-check should be set so that the exit code
+            - the option --check-strict should be set so that the exit code
               reflects the actual outcome of the verification
 
         The summary prints an additional line called "strict check". The value
@@ -649,13 +651,15 @@
 
     5.2 Gathering option information
 
-        jacksum {--help|-h} [<language>] { options | <option> }
+        jacksum [--exact] {--help|-h} [<language>] { options | <option> }
 
         Examples:
 
             > jacksum -h -h
             > jacksum -h -a
             > jacksum -h options
+            > jacksum --exact -h -
+            > jacksum --exact -h --
 
 
     5.3 Gathering parameter information
@@ -783,7 +787,7 @@
         [
             {--algorithm|-a} <algorithm> {--list|-l} |
             --copyright |
-            {--help|-h} [<language>] [<word>] |
+            {--help|-h} [<language>] [<word>] [--exact] |
             --hmacs [-V <vcontrol>] |
             --info [{--algorithm|-a} <algorithm> [{--list|-l}]] |
             --info [{--style|-C} <style>] |
@@ -839,8 +843,9 @@
         [--threads-reading <threads>]
 
 
-    File/Path Format Options
-        Those options adjust the format of file/path objects.
+    Path Format and File name Escaping Options
+        Those options adjust the format of path objects and control filename
+        escaping.
 
         [--gnu-filename-escaping <boolean>]
         [
@@ -918,33 +923,33 @@
     in columns. If a cell is marked with an "x", it means that the operating
     mode supports the option type.
 
-                                                                Gather information |
-                                                           Find hash functions |   |
-                                                              Hash strings |   |   |
-                                                 Quick/verify one file |   |   |   |
-                                    Quick/calculate one hash value |   |   |   |   |
-                                                   Wanted list |   |   |   |   |   |
-                                Verify data/file integrity |   |   |   |   |   |   |
-                  Calculate hash values and print them |   |   |   |   |   |   |   |
-                                                   |   |   |   |   |   |   |   |   |
-        | Option Type                              |   |   |   |   |   |   |   |   |
-        -------------------------------------------|---|---|---|---|---|---|---|---|
-        | Common Options                           | x | x | x | x | x | x | x | x |
-        | Security Strength Options                | x | x | x | x | x | x | x | x |
-        | File List Options                        | x | x | x | - | - | - | - | - |
-        | Wanted List Mode Options                 | - | - | x | - | - | - | - | - |
-        | Check/Integrity Verification Mode Options| - | x | - | - | - | - | - | - |
-        | Quick Mode Options                       | - | - | - | x | x | - | x | - |
-        | Hash Strings Mode Options                | - | - | - | - | - | x | - | - |
-        | Information Gathering Mode Options       | - | - | - | - | - | - | - | x |
-        | Directory Traversal Options              | x | x | x | - | - | - | - | - |
-        | Hashing Performance Options              | x | x | x | x | x | x | - | - |
-        | I/O Performance Options                  | x | x | x | - | - | - | - | - |
-        | File/Path Format Options                 | x | - | - | x | - | - | - | - |
-        | Input Format Options                     | - | x | x | - | x | - | - | - |
-        | Output Format Options                    | x | - | - | x | - | x | - | - |
-        | Output Options                           | x | x | x | x | x | x | x | x |
-        ----------------------------------------------------------------------------
+                                                      Gather information |
+                                                 Find hash functions |   |
+                                                    Hash strings |   |   |
+                                       Quick/verify one file |   |   |   |
+                          Quick/calculate one hash value |   |   |   |   |
+                                         Wanted list |   |   |   |   |   |
+                      Verify data/file integrity |   |   |   |   |   |   |
+        Calculate hash values and print them |   |   |   |   |   |   |   |
+                                         |   |   |   |   |   |   |   |   |
+    | Option Type                        |   |   |   |   |   |   |   |   |
+    -------------------------------------|---|---|---|---|---|---|---|---|
+    | Common Options                     | x | x | x | x | x | x | x | x |
+    | Security Strength Options          | x | x | x | x | x | x | x | x |
+    | File List Options                  | x | x | x | - | - | - | - | - |
+    | Wanted List Mode Options           | - | - | x | - | - | - | - | - |
+    | Integrity Verification Mode Options| - | x | - | - | - | - | - | - |
+    | Quick Mode Options                 | - | - | - | x | x | - | x | - |
+    | Hash Strings Mode Options          | - | - | - | - | - | x | - | - |
+    | Information Gathering Mode Options | - | - | - | - | - | - | - | x |
+    | Directory Traversal Options        | x | x | x | - | - | - | - | - |
+    | Hashing Performance Options        | x | x | x | x | x | x | - | - |
+    | I/O Performance Options            | x | x | x | - | - | - | - | - |
+    | Path Format Options                | x | - | - | x | - | - | - | - |
+    | Input Format Options               | - | x | x | - | x | - | - | - |
+    | Output Format Options              | x | - | - | x | - | x | - | - |
+    | Output Options                     | x | x | x | x | x | x | x | x |
+    ----------------------------------------------------------------------
 ```
 
 ## PARAMETERS
@@ -1127,7 +1132,7 @@
                    normalized (if not customized) by a hexadecimal checksum and
                    a decimal file size.
 
-                   Example:
+                   Examples:
                    > jacksum -a all -l
                    > jacksum -a all --info
                    > jacksum -a all --info -l
@@ -1177,7 +1182,8 @@
                 algorithms will be tested by brute force (init and xorOut are
                 set to either all bits zero or all bits one while refIn and
                 refOut are set to either true or false for all potential
-                polynomials of the given length). Please be patient!
+                polynomials of the given length). Please be patient in case
+                of a brute-force session.
 
                 Both options, -q and -e, are required in this case.
                 See also -V, -e, -E, and -q.
@@ -1208,8 +1214,14 @@
             If -A is set, Jacksum uses an alternative, pure Java implementation
             of an algorithm, if available. Actually, Jacksum supports
             alternative implementations for the following algorithms:
-            adler32, blake3, crc32, md2, md5, sha-1, sha-256, sha-384, sha-512,
-            sha3-224, sha3-256, sha3-384, sha3-512
+            adler32, blake3, crc16, crc32, crc32_fddi, crc32c, fnv-0_32,
+            fnv-0_64, fnv-1_32, fnv-1_64, fnv-1a_32, fnv-1a_64, fugue224,
+            fugue256, fugue384, fugue512, md2, md5, sha-1, sha-256, sha-384,
+            sha-512, sha-512/224, sha-512/256, sha3-224, sha3-256, sha3-384,
+            sha3-512
+
+            If an algorithm has no alternative implementation, -A is ignored
+            for it and the standard implementation is used.
 
 
             See also:
@@ -1253,17 +1265,40 @@
             Verify files against a list of hashes, either from a former output
             of Jacksum or from an output of a different hash application.
             You need to set all non-default options that could generate <list>
-            again. The options -a, -E, -g, -G, -t, -d, -f, -x, -X may become
-            necessary; the option -F is ignored.
+            again. The options -a, -E, -t, -d, -f, -x, -X may become
+            necessary; the option -F is ignored. The options -g and -G are not
+            supported, because grouped hash values cannot be parsed. The options
+            --wanted-list and -e are not supported either, because searching
+            files by wanted hashes is a different job than verifying files
+            against a list of hashes.
+
+            Hash values are compared without respecting upper and lower case,
+            except if an encoding with a case sensitive alphabet has been set
+            by -E, see also option -e.
+
+            A file size is compared in the unit that <list> stores it in. The
+            default format of the algorithms sum_bsd, sum_sysv, and sum_minix
+            stores the file size as a number of blocks, exactly as the BSD resp.
+            System V "sum" command does, so for those algorithms the file size
+            is verified block-wise. If you want it to be verified byte-wise,
+            create <list> with a style that stores the file size in bytes,
+            e.g. --style full.
 
             If you have used option -F, or if the output of <list> is not in the
             quasi-standard output format like
 
-                <encoded/formatted hash><blank>[<blank or star>]<filename>
+                <encoded/formatted hash><blank>[<star>]<filename>
 
             you can specify a parser file by using the --compat option.
             The parser file must have all the necessary definitions to properly
             parse <file>. For more information, see the -C resp. --style option.
+
+            Note that a second blank is not a marker, it is the first character
+            of the file name, because a file name is allowed to start with a
+            blank and a list that Jacksum has written stays verifiable that way.
+            A tool such as sha256sum writes such a second blank in its text mode
+            (and a star in its binary mode), so use --style gnu-linux to verify
+            a list that has been created by one of those tools.
 
             If <file> is set to a single dash (-) Jacksum reads from stdin.
             Use option --charset-check-file to specify the character set for
@@ -1274,6 +1309,12 @@
 
             If multiple hash values are stored in the check file for a file name
             the last hash value will win that corresponds to that file name.
+            Entries are identified by the file they refer to, and not by the
+            way their path is spelled, so "a.txt" and "./a.txt" are duplicates
+            of each other, and such a file is read and verified exactly once.
+            If an entry that is replaced by a later one stores a different hash
+            value, file size, or timestamp, a warning is printed. The number of
+            duplicates is part of the summary.
 
             To exclude files from being checked, just remove the lines from the
             list. This can be done with "findstr /V" on Windows, and with
@@ -1314,6 +1355,14 @@
                    current working directory is different from the one that was
                    used when <list> was created. Make sure that your working
                    directory is set correctly.
+
+
+                ERROR
+
+                   A file that is stored in <list> is there, but it could not be
+                   verified, for example because it cannot be read, or because a
+                   directory has been found where a file was expected. The
+                   reason is printed to stderr, and the exit code is 4.
 
 
                 NEW
@@ -1378,11 +1427,13 @@
 
             If all input lines are valid, exit with a non-zero status if ...
 
-                - option --list-filter is not set to all, because the filter
-                  could prevent hashing which could prevent reliable detection
                 - one or more files failed the verification process (mismatch)
                 - one or more files have been added
                 - one or more files have been removed
+
+            The option requires --list-filter all, which is the default. Any
+            other filter is rejected with a parameter error, because a filter
+            could prevent hashing which could prevent reliable detection.
 
             For a reliable strict check you also should ...
 
@@ -1572,6 +1623,13 @@
                     However, those lists can be used to check the existence
                     of files (option -c) if that is the only information
                     you are interested in.
+
+                    Note: the file name is at the beginning of the line in this
+                    style, so a file whose name starts with the comment string
+                    (by default "#") cannot be verified later, because its line
+                    is treated as a comment while the list is being read back.
+                    Jacksum warns while it writes such a line, see also the
+                    option -I.
 
                     Example:
 
@@ -1780,6 +1838,10 @@
 
                     This compatibility file can print and parse the output,
                     like that of the openssl program with dgst parameter.
+                    The algorithm names follow OpenSSL 3.x and later. OpenSSL 3.0
+                    has renamed many digests, e.g. SHA256 became SHA2-256, and
+                    BLAKE2b512 became BLAKE2B-512, while OpenSSL 4.0 kept those
+                    names.
 
                     The compat file works with any algorithm supported by
                     Jacksum, it even works with concatenated algorithms.
@@ -1790,7 +1852,7 @@
                     Example (hash truncated to simplify the output):
 
                     > jacksum -a sha256 --style openssl-dgst *.txt
-                    SHA-256(gpl-3.0.txt)= 3972dc9744f6499f0f9b2dbf76696...
+                    SHA2-256(gpl-3.0.txt)= 3972dc9744f6499f0f9b2dbf76696...
 
                     Available since version 3.0.0 of Jacksum.
 
@@ -1819,6 +1881,39 @@
                     ...6696f2ae7ad8af9b23dde66d6af86c9dfb36986 *gpl-3.0.txt
 
                     Available since version 3.0.0 of Jacksum.
+
+
+                openssl111-dgst
+
+                    Aliases: openssl111, openssl111-tagged
+
+                    The same lightweight plain text file format as the style
+                    openssl-dgst, but with the algorithm names that OpenSSL
+                    1.1.1 and earlier print. OpenSSL 3.0 has renamed many
+                    digests, e.g. SHA256 became SHA2-256, BLAKE2b512 became
+                    BLAKE2B-512, and RIPEMD160 became RIPEMD-160, so use this
+                    style if you want to produce output for an environment that
+                    still expects the old names, and the style openssl-dgst
+                    otherwise.
+
+                    Both styles read the output of any OpenSSL version, because
+                    the algorithm name that is stored in the file is not used to
+                    verify the hash values. There is no separate style for the
+                    untagged format (openssl dgst -r), because that format does
+                    not contain an algorithm name at all.
+
+                    The compat file works with any algorithm supported by
+                    Jacksum, it even works with concatenated algorithms.
+                    GNU escaping can be disabled; see the option
+                    --gnu-filename-escaping for more information. If you do not
+                    specify -a, the algorithm defaults to sha3-256.
+
+                    Example (hash truncated to simplify the output):
+
+                    > jacksum -a sha256 --style openssl111-dgst *.txt
+                    SHA256(gpl-3.0.txt)= 3972dc9744f6499f0f9b2dbf76696...
+
+                    Available since version 4.0.0 of Jacksum.
 
 
                 sizes-and-names
@@ -1859,6 +1954,13 @@
                     If you do not specify -a, the algorithm defaults to crc32,
                     because that is the algorithm that was used during the
                     original design of the SFV format.
+
+                    Note: the file name is at the beginning of the line in this
+                    style, so a file whose name starts with the comment string
+                    (";" for this style) cannot be verified later, because its
+                    line is treated as a comment while the list is being read
+                    back. Jacksum warns while it writes such a line, see also
+                    the option -I.
 
                     Example:
 
@@ -1907,7 +2009,7 @@
                     Example (hash truncated to simplify the output):
 
                     > jacksum -a sha256 --style solaris-digest-v *.txt
-                    sha-256 (gpl-3.0.txt) = 3972dc9744f6499f0f9b2dbf76696...
+                    sha256 (gpl-3.0.txt) = 3972dc9744f6499f0f9b2dbf76696...
 
                     Available since version 3.0.0 of Jacksum.
 
@@ -1953,6 +2055,7 @@
                 hdb                 |  cw |  *  |  -  |  h  |  E  |  -  |  e  |
                 openssl-dgst        |  cw |  *  |  E  |  h  |  -  |  -  |  e  |
                 openssl-dgst-r      |  cw |  *  |  -  |  h  |  -  |  -  |  e  |
+                openssl111-dgst     |  cw |  *  |  E  |  h  |  -  |  -  |  e  |
                 sfv                 |  cw |  *  |  -  |  H  |  -  |  -  |  -  |
                 solaris-digest      |  cw |  *  |  -  |  h  |  -  |  -  |  d  |
                 solaris-digest-v    |  cw |  *  |  E  |  h  |  -  |  -  |  d  |
@@ -2195,8 +2298,9 @@
             standard input, or the option -q.
 
             The hash value can be specified as case sensitive or case
-            insensitive, except if Base64 encoding (by -E) has been specified,
-            because Base64 is case sensitive.
+            insensitive, except if an encoding with a case sensitive alphabet
+            has been specified by -E, those are base64, base64-nopadding,
+            base64url, base64url-nopadding, and z85.
 
 
             In "quick mode", it just returns MATCH (exit code 0) or NO MATCH
@@ -2246,6 +2350,39 @@
                 version 1.6.0 of Jacksum.
 
 
+    --exact
+
+            Searches the help for an exact match rather than for a prefix.
+            Without --exact, the option -h prints every option, every algorithm,
+            and every section header that starts with the word you are looking
+            for. With --exact, only the option, the algorithm, or the section
+            header that is exactly the word you are looking for is printed.
+
+            This is particularly useful for the options "-" and "--", because
+            without --exact almost the entire help would be printed.
+
+            The option --exact requires both the option -h and a search word.
+            Note that -h consumes the argument that directly follows it, so
+            --exact has to be set before -h, or after the search word.
+
+            If the search is unsuccessful, the exit code is 1.
+
+            Examples:
+                > jacksum --exact -h -
+                > jacksum --exact -h --
+                > jacksum --exact -h -a
+                > jacksum -h -a --exact
+
+
+            See also:
+
+                option -h
+
+            Available since:
+
+                version 4.0.0 of Jacksum.
+
+
     -E <encoding>
     --encoding <encoding>
 
@@ -2293,7 +2430,7 @@
                                      consonants and vowels (a,e,i,o,u,y) to
                                      encode binary data to pseudowords that can
                                      be pronounced more easily by humans than
-                                     arbitrary lists of hexadecimal digists for
+                                     arbitrary lists of hexadecimal digits for
                                      example.
                                      The encoding includes a checksumming method
                                      that can sometimes detect invalid
@@ -2301,14 +2438,22 @@
                                      length of the encoded data.
                                      Pseudowords are grouped by five characters,
                                      separated by a hyphen.
-                                     The encoding uses the following characters:
+                                     The encoding uses six vowels to represent
+                                     the values from zero to five, and 16
+                                     consonants to represent the values from
+                                     zero to 15:
 
-                                         20 - 29:              a b c d
-                                         30 - 39:  e f g h i j k l m n
-                                         40 - 49:  o p q r s t u v w x
-                                         50 - 59:  y z
+                                          Vowels (0 -  5):  a e i o u y
+                                      Consonants (0 - 15):  b c d f g h k l m n
+                                                            p r s t v z
 
-                                       Separator:  -
+                                                Delimiter:  x
+                                                Separator:  -
+
+                                     The delimiter x starts and ends the
+                                     encoding, and it also occurs in the last
+                                     pseudoword if the number of encoded bytes
+                                     is even.
 
                                      BubbleBabble is used by OpenSSH and SSH2.
 
@@ -2457,7 +2602,7 @@
                                           0 -  9:  y b n d r f g 8 e j
                                          10 - 19:  k m c p q x o t 1 u
                                          20 - 29:  w i s z a 3 4 5 h 7
-                                         30 - 31:  6 7
+                                         30 - 31:  6 9
 
                                          Padding:  none
 
@@ -2664,6 +2809,9 @@
             Groups are separated by a blank or by the character
             specified by -G; the value for <count> must be greater than 0.
 
+            Grouped hash values cannot be parsed again, therefore this
+            option cannot be combined with the options -c and -w.
+
 
             See also:
 
@@ -2679,6 +2827,9 @@
 
             Sets the separator for byte groups, only valid if encoding is
             hexadecimal and option -g has been set.
+
+            Grouped hash values cannot be parsed again, therefore this
+            option cannot be combined with the options -c and -w.
 
 
             See also:
@@ -2764,11 +2915,17 @@
     -h [language] [word]
     --help [language] [word]
 
-            Prints the help; valid code for language is "en"; valid values for
-            word are strings such as section headers, options or algorithms.
+            Prints the help; valid codes for language are "en" and "de"; valid
+            values for word are strings such as section headers, options or
+            algorithms.
+            By default, [word] matches any option, algorithm, or section header
+            that starts with [word]. Set the option --exact to search for an
+            exact match only.
 
 
             See also:
+
+                option --exact
 
                 the section "EXAMPLES" for more information, or simply type
                 > jacksum -h examples
@@ -2826,6 +2983,15 @@
                 - Algorithm id
                 - Hash length in bits and bytes
                 - Block size in bits and bytes (if applicable)
+                - Security:
+                  "broken:" tells whether the algorithm is considered broken.
+                  The value is one of "yes", "no", "partly" (only some of the
+                  security properties are broken), "depends" (it depends on a
+                  parameter of the algorithm, e.g. on the underlying hash
+                  function of an HMAC), or "n/a" (the algorithm does not claim
+                  cryptographic security, e.g. a CRC or a checksum).
+                  Set --verbose details in order to also print the explanation
+                  of that value.
                 - Avalanche effect:
                   if a sequence has been specified (using -q), the sequence
                   will be used to calculate the avalanche effect. If the
@@ -2906,6 +3072,14 @@
 
             The value of the option also changes the comment string of the
             option --header.
+
+            If <string> is not set, the string "#" is used, resp. the string
+            that the style has defined (e.g. ";" for the style sfv). A file
+            whose name starts with that string cannot be verified later, because
+            its line is treated as a comment while the list is being read back.
+            Jacksum warns while it writes such a line; set <string> to a string
+            that does not occur at the beginning of any of your file names to
+            avoid this.
 
 
             See also:
@@ -3005,7 +3179,12 @@
                 > jacksum -a all:32 -l
 
             If the option -c and --list-filter is set, it will list the
-            filenames only without the statuses OK, FAILED, MISSING or NEW.
+            filenames only without the statuses OK, FAILED, MISSING, ERROR,
+            or NEW. A filename that contains a backslash, a newline, or a
+            carriage return is escaped and its line is marked with a leading
+            backslash, unless GNU filename escaping has been disabled, so that
+            one file is always one line and the output can be read back by the
+            option --file-list.
 
             If options --wanted-list and --wanted-list-filter are set, it lists
             the filenames only without the statuses MATCH or NO MATCH.
@@ -3026,18 +3205,20 @@
                 failed          show FAILED files
                 missing         show MISSING files
                 new             show NEW files
+                error           show ERROR files
 
-                all             <filter> is set to ok,failed,missing,new
+                all             <filter> is set to ok,failed,missing,new,error
                 default         <filter> is set to all
                 none            does not print anything (useful if you are
                                 interested in the summary only) or if you want
                                 to define your own filter
                 good            <filter> is set to none,ok,new
-                bad             <filter> ist set to none,failed,missing
+                bad             <filter> ist set to none,failed,missing,error
 
             If this option is omitted, the <filter> is set to all.
-            Only if the filter is set to ok, failed or both, hashing
-            occurs. For detecting missing or new files, hashing is not required.
+            Only if the filter is set to ok, failed, error, or a combination of
+            those, hashing occurs. For detecting missing or new files, hashing
+            is not required.
 
 
             See also:
@@ -3288,7 +3469,7 @@
 
             See also:
 
-                options --path-relative-to, and --file-list
+                option --path-relative-to
 
             Available since:
 
@@ -3324,12 +3505,22 @@
 
                 - text or formatted text
                 - binary, decimal, octal, or hexadecimal sequence
-                - Base32, Base32hex, Base64, Base64url, or z85 encoded string
+                - Base32, Base32hex, Base64, Base64url, z-base-32, z85, or
+                  BubbleBabble encoded string
                 - one file (max. 128 MiB)
                 - input from the console visible or hidden
 
             If <type> is not set, the sequence is expected to be in hex form.
             The following values for <type> are supported:
+
+
+                bubblebabble
+
+                    A BubbleBabble encoded string. For more information see also
+                    option -E.
+
+                    Example:
+                        > jacksum -q bubblebabble:xesef-disof-gytuf-katof-movif-baxux
 
 
                 base32
@@ -3552,11 +3743,26 @@
                         \"    Double Quote (0x22)
                         \'    Single Quote (0x27)
                         \\    Backslash (0x5C)
-                        \xHH  Hexadecimal Number (HH can become 00 to 7F)
+                        \xHH  Hexadecimal Number (HH can become 00 to 7F, and
+                              both upper and lower case can be used for HH)
+
+                    Any other sequence that starts with a backslash is not
+                    interpreted and stays in the data unchanged, this is also
+                    true for \x80 to \xFF.
 
                     Examples:
                         > jacksum -q txtf:"answer is 42\n"
                         > jacksum -q txtf:"answer is 42\x0A"
+                        > jacksum -q txtf:"answer is 42\x0a"
+
+
+                z-base-32
+
+                    A z-base-32 encoded string. For more information see also
+                    option -E.
+
+                    Example:
+                        > jacksum -q z-base-32:cfz8g75fqeog1h3ygo3y
 
 
                 z85
@@ -3573,7 +3779,8 @@
                 version 1.3.0 of Jacksum (hex only), "type" since version
                 1.5.0, type "bin" and "txtf" since version 3.0.0, type
                 "file" since version 3.1.0 of Jacksum, console mode since
-                version 3.7.0 of Jacksum.
+                version 3.7.0 of Jacksum, types "z-base-32" and
+                "bubblebabble" since version 4.0.0 of Jacksum.
 
 
     --scan-all-unix-file-types
@@ -3875,6 +4082,17 @@
                     Available since version 3.0.0 of Jacksum.
 
 
+            A timestamp is only available if the data comes from a file. If the
+            data comes from standard input, from a sequence (-q), or from a
+            string (--string-list), no timestamp is written at all, and the token
+            #TIMESTAMP is replaced by an empty string.
+
+            A <format> that contains a space cannot be combined with the options
+            -c and -w, because a timestamp that contains a space cannot be told
+            apart from the fields that follow it. None of the predefined formats
+            above contains a space.
+
+
             See also:
 
                 option -F
@@ -3979,15 +4197,19 @@
                 warnings           enable warnings
                 errors             enable errors
                 summary            print summary at the end
+                details            enable additional explanations
 
                 noinfo             disable info
                 nowarnings         disable warnings
                 noerrors           disable errors
                 nosummary          don't print the summary at the end
+                nodetails          disable additional explanations
 
-                all                means info,warnings,errors,summary
-                default            means noinfo,warnings,errors,nosummary
-                none               means noinfo,nowarnings,noerrors,nosummary
+                all                means info,warnings,errors,summary,details
+                default            means noinfo,warnings,errors,nosummary,
+                                   nodetails
+                none               means noinfo,nowarnings,noerrors,nosummary,
+                                   nodetails
 
             If you do not set --verbose, Jacksum selects a suitable
             <control set> dependent on the operation it performs. By default
@@ -3999,12 +4221,18 @@
             If you set option --version, <control set> ist set to "none".
             If you set option --info, <control set> is set to "info".
 
+            The keyword "details" currently controls whether the option --info
+            prints the explanation of the value of "broken:" in addition to
+            the value itself.
+
 
             Available since:
 
                 version 1.6.0 of Jacksum.
                 The keywords "all" and "none" are available since version 3.0.0
                 of Jacksum.
+                The keywords "details" and "nodetails" are available since
+                version 4.0.0 of Jacksum.
 
 
     -w <hash-file>
@@ -4016,6 +4244,11 @@
             The format of the <hash-file> is expected to be the default output,
             but it can be specified by the --style option if it is not the
             default.
+
+            Hash values are compared without respecting upper and lower case,
+            except if an encoding with a case sensitive alphabet has been set
+            by -E, see also option -e. The options -g and -G are not supported,
+            because grouped hash values cannot be parsed.
 
 
             See also:
@@ -4142,8 +4375,14 @@
                 for Adler32 may be found in RFC 1950. Adler32 is a 32-bit
                 extension and improvement of the Fletcher algorithm, used in the
                 ITU-T X.224 / ISO 8073 standard. The default encoding is
-                decimal. Note that an Adler8, an Adler16 or an Adler64-
-                algorithm never have been suggested by Mark Adler.
+                decimal. Note that the Adler algorithm has never been defined
+                for widths other than 32 bits, and that an Adler8, an Adler16
+                or an Adler64 algorithm has never been suggested by Mark Adler.
+                The Adler8 and Adler16 that can be found in the literature were
+                constructed by Maxino ("Revisiting Fletcher and Adler
+                Checksums", 2006) for comparison purposes only; they use the
+                largest prime below 2^4 resp. 2^8 as the modulus (13 and 251).
+                An Adler64 exists in third-party implementations only.
 
             compatibility:
                 - 7z:              -
@@ -4205,9 +4444,6 @@
             published:
                 05/2021
 
-            broken:
-                no
-
             website:
                 https://ascon.iaik.tugraz.at/
 
@@ -4236,6 +4472,22 @@
                 256 bits. The hashing modes use the same lightweight 320-bit
                 permutation as the authenticated encryption modes.
 
+                In August 2025 NIST published the standard SP 800-232, which
+                specifies Ascon-AEAD128, Ascon-Hash256, Ascon-XOF128 and
+                Ascon-CXOF128. Those standardized functions differ from the
+                Ascon v1.2 that is implemented here (different word order and
+                different initial values), so their hash values do not match.
+                Ascon-Hasha and Ascon-XofA have not been standardized.
+
+                There is no standard-compliant parameterization according to
+                HMAC for sponge-based hash functions (RFC 2104 / FIPS 198-1).
+
+            broken:
+                no; the best published attacks reach 2 of 12 rounds
+                (collisions), the full Ascon-Hash is unaffected; as a sponge
+                construction it is also immune to length-extension attacks
+                see also https://eprint.iacr.org/2019/1115
+
             since:
                 Jacksum 3.6.0
 
@@ -4256,15 +4508,19 @@
             published:
                 05/2021
 
-            broken:
-                no
-
             website:
                 https://ascon.iaik.tugraz.at/
 
             comment:
                 ascon-hasha is the secondary recommendation by the Ascon team.
                 See also ascon-hash.
+
+            broken:
+                no; no attack on the full Ascon-Hasha is known that is faster
+                than generic attacks; note that Ascon-Hasha absorbs with 8
+                instead of 12 rounds and therefore has a smaller security
+                margin than Ascon-Hash; as a sponge construction it is immune
+                to length-extension attacks
 
             since:
                 Jacksum 3.6.0
@@ -4286,14 +4542,17 @@
             published:
                 05/2021
 
-            broken:
-                no
-
             website:
                 https://ascon.iaik.tugraz.at/
 
             comment:
                 See also ascon-hash.
+
+            broken:
+                no; the best published attacks are preimage attacks on 2 of 12
+                rounds, the full Ascon-Xof is unaffected; as a sponge
+                construction it is also immune to length-extension attacks
+                see also https://eprint.iacr.org/2024/371
 
             since:
                 Jacksum 3.6.0
@@ -4315,15 +4574,19 @@
             published:
                 05/2021
 
-            broken:
-                no
-
             website:
                 https://ascon.iaik.tugraz.at/
 
             comment:
                 Ascon-xofA is the secondary recommendation by the Ascon team.
                 See also ascon-xof.
+
+            broken:
+                no; no attack on the full Ascon-XofA is known that is faster
+                than generic attacks; note that Ascon-XofA absorbs with 8
+                instead of 12 rounds and therefore has a smaller security
+                margin than Ascon-Xof; as a sponge construction it is immune to
+                length-extension attacks
 
             since:
                 Jacksum 3.6.0
@@ -4364,12 +4627,53 @@
                 net.jacksum.algorithms.checksums.PrngHash
 
 
+    belt-hash, belthash, belt
+            algorithm name:
+                belt-hash (STB 34.101.31)
+
+            length:
+                256 bits
+
+            type:
+                cryptographic hash function
+
+            published:
+                2011
+
+            website:
+                https://github.com/bcrypto/belt
+
+            comment:
+                belt-hash is the hash function of the Belarusian national
+                cryptographic standard STB 34.101.31 ("belt"). It builds a
+                256-bit hash from the belt-compress compression function, which
+                in turn is based on the 128-bit belt block cipher.
+
+                The belt standard was first published in 2007; belt-hash was
+                added with the second edition of STB 34.101.31 in 2011. The
+                official test vectors for belt-hash are given in annex A.23 of
+                the standard.
+
+            broken:
+                no; no attack on belt-hash itself has been published; note
+                however that the public cryptanalysis of belt-hash is thin
+                compared with SHA-2 or SHA-3: the third-party results published
+                so far target the underlying Bel-T block cipher and reach at
+                most 6 of its 8 rounds
+
+            since:
+                Jacksum 4.0.0
+
+            implementation:
+                net.jacksum.algorithms.md.BeltHash
+
+
     blake<length>, blake-<length>
             algorithm name:
                 BLAKE-<length>
 
             length:
-                224, 384, 256 or 512 bits
+                224, 256, 384 or 512 bits
 
             type:
                 cryptographic hash function
@@ -4381,12 +4685,19 @@
                 https://131002.net/blake/
 
             comment:
-                BLAKE is one of the five hash functions that make it in the
+                BLAKE is one of the five hash functions that made it into the
                 final round of the NIST SHA-3 competition. This is the
                 implementation of the submission to the third and final round
                 of the NIST SHA-3 competition. BLAKE has not been selected as a
                 base for SHA-3, but since 12/2012 there exists an extended
                 version called BLAKE2.
+
+            broken:
+                no; BLAKE was one of the five SHA-3 finalists and kept one of
+                the largest security margins of all candidates: the best
+                published attacks on the hash function reach 2.5 of 14 rounds
+                for BLAKE-256, the full BLAKE is unaffected; its successor
+                BLAKE2 is not broken either
 
             since:
                 Jacksum 3.0.0
@@ -4409,9 +4720,6 @@
             published:
                 12/2012
 
-            broken:
-                no
-
             website:
                 https://blake2.net/
 
@@ -4421,6 +4729,13 @@
                 Use -C tagged or -F "BLAKE2b (#FILENAME) = #DIGEST" to get the
                 "cksum -a blake2b" output format from the GNU Core
                 Utilities 9.0.
+
+            broken:
+                no; the best published attacks reach a small number of the 12
+                rounds, the full BLAKE2b is unaffected; unlike SHA-256 and
+                SHA-512, BLAKE2b is not vulnerable to length-extension attacks,
+                and it offers a built-in keyed mode that can be used instead of
+                HMAC
 
             compatibility:
                 - 7z:              -
@@ -4485,9 +4800,6 @@
             published:
                 12/2012
 
-            broken:
-                no
-
             website:
                 https://blake2.net/
 
@@ -4495,12 +4807,17 @@
                 BLAKE2bp is a different algorithm from BLAKE2b. Each algorithm
                 produces a different hash value.
                 BLAKE2bp is a 4-way parallel algorithm designed for increased
-                performance on multicore or SIMD CPUs. The BLAKE2bp allows to
-                produce digests of any size between 1 and 64 bytes
+                performance on multicore or SIMD CPUs. BLAKE2bp can produce
+                digests of any size between 1 and 64 bytes
                 (8 and 512 bits).
 
                 Jacksum implements an iterative, single-threaded 512 bit
                 variant only.
+
+            broken:
+                no, the same as BLAKE2b: blake2bp only computes several BLAKE2b
+                instances in parallel and combines them, which introduces no
+                weakness of its own
 
             compatibility:
                 - 7z:              -
@@ -4559,15 +4876,18 @@
             published:
                 12/2012
 
-            broken:
-                no
-
             website:
                 https://blake2.net/
 
             comment:
                 BLAKE2s is the successor of BLAKE-256.
                 BLAKE3 is the successor of BLAKE2.
+
+            broken:
+                no; the best published attacks reach a small number of the 10
+                rounds, the full BLAKE2s is unaffected; BLAKE2s is not
+                vulnerable to length-extension attacks and offers a built-in
+                keyed mode that can be used instead of HMAC
 
             compatibility:
                 - 7z:              -
@@ -4626,22 +4946,24 @@
             published:
                 12/2012
 
-            broken:
-                no
-
             website:
                 https://blake2.net/
 
             comment:
                 BLAKE2sp is a different algorithm from BLAKE2s. Each algorithm
                 produces a different hash value.
-                BLAKE2sp is a 8-way parallel algorithm designed for increased
-                performance on multicore or SIMD CPUs. The BLAKE2 allows to
-                produce digests of any size between 1 and 32 bytes
+                BLAKE2sp is an 8-way parallel algorithm designed for increased
+                performance on multicore or SIMD CPUs. BLAKE2sp can produce
+                digests of any size between 1 and 32 bytes
                 (8 and 256 bits).
 
                 Jacksum implements an iterative, single-threaded 256 bit
                 variant only.
+
+            broken:
+                no, the same as BLAKE2s: blake2sp only computes several BLAKE2s
+                instances in parallel and combines them, which introduces no
+                weakness of its own
 
             compatibility:
                 - 7z:              7z h -scrcblake2sp
@@ -4699,15 +5021,19 @@
             published:
                 01/2020
 
-            broken:
-                no
-
             website:
                 https://github.com/BLAKE3-team/BLAKE3
 
             comment:
                 BLAKE3 is a single algorithm, in contrast to BLAKE and BLAKE2,
                 which are algorithm families with multiple variants.
+
+            broken:
+                no; the best published attacks reach a small number of the 7
+                rounds, the full BLAKE3 is unaffected; as a Merkle tree over
+                the BLAKE2s round function BLAKE3 is not vulnerable to
+                length-extension attacks and offers built-in keyed and
+                key-derivation modes
 
             compatibility:
                 - 7z:              -
@@ -4757,16 +5083,13 @@
                 Blue Midnight Wish
 
             length:
-                224, 384, 256 or 512 bits
+                224, 256, 384 or 512 bits
 
             type:
                 cryptographic hash function
 
             published:
                 09/2009
-
-            broken:
-                no
 
             website:
                 https://web.archive.org/web/20161028114810/http://www.q2s.ntnu.no/sha3_nist_competition/start
@@ -4777,10 +5100,18 @@
                 (2007-2012). "Blue Midnight Wish" was submitted by a team at
                 the Norwegian University of Science and Technology.
                 "Blue Midnight Wish" did not pass the final (3rd) round of the
-                NIST SHA-3 competition, but it is not broken. This is the latest
+                NIST SHA-3 competition, see "broken" above. This is the latest
                 implementation according to the second round of the NIST SHA-3
                 competition.
                 (Blue Midnight Wish specification from Sep 10, 2009)
+
+            broken:
+                no, but 2010: several distinguishers and partial collisions for
+                the full compression function are known, the cheapest one needs
+                about 20 calls; the hash function itself has no collision or
+                preimage attack, but these results were the reason why BMW did
+                not advance to the final round
+                see also https://nvlpubs.nist.gov/nistpubs/legacy/ir/nistir7764.pdf
 
             since:
                 Jacksum 4.0.0
@@ -4805,7 +5136,7 @@
                        x^11 + x^10 + x^8 + x^7 + x^5 + x^4 + x^2 + x +1
                 The Posix CRC cannot be described completely by the
                 Rocksoft-Model, because the algorithm includes the length to
-                the CRC. Without this special, the code would be:
+                the CRC. Without this peculiarity, the definition would be:
                 crc:32,04C11DB7,00000000,false,false,FFFFFFFF
                 With the additional length parameter it can be expressed as
                 crc:32,04C11DB7,00000000,false,false,FFFFFFFF,false
@@ -4879,9 +5210,10 @@
             comment:
                 This is the Minix cksum implementation until Minix 3.2.0.
                 It cannot be described by the Rocksoft-Model, because the
-                algorithm uses a modified update method. It also differs to the
-                common cksum algorithm, because it doesn't corporate the message
-                length into the crc and it also uses a different polynomial.
+                algorithm uses a modified update method. It also differs from
+                the common cksum algorithm, because it doesn't incorporate the
+                message length into the crc and it also uses a different
+                polynomial.
 
             compatibility:
                 - 7z:              -
@@ -4978,7 +5310,7 @@
                         this is a boolean parameter. If it is false, input
                         bytes are processed with bit 7 being treated as the
                         most significant bit (MSB) and bit 0 being treated as
-                        the least significant bit. If this parameter is false,
+                        the least significant bit. If this parameter is true,
                         each byte is reflected before being processed.
 
                     <refOut>
@@ -4989,7 +5321,7 @@
 
                     <xorOut>
                         this value is XORed to the final register value (after
-                        the refOut) stage before the value is returned as the
+                        the refOut stage) before the value is returned as the
                         official checksum, specify as hex. Obviously a xorOut
                         value of 0 has no impact.
 
@@ -5087,7 +5419,8 @@
                 CRC
 
             comment:
-                The Frame Checking Sequence as defined in RFC1331.
+                The Frame Checking Sequence as defined in RFC 1662,
+                appendix C.2 (originally RFC 1331).
                 The default encoding is decimal.
 
             since:
@@ -5168,7 +5501,7 @@
 
             comment:
                 this implementation of the CRC-24 (cyclic redundancy check) is
-                used by Open PGP for example (RFC 2440).
+                used by OpenPGP for example (RFC 9580, originally RFC 2440).
                 The default encoding is decimal.
 
             compatibility:
@@ -5249,7 +5582,7 @@
 
     crc32c, crc-32c
             algorithm name:
-                CRC-32c (Castgnoli, iSCSI)
+                CRC-32c (Castagnoli, iSCSI)
 
             length:
                 32 bits
@@ -5512,20 +5845,21 @@
             comment:
                 Generator poly is x^64 + x^4 + x^3 + x + 1.
                 The default encoding is hexadecimal.
-                The CRC was used by the SWISS-PROT and TrEMBL protein sequence
-                data banks before the CRC was changed to a different CRC-64
-                in 2009, because the polynomial is not a good choice for
-                hashing actually.
+                The CRC is used by the SWISS-PROT and TrEMBL protein sequence
+                data banks resp. by their successor UniProt. A better
+                polynomial has been proposed for this purpose (David Jones,
+                "An Improved 64-bit Cyclic Redundancy Check for Protein
+                Sequences", 2002), but it has never been adopted.
 
                 Note:
                 Wikipedia claims for years that the poly of this CRC-64 is
-                defined in the ISO-33009 standard, and many sources on the web
+                defined in the ISO 3309 standard, and many sources on the web
                 (e.g. golang.org) and even books (e.g. "Python Cookbook, 2nd
-                Edition, 2005, Oreilly Recipe 2.30. Calculating CRC-64 Cyclic
-                Redundancy Checks" seem to have copied that information
-                unchecked.
+                Edition", 2005, O'Reilly, Recipe 2.30 "Calculating CRC-64
+                Cyclic Redundancy Checks") seem to have copied that
+                information unchecked.
 
-                If you read all the original ISO papers you came to the
+                If you read all the original ISO papers you come to the
                 conclusion that a 64 bit CRC was never published in ISO 3309 or
                 in any of the revised versions of it (ISO 3309:1984,
                 ISO/IEC 3309:1991, ISO/IEC 3309:1993, ISO/IEC 13239:2002).
@@ -5652,17 +5986,21 @@
                 CRC
 
             comment:
-                Used in the NVM Express® NVM Command Set Specification, Revision 1d,
-                from December 28, 2023, page 81ff, see also https://nvmexpress.org/
+                Used in the NVM Express® NVM Command Set Specification,
+                Revision 1.0d, from December 28, 2023, page 81ff, see also
+                https://nvmexpress.org/
 
-                Note that on page 83 in the pdf the "Check"-value 11199E50_6128D175h
-                is printed in little-endian representation. In big-endian representation
-                the value is AE8B1486_0A799888h. Big-endian is the standard
-                for all hash values calculated by Jacksum.
+                Note that on page 83 in the pdf the "Check"-value
+                11199E50_6128D175h is printed in bit-reversed representation,
+                i.e. without the final reflection of the register. With the
+                reflection the value is AE8B1486_0A799888h. Big-endian is the
+                standard for all hash values calculated by Jacksum.
 
-                The algorithm is also used by AWS' Amazon S3. The AWS SDK automatically
-                calculate CRC-based checksums for uploads as data is transmitted over
-                the network. The return value is Base64 encoded by the AWS SDK.
+                The algorithm is also used by AWS' Amazon S3, where it is the
+                default checksum algorithm. The AWS SDK automatically
+                calculates CRC-based checksums for uploads as data is
+                transmitted over the network. The return value is Base64
+                encoded by the AWS SDK.
                 See also https://bit.ly/AWSCRC64NVME
 
             since:
@@ -5816,16 +6154,13 @@
                 CubeHash
 
             length:
-                224, 384, 256 or 512 bits
+                224, 256, 384 or 512 bits
 
             type:
                 cryptographic hash function
 
             published:
                 09/2009
-
-            broken:
-                no
 
             website:
                 https://cubehash.cr.yp.to/
@@ -5839,6 +6174,12 @@
                 implementation according to the second round of the NIST SHA-3
                 competition.
                 (CubeHash specification from Sept. 2009)
+
+            broken:
+                no; all published collision and preimage attacks target
+                variants with reduced round or block parameters, the
+                recommended parameter set CubeHash16/32 is unaffected
+                see also https://nvlpubs.nist.gov/nistpubs/legacy/ir/nistir7764.pdf
 
             since:
                 Jacksum 4.0.0
@@ -5860,9 +6201,6 @@
             published:
                 11/2005
 
-            broken:
-                no
-
             website:
                 http://www.nist.gov/hash-function (archived)
                 http://csrc.nist.gov/groups/ST/hash/documents/ChangD_DHA256.pdf
@@ -5872,12 +6210,19 @@
                 Feb. 2005, NIST held a Cryptographic Hash Workshop on
                 Oct. 31-Nov. 1, 2005 to solicit public input on its
                 cryptographic hash function policy and standards. DHA-256 was
-                presented on Nov 1, 2005 by south korean scientists at this
+                presented on Nov 1, 2005 by South Korean scientists at this
                 first NIST Hash Workshop. The NIST conducted also a second
                 workshop. However, NIST did not select an algorithm immediately,
                 but held a public competition from 2007 to 2012
                 (SHA-3 Competition) to find a successor for SHA-1 and the
                 SHA-2 family.
+
+            broken:
+                no, but boomerang attacks reach 46 of 64 steps and a
+                pseudo-collision for the full function is known (2^127.5); the
+                full DHA-256 has no collision or preimage attack, but it has
+                received far less public analysis than SHA-256, which it was
+                designed to improve upon
 
             since:
                 Jacksum 3.0.0
@@ -5891,16 +6236,13 @@
                 ECHO
 
             length:
-                224, 384, 256 or 512 bits
+                224, 256, 384 or 512 bits
 
             type:
                 cryptographic hash function
 
             published:
                 2008
-
-            broken:
-                no
 
             website:
                 https://crypto.orange-labs.fr/ECHO/
@@ -5910,13 +6252,20 @@
                 second round of the NIST SHA-3 competition (2007-2012).
                 ECHO was submitted by France Telecom (it was rebranded as Orange
                 S.A. in July 2013). ECHO did not pass the final (3rd) round of
-                the NIST SHA-3 competition, but it is not broken.
+                the NIST SHA-3 competition, see "broken" above.
                 This is the latest implementation according to
                 the second round of the NIST SHA-3 competition.
 
                 ECHO must not be confused with ECOH, because ECOH is also a hash
                 function that was submitted to the SHA-3 competition, but did
                 not advance to round 2.
+
+            broken:
+                no, but 2010: distinguishers for the full 8-round permutation
+                are known (2^151); the best collision attack on the hash
+                function reaches 5 of 8 rounds (2^112), the full ECHO has no
+                collision or preimage attack
+                see also https://nvlpubs.nist.gov/nistpubs/legacy/ir/nistir7764.pdf
 
             since:
                 Jacksum 3.0.0
@@ -5957,19 +6306,89 @@
             type:
                 cryptographic hash function
 
-            broken:
-                no
-
             comment:
                 this algorithm is used in eDonkey resp. eMule, it is based on
-                MD4, but returns different fingerprints for files >= 9500 KB.
+                MD4, but returns different fingerprints for files >= 9500 KiB
+                (9,728,000 bytes).
                 The default encoding is hexadecimal.
+
+            broken:
+                yes; the ed2k hash is built from MD4, and MD4 collisions can be
+                computed in a fraction of a second, so colliding files with the
+                same ed2k hash can be produced at will; ed2k is only suitable
+                for identifying files in P2P networks and for detecting
+                accidental corruption, never for security purposes
+                see also https://eprint.iacr.org/2004/199.pdf
 
             since:
                 Jacksum 1.5.0
 
             implementation:
                 net.jacksum.algorithms.md.Edonkey
+
+
+    edonr<length>, edonr-<length>, edon-r<length>, edon-r-<length>
+            algorithm name:
+                Edon-R
+
+            length:
+                224, 256, 384 or 512 bits
+
+            type:
+                cryptographic hash function
+
+            published:
+                10/2008
+
+            website:
+                https://csrc.nist.gov/projects/hash-functions/sha-3-project
+
+            comment:
+                "Edon-R" is one of the 51 hash functions that were submitted to
+                the first round of the NIST SHA-3 competition (2007-2012).
+                It was designed by a team around Danilo Gligoroski at the
+                Norwegian University of Science and Technology (NTNU).
+                Unlike most of its competitors, Edon-R is not built on a
+                Merkle-Damgård compression function, but on quasigroup string
+                transformations ("Latin squares"), which makes it one of the
+                fastest hash functions of the competition.
+
+                Edon-R did not make it into the second round of the NIST SHA-3
+                competition, because of three cryptanalytic results that were
+                published in 2009: a meet-in-the-middle preimage attack by
+                Khovratovich, Nikolic and Weinmann that needs less effort than
+                the security claim allows (the designers of Edon-R dispute the
+                complexity of that attack, see
+                https://eprint.iacr.org/2009/120), a distinguisher for the
+                compression function of Edon-R 512 by Novotney and Ferguson
+                (https://eprint.iacr.org/2009/378), and a key recovery attack
+                by Leurent against the secret-prefix construction
+                H(key || message), which is practical: 32 queries and 2^30
+                computations are sufficient for Edon-R 256.
+
+                No collision attack against Edon-R is known, and none of the
+                attacks above threatens the plain hashing of files. Still, a
+                hash function of the SHA-2 or SHA-3 family should be preferred
+                whenever data has to be protected, and Edon-R should not be
+                used to build a message authentication code.
+
+                Note that the "edonr" checksum of the ZFS filesystem is based
+                on Edon-R 512, but it is salted with a pool specific key, so
+                its values do not match the plain Edon-R values computed here.
+
+            broken:
+                partly, 2009: the preimage resistance is broken in theory (the
+                attack is faster than the security claim, but far from
+                practical), and the secret-prefix MAC construction
+                H(key || message) is broken in practice; no collision attack
+                against Edon-R is known
+                see also https://eprint.iacr.org/2009/135
+
+            since:
+                Jacksum 4.0.0
+
+            implementation:
+                net.jacksum.algorithms.md.EdonR
 
 
     esch<length>
@@ -5985,9 +6404,6 @@
             published:
                 05/2021 (v1.2)
 
-            broken:
-                no
-
             website:
                 https://sparkle-lwc.github.io/esch
 
@@ -5996,15 +6412,21 @@
                 256 bits, and Esch384 of 384 bits. They rely on the sponge
                 construction, like the current hash standard SHA-3.
 
-                The Esch familiy is actually part of the Sparkle suite which is
+                The Esch family is actually part of the Sparkle suite which is
                 a collection of lightweight symmetric cryptographic primitives.
                 The Sparkle suite was one of the 10 finalists of the NIST
                 Lightweight Cryptography competition (2019-2023).
 
-                4/10 of the team members of the Sparkle team are from the
-                university of Luxembourg, and Esch is the name of a city in
-                Luxembourg that is very close to the campus of the university of
+                6 of the 10 members of the Sparkle team are from the University
+                of Luxembourg, and Esch is the name of a city in Luxembourg
+                that is very close to the campus of the University of
                 Luxembourg.
+
+            broken:
+                no; no attack on the full Esch is known that is faster than
+                generic attacks; Esch was a finalist of the NIST Lightweight
+                Cryptography competition (2019-2023) but was not selected; as a
+                sponge construction it is immune to length-extension attacks
 
             since:
                 Jacksum 3.6.0
@@ -6227,9 +6649,6 @@
             published:
                 11/2005
 
-            broken:
-                yes
-
             website:
                 http://www.nist.gov/hash-function (archived)
                 http://www.csrc.nist.gov/pki/HashWorkshop/2005/Nov1_Presentations/Sung_FORK-256.pdf
@@ -6249,6 +6668,14 @@
                 name "New FORK-256". But also this one was discovered to be broken
                 in 2007.
 
+            broken:
+                yes, 2007: the collision resistance of the full FORK-256 is
+                broken in theory (at most 2^126.6 instead of 2^128), and
+                near-collisions for the full function can be computed in
+                practice for any given IV; FORK-256 must not be used for
+                security purposes
+                see also https://eprint.iacr.org/2007/185.pdf
+
             since:
                 Jacksum 3.0.0
 
@@ -6261,16 +6688,13 @@
                 Fugue
 
             length:
-                224, 384, 256 or 512 bits
+                224, 256, 384 or 512 bits
 
             type:
                 cryptographic hash function
 
             published:
                 2008
-
-            broken:
-                no
 
             website:
                 https://researcher.watson.ibm.com/researcher/view_group.php?id=3253
@@ -6284,14 +6708,67 @@
                 implementation according to the second round of the NIST SHA-3
                 competition.
 
-                IBM improved the algorithm further and it is called Fugue 2.0
-                which is currently not supported by Jacksum.
+                IBM improved the algorithm further and it is called Fugue 2.0,
+                see fugue2-<length>.
+
+            broken:
+                no; the best published results are distinguishers for the
+                output transformation and semi-free-start collisions for
+                reduced variants, the full Fugue has no collision or preimage
+                attack
+                see also https://nvlpubs.nist.gov/nistpubs/legacy/ir/nistir7764.pdf
 
             since:
                 Jacksum 3.0.0
 
             implementation:
                 fr.cryptohash.Fugue<length>
+
+
+    fugue2-<length>
+            algorithm name:
+                Fugue 2.0
+
+            length:
+                224, 256, 384 or 512 bits
+
+            type:
+                cryptographic hash function
+
+            published:
+                04/2012
+
+            website:
+                https://researcher.watson.ibm.com/researcher/view_group.php?id=3253
+
+            comment:
+                Fugue 2.0 is the tweak of Fugue that its designers Shai Halevi,
+                William E. Hall and Charanjit S. Jutla (IBM) published in April
+                2012, after the NIST SHA-3 competition had ended. It needs only
+                half to three quarters as many applications of the SMIX round
+                function per input word as Fugue does and is therefore faster;
+                it compensates for this with more final rounds.
+
+                Both families are instances of one parameterized design and
+                differ only in their initial vectors, in their TIX step and in
+                their parameters. See fugue<length> for the original Fugue.
+
+                Section 5.2 of the Fugue 2.0 specification defines all four
+                output lengths, but only the 256 bit variant was ever
+                implemented by its designers.
+
+            broken:
+                no; Fugue 2.0 is the 2012 tweak of Fugue and is at least as
+                strong as Fugue, for which no collision or preimage attack on
+                the full function is known either; note that Fugue 2.0 itself
+                has hardly been analysed by third parties, since it was
+                published after the SHA-3 competition had ended
+
+            since:
+                Jacksum 4.0.0
+
+            implementation:
+                net.jacksum.algorithms.md.Fugue2_<length>
 
 
     gost, gost:<init>
@@ -6307,15 +6784,13 @@
             published:
                 1994
 
-            broken:
-                2008, see also http://dx.doi.org/10.1007/978-3-540-85174-5_10
-
             standard:
                 GOST R 34.11-94
 
             comment:
                 "GOsudarstvennyi STandard", Russian for "Government Standard".
-                Published in 1994 as the Soviet Standard GOST R-34.11-94.
+                Published in 1994 as the Russian standard GOST R 34.11-94
+                (adopted on May 23, 1994, in force since January 1, 1995).
                 The default encoding is hexadecimal.
                 The hash function is based on the GOST block cipher
                 GOST 28147-89. If you omit <init> or if you set <init> to
@@ -6325,6 +6800,14 @@
                 with the S-Boxes as suggested by the Crypto-Pro company in
                 January 2006 as described in RFC 4357.
                 For the GOST-Standard from 2012 see streebog.
+
+            broken:
+                yes, 2008: both the collision resistance and the preimage
+                resistance of the full function are broken in theory
+                (collisions in 2^105 instead of 2^128, preimages in 2^192
+                instead of 2^256), but the attacks are far from practical; use
+                its successor streebog512 instead
+                see also https://www.iacr.org/archive/crypto2008/51570163/51570163.pdf
 
             compatibility:
                 - 7z:              -
@@ -6373,10 +6856,10 @@
 
     groestl<length>, groestl-<length>
             algorithm name:
-                Groestl
+                Grøstl
 
             length:
-                224, 384, 256 oder 512 bits
+                224, 256, 384 or 512 bits
 
             type:
                 cryptographic hash function
@@ -6384,17 +6867,21 @@
             published:
                 01/2011
 
-            broken:
-                no
-
             website:
                 http://www.groestl.info/
 
             comment:
-                Groestl is one of the five hash functions that had made it into
+                Grøstl is one of the five hash functions that had made it into
                 the final round of the NIST SHA-3 competition (2007-2012). This
                 is the implementation according to the third and final round of
                 the NIST SHA-3 Competition.
+
+            broken:
+                no; Grøstl was the most deeply analysed of the five SHA-3
+                finalists: the best collision attacks on the hash function
+                reach 3 of 10 rounds and the best distinguisher covers 9 of 10
+                rounds of the permutation (2^368, 2012), the full Grøstl is
+                unaffected
 
             since:
                 Jacksum 3.0.0
@@ -6408,16 +6895,13 @@
                 Hamsi
 
             length:
-                224, 384, 256 or 512 bits
+                224, 256, 384 or 512 bits
 
             type:
                 cryptographic hash function
 
             published:
                 09/2009
-
-            broken:
-                no
 
             website:
                 https://www.esat.kuleuven.be/cosic/publications/article-1203.pdf
@@ -6426,12 +6910,18 @@
             comment:
                 Hamsi is one of 14 hash functions that had made it into the
                 second round of the NIST SHA-3 competition
-                (2007-2012). Hamsi was submitted by Ozgul Kucuk, Belgium.
+                (2007-2012). Hamsi was submitted by Özgül Küçük, Belgium.
                 Hamsi did not pass the final (3rd) round of the
-                NIST SHA-3 competition, but it is not broken. This is the latest
+                NIST SHA-3 competition, see "broken" above. This is the latest
                 implementation according to the second round of the NIST SHA-3
                 competition.
                 (Hamsi specification from Sep 14, 2009)
+
+            broken:
+                partly, 2010: the second-preimage resistance of the full
+                Hamsi-256 is broken in theory (2^247 instead of 2^256, far from
+                practical); no collision attack against Hamsi is known, and
+                none of the attacks threatens the plain hashing of files
 
             since:
                 Jacksum 4.0.0
@@ -6451,15 +6941,19 @@
                 cryptographic hash function
 
             published:
-                2000
-
-            broken:
-                no
+                1998
 
             comment:
-                HAS-160 is both a cryptographic hash function and a korean
-                TTA-Standard (Telecommunications and Technology Association).
+                HAS-160 is both a cryptographic hash function and a Korean
+                TTA standard (Telecommunications Technology Association).
                 The default encoding is hexadecimal.
+
+            broken:
+                no, but the best collision attacks reach 53 of 80 steps (2^55)
+                and a semi-free-start collision reaches 65 of 80 steps; the
+                full HAS-160 is unaffected, but its 160-bit output limits the
+                collision resistance to 2^80, which is not sufficient anymore;
+                prefer at least 256 bits
 
             since:
                 Jacksum 1.7.0
@@ -6481,10 +6975,6 @@
             published:
                 1992
 
-            broken:
-                2004, but 128 bits only,
-                see https://eprint.iacr.org/2004/199.pdf
-
             comment:
                 Haval was invented by Yuliang Zheng, Josef Pieprzyk, and
                 Jennifer Seberry in 1992. The Haval message-digest algorithm has
@@ -6493,6 +6983,14 @@
                 32 bits. The number of <rounds> can vary from 3 to 5. The
                 default values (just "haval") are 128 and 3. The default
                 encoding is hexadecimal.
+
+            broken:
+                yes; collisions for the full HAVAL are known for every
+                supported number of passes: for 3 passes since 2004 (Wang et
+                al., practical) and for 4 and 5 passes since 2006 (Yu et al.);
+                the preimage resistance of 3-pass HAVAL is broken as well
+                (2008); HAVAL must not be used for security purposes
+                see also https://eprint.iacr.org/2004/199.pdf
 
             compatibility:
                 - 7z:              -
@@ -6542,18 +7040,13 @@
                 HMAC, the keyed-hash message authentication code.
 
             length:
-                same length as the the underlying hash function.
+                same length as the underlying hash function.
 
             type:
                 keyed-hash message authentication code.
 
             published:
                 02/1997
-
-            broken:
-                It depends on the underlying hash function. Note that even if
-                the underlying hash function has been broken it does not
-                necessarily mean that the corresponding HMAC is broken as well.
 
             comment:
                 HMAC is a mechanism for message authentication using any
@@ -6624,6 +7117,14 @@
                     function or the HMAC. Therefore Jacksum requires the colon
                     to mark a truncated HMAC.
 
+            broken:
+                depends on the underlying hash function; note that a broken
+                hash function does not necessarily yield a broken HMAC:
+                HMAC-MD5 has no practical attack although MD5 itself is broken,
+                because the HMAC construction does not rely on collision
+                resistance; nevertheless HMAC should be instantiated with a
+                hash function that is not broken
+
             compatibility:
                 - Angstrom:        -
                 - BeOS:            -
@@ -6669,16 +7170,13 @@
                 JH
 
             length:
-                224, 384, 256 oder 512 bits
+                224, 256, 384 or 512 bits
 
             type:
                 cryptographic hash function
 
             published:
                 01/2011
-
-            broken:
-                no
 
             website:
                 https://www3.ntu.edu.sg/home/wuhj/research/jh/
@@ -6689,6 +7187,12 @@
                 the implementation according to the third and final round of the
                 NIST SHA-3 Competition. Author of JH is Hongjun Wu from
                 Singapore.
+
+            broken:
+                no, but 2011: a distinguisher for the full 42-round internal
+                permutation is known (2^304); the best semi-free-start
+                collisions for the compression function reach 37 of 42 rounds,
+                the full JH has no collision or preimage attack
 
             since:
                 Jacksum 3.0.0
@@ -6770,19 +7274,16 @@
                 XOF as a cryptographic hash function with a fixed length
 
             published:
-                04/2018
-
-            broken:
-                no
+                2016
 
             website:
                 https://keccak.team/kangarootwelve.html
 
             comment:
-                KangarooTwelve is a extendable-output function (XOF) which
+                KangarooTwelve is an extendable-output function (XOF) which
                 supports arbitrary output lengths. It is derived from the Keccak
                 algorithm and it has a 128-bit security strength like SHAKE128.
-                A XOF can be specialized to a hash function by selecting a
+                An XOF can be specialized to a hash function by selecting a
                 fixed output length.
                 "To achieve 128-bit security strength, the output n must be
                 chosen long enough so that there are no generic attacks that
@@ -6790,9 +7291,17 @@
                 security the output should be at least 128 bits, and for
                 128-bit collision security the output should be at least 256
                 bits." See also https://keccak.team/files/KangarooTwelve.pdf
-                Jacksum restricts the set of the supported value for the output
+                Jacksum restricts the set of the supported values for the output
                 length to 256 bits in order to define a reasonable hash
                 function.
+
+            broken:
+                no; KangarooTwelve uses 12 rounds of the same Keccak-p
+                permutation for which the best published attacks reach 6 of the
+                24 rounds used by SHA-3, so the security margin is smaller than
+                that of SHA-3 but still substantial; as a sponge construction
+                it is immune to length-extension attacks
+                see also https://keccak.team/third_party.html
 
             compatibility:
                 - 7z:              -
@@ -6849,23 +7358,27 @@
                 XOF as a cryptographic hash function with a fixed length
 
             published:
-                04/2018
-
-            broken:
-                no
+                2016
 
             website:
                 https://keccak.team/kangarootwelve.html
 
             comment:
-                MarsupilamiFourteen is a extendable-output function (XOF) which
+                MarsupilamiFourteen is an extendable-output function (XOF) which
                 supports arbitrary output lengths. It is derived from the Keccak
                 algorithm and it has a 256-bit security strength like SHAKE256.
-                A XOF can be specialized to a hash function by selecting a
+                An XOF can be specialized to a hash function by selecting a
                 fixed output length.
-                Jacksum restricts the set of the supported value for the output
+                Jacksum restricts the set of the supported values for the output
                 length to 512 bits in order to define a reasonable hash
                 function.
+
+            broken:
+                no; MarsupilamiFourteen is KangarooTwelve with 14 instead of 12
+                rounds of the Keccak-p permutation and therefore has an even
+                larger security margin; the best published attacks on Keccak-p
+                reach 6 of the 24 rounds used by SHA-3; as a sponge
+                construction it is immune to length-extension attacks
 
             compatibility:
                 - 7z:              -
@@ -6916,27 +7429,31 @@
                 Keccak
 
             length:
-                224, 256, 288, 384, or 512  bits
+                224, 256, 288, 384, or 512 bits
 
             type:
                 cryptographic hash function
 
             published:
-                2012
-
-            broken:
-                no
+                01/2011
 
             website:
                 https://keccak.team/
 
             comment:
                 Keccak (pronounced like "ketchak") was designed by Guido
-                Bertoni, Joan Daemen, Michael Peeters, and Gilles Van Assche.
+                Bertoni, Joan Daemen, Michaël Peeters, and Gilles Van Assche.
                 Keccak is based on earlier hash function designs PANAMA and
                 RadioGatún.
                 On October 2, 2012, Keccak was selected as the winner of the
                 NIST hash function competition.
+
+            broken:
+                no; the best published collision attacks reach 6 of 24 rounds
+                and the best preimage attacks 4 of 24 rounds, the full Keccak
+                is unaffected; as a sponge construction it is also immune to
+                length-extension attacks
+                see also https://keccak.team/third_party.html
 
             compatibility:
                 - 7z:              -
@@ -6998,15 +7515,18 @@
             published:
                 2015
 
-            broken:
-                no, see also https://eprint.iacr.org/2015/959.pdf
-
             standard:
                 DSTU 7564:2014
 
             comment:
                 The Kupyna hash function was approved as the new Ukrainian
                 standard DSTU 7564:2014 in 2015.
+
+            broken:
+                no; the best published attacks are rebound attacks that reach 5
+                of 10 rounds for the hash function (2^120) and 7 of 10 rounds
+                for the compression function, the full Kupyna is unaffected
+                see also https://eprint.iacr.org/2015/959.pdf
 
             since:
                 Jacksum 3.0.0
@@ -7029,9 +7549,6 @@
             published:
                 2014
 
-            broken:
-                no
-
             website:
                 https://seed.kisa.or.kr/kisa/Board/22/detailView.do
 
@@ -7040,6 +7557,12 @@
 
             comment:
                 LSH is a national standard of South Korea (KS X 3262).
+
+            broken:
+                no, but the wide-pipe design makes free-start collisions and
+                pseudo-preimages easy to construct, and boomerang attacks reach
+                14 rounds (2^242 for LSH-256, 2^308 for LSH-512); the full LSH
+                has no collision or preimage attack
 
             since:
                 Jacksum 3.0.0
@@ -7053,16 +7576,13 @@
                 Luffa v2.0.1
 
             length:
-                224, 384, 256 or 512 bits
+                224, 256, 384 or 512 bits
 
             type:
                 cryptographic hash function
 
             published:
                 10/2009
-
-            broken:
-                no
 
             website:
                 https://www.hitachi.com/rd/yrl/crypto/luffa/
@@ -7072,10 +7592,16 @@
                 second round of the NIST SHA-3 competition (2007-2012). Luffa
                 was submitted by Hitachi (and others).
                 Luffa did not pass the final (3rd) round of the NIST SHA-3
-                competition, but it is not broken.
+                competition, see "broken" above.
                 This is the latest implementation according to the second round
                 of the NIST SHA-3 competition.
                 (Luffa specification ver. 2.0.1 from Oct 2, 2009)
+
+            broken:
+                no, but 2010: distinguishers for the full permutation are
+                known, and semi-free-start collisions reach 7 of 8 rounds
+                (2^104); the full Luffa has no collision or preimage attack
+                see also https://nvlpubs.nist.gov/nistpubs/legacy/ir/nistir7764.pdf
 
             since:
                 Jacksum 3.0.0
@@ -7095,10 +7621,7 @@
                 cryptographic hash function
 
             published:
-                1998
-
-            broken:
-                yes
+                1989
 
             comment:
                 the MD2 message digest algorithm as defined in RFC 1319.
@@ -7107,6 +7630,14 @@
                 practical. Jacksum supports MD2 for compatibility and edu
                 purposes. The default encoding is hexadecimal.
                 Use option "--compat openssl" to get the openssl output format.
+
+            broken:
+                partly, 2005: the preimage resistance of the full MD2 is broken
+                in theory (2^97 instead of 2^128, far from practical), and
+                collisions are known for the compression function and for MD2
+                without its checksum; no collision attack against the full MD2
+                is known, but with 128 bits the generic collision bound is only
+                2^64; MD2 is obsolete, do not use it
 
             compatibility:
                 - 7z:              -
@@ -7171,9 +7702,6 @@
             published:
                 1990
 
-            broken:
-                yes
-
             comment:
                 the MD4 message digest algorithm as defined in RFC 1320.
                 RSA Laboratories, in their Bulletin #4, dated November 12, 1996,
@@ -7181,6 +7709,14 @@
                 compatibility and edu purposes.
                 The default encoding is hexadecimal.
                 Use option "--compat openssl" to get the openssl output format.
+
+            broken:
+                yes, 2004: collisions can be computed in a fraction of a second
+                on a standard PC (Wang et al.), and even the preimage
+                resistance of the full MD4 is broken (2^102, 2008); MD4 must
+                not be used for any security purpose, only for compatibility
+                with legacy formats
+                see also https://eprint.iacr.org/2004/199.pdf
 
             compatibility:
                 - 7z:              -
@@ -7244,9 +7780,6 @@
             published:
                 1991
 
-            broken:
-                yes
-
             comment:
                 The MD5 message digest algorithm was designed by Ronald Rivest
                 in 1991, and it is defined in RFC 1321.
@@ -7256,6 +7789,15 @@
                 Use -C openssl to print the openssl style.
                 Use -C tagged to print the "cksum -a md5" style from
                 the GNU Core Utilities 9.0.
+
+            broken:
+                yes, 2004: identical-prefix collisions can be computed in
+                seconds and chosen-prefix collisions in hours on a standard PC;
+                the attack has been demonstrated against real X.509
+                certificates (2008) and was abused by the Flame malware (2012);
+                the preimage resistance is not broken (best attack 2^123.4),
+                but MD5 must not be used for signatures
+                see also https://eprint.iacr.org/2004/199.pdf
 
             compatibility:
                 - 7z:              -
@@ -7325,6 +7867,63 @@
                 option -A.
 
 
+    md6, md6-<length>
+            algorithm name:
+                MD6
+
+            length:
+                freely selectable, as long as it is a multiple of 8 and not
+                greater than 512. If <length> is omitted, <length> is set to 256
+
+            type:
+                cryptographic hash function
+
+            published:
+                10/2008 (revised 01/2009)
+
+            website:
+                https://groups.csail.mit.edu/cis/md6/ (archived)
+
+            comment:
+                MD6 was designed by a team led by Ronald L. Rivest at MIT and
+                submitted to the first round of the NIST SHA-3 competition
+                (2007-2012). Unlike its predecessors MD4 and MD5 it is not a
+                Merkle-Damgård construction, but a hash tree: the message is
+                processed in blocks of 512 bytes which form the leaves of a
+                4-ary tree, so the computation can be parallelized.
+
+                MD6 did not advance to the second round of the competition.
+                The submitters withdrew it, because they could not prove in
+                the time the competition allowed that a version with few
+                enough rounds to be competitively fast resists differential
+                attacks. MD6 itself is not broken.
+
+                Jacksum uses the standard parameters of MD6: no key, mode
+                parameter L = 64 (fully hierarchical), and 40 + <length> / 4
+                rounds. That is what the md6sum tool of the submission
+                package uses by default.
+
+                The hash value is the last <length> bits of the 1024 bit
+                final chaining value, again as printed by md6sum. Note that
+                the *KAT_*.txt files of the submission package list the
+                leading bits of the untrimmed chaining value instead, so
+                they do not contain MD6 hash values.
+
+            broken:
+                no; the best published attacks reach 16 of the at least 80
+                rounds (collisions for the compression function, 2^30), the
+                full MD6 is unaffected; MD6 was withdrawn from the second round
+                of the SHA-3 competition by its designers because they could
+                not prove resistance against differential attacks for a round
+                number fast enough to be competitive, not because of an attack
+
+            since:
+                Jacksum 4.0.0
+
+            implementation:
+                net.jacksum.algorithms.md.MD6
+
+
     mdc2, mdc-2
             algorithm name:
                 MDC-2
@@ -7336,10 +7935,7 @@
                 cryptographic hash function
 
             published:
-                1987
-
-            broken:
-                yes
+                1988
 
             comment:
                 The MDC2 (Modification Detection Code 2) algorithm is specified
@@ -7350,6 +7946,14 @@
                 submitted by IBM, expired on August 28, 2007. The default
                 encoding is hexadecimal.
                 Use option "--compat openssl" to get the openssl output format.
+
+            broken:
+                yes; the variant implemented here is built on the block cipher
+                DES and produces only 128 bits, so collisions can be found
+                generically in about 2^64 operations, which is within reach
+                today; in addition Knudsen et al. showed in 2009 that MDC-2
+                does not even reach its ideal security level; MDC-2 is
+                obsolete, do not use it for security purposes
 
             compatibility:
                 - 7z:              -
@@ -7426,17 +8030,22 @@
                 cryptographic hash function
 
             published:
-                12/1998
-
-            broken:
-                04/2007, see also http://radiogatun.noekeon.org/panama/
+                03/1998
 
             comment:
                 PANAMA was designed by Joan Daemen (Belgium) and Craig Clapp
                 (USA) and presented in the paper "Fast Hashing and Stream
                 Encryption with PANAMA" on the 5th Fast Software Encryption
-                (FSE) conference at Paris, France in 1998.
+                (FSE) workshop at Paris, France in March 1998.
                 RadioGatún is the successor of PANAMA.
+
+            broken:
+                yes, 2007: the hashing mode of Panama is broken in practice,
+                collisions need only about 2^6 evaluations of the state
+                updating function (Daemen and Van Assche), building on the 2^82
+                attack by Rijmen et al. from 2001; the Panama stream cipher is
+                not affected by this
+                see also http://radiogatun.noekeon.org/panama/
 
             since:
                 Jacksum 3.0.0
@@ -7458,9 +8067,6 @@
             published:
                 05/2021
 
-            broken:
-                no
-
             website:
                 https://www.isical.ac.in/~lightweight/beetle/
 
@@ -7472,6 +8078,13 @@
                 PHOTON-Beetle was invented by Zhenzhen Bao, Avik Chakraborti,
                 Nilanjan Datta, Jian Guo, Mridul Nandi, Thomas Peyrin, and
                 Kan Yasuda.
+
+            broken:
+                no; no attack on the full PHOTON-Beetle Hash is known that is
+                faster than generic attacks; it was a finalist of the NIST
+                Lightweight Cryptography competition (2019-2023) but was not
+                selected; as a sponge construction it is immune to
+                length-extension attacks
 
             since:
                 Jacksum 3.6.0
@@ -7530,7 +8143,7 @@
                 ignored. Properties can be separated by any character as long as
                 it is clear where the next property begins; the <separator> must
                 not be one of the characters in [0-9a-fA-F] if the preceding
-                value is in hexadecimal respresentation, and the <separator>
+                value is in hexadecimal representation, and the <separator>
                 must not be one of the characters in [0-9] if the preceding
                 value is in decimal representation; it is recommended to use a
                 comma for the <separator>. Properties can be given in any order.
@@ -7606,15 +8219,12 @@
             published:
                 2006
 
-            broken:
-                no
-
             website:
                 http://radiogatun.noekeon.org/
 
             comment:
                 RadioGatun was designed by Guido Bertoni, Joan Daemen,
-                Michael Peeters and Gilles Van Assche and presented at the
+                Michaël Peeters and Gilles Van Assche and presented at the
                 Second Cryptographic Hash Workshop, Santa Barbara, CA, USA in
                 August 2006.
                 In theory <wordlen> can become 1 to 64. However only 32 and 64
@@ -7624,6 +8234,14 @@
                 rg32 and rg-32 are aliases for radiogatun:32, and
                 rg64 and rg-64 are aliases for radiogatun:64
                 Keccak is the successor of RadioGatún.
+
+            broken:
+                no; the best published analysis needs about 2^(11w) operations
+                for a word length of w bits and therefore does not beat the
+                security claim for the implemented word lengths 32 and 64;
+                actual collisions have only been demonstrated for toy word
+                lengths such as w = 2
+                see also https://www.iacr.org/archive/fse2009/56650128/56650128.pdf
 
             since:
                 Jacksum 3.0.0
@@ -7666,12 +8284,19 @@
             published:
                 1996
 
-            broken:
-                2004, https://eprint.iacr.org/2004/199.pdf
-
             comment:
                 a message digest, see also RIPEMD-160.
                 The default encoding is hexadecimal.
+
+            broken:
+                no, but 2013: a collision attack on the full compression
+                function and a distinguisher for the full hash function are
+                known (Landelle and Peyrin), the best collision attack on the
+                hash function itself reaches 40 of 64 steps; in addition the
+                128-bit output limits the collision resistance to 2^64; do not
+                confuse RIPEMD-128 with the original RIPEMD from 1990, for
+                which practical collisions have been known since 2004
+                see also https://eprint.iacr.org/2013/607
 
             compatibility:
                 - 7z:              -
@@ -7728,15 +8353,20 @@
             published:
                1996
 
-            broken:
-                no
-
             comment:
                 RIPEMD was developed in the framework of the EU project RIPE
                 (RACE Integrity Primitives Evaluation), used by GnuPG.
                 The default encoding is hexadecimal.
                 Use option "--style openssl" to get the openssl output format.
                 format.
+
+            broken:
+                no, but the best collision attacks reach 40 of 80 steps and are
+                practical at that step count (2024); the full RIPEMD-160 is
+                unaffected, but its 160-bit output limits the collision
+                resistance to 2^80, which is not sufficient anymore; prefer at
+                least 256 bits
+                see also https://eprint.iacr.org/2024/350
 
             compatibility:
                 - 7z:              -
@@ -7801,12 +8431,16 @@
             published:
                 1996
 
-            broken:
-                no
-
             comment:
                 a message digest, see also RIPEMD-160. RIPEMD-256 is as secure
                 as RIPEMD-128. The default encoding is hexadecimal.
+
+            broken:
+                no, but RIPEMD-256 is derived from RIPEMD-128 and, by its
+                designers' own statement, provides no higher security level
+                than RIPEMD-128: the longer output only reduces the risk of
+                accidental collisions, the collision resistance remains that of
+                a 128-bit hash function; see rmd128
 
             compatibility:
                 - 7z:              -
@@ -7863,12 +8497,16 @@
             published:
                 1996
 
-            broken:
-                no
-
             comment:
                 a message digest, see also RIPEMD-160. RIPEMD-320 is as secure
                 as RIPEMD-160. The default encoding is hexadecimal.
+
+            broken:
+                no, but RIPEMD-320 is derived from RIPEMD-160 and, by its
+                designers' own statement, provides no higher security level
+                than RIPEMD-160: the longer output only reduces the risk of
+                accidental collisions, the collision resistance remains that of
+                a 160-bit hash function; see rmd160
 
             compatibility:
                 - 7z:              -
@@ -7925,22 +8563,26 @@
             published:
                 05/2021 (v1.3)
 
-            broken:
-                no
-
             website:
                 https://romulusae.github.io/romulus/
 
             comment:
                 Romulus-H is a cryptographic hash function using the tweakable
-                block cipher Skinny-128/384+ internally.
+                block cipher Skinny-128-384+ internally.
 
-                Romulus (Romulus-H is one part of the Romulus submissin) was one
-                of the 10 finalists of the NIST Lightweight Cryptography
+                Romulus (Romulus-H is one part of the Romulus submission) was
+                one of the 10 finalists of the NIST Lightweight Cryptography
                 competition (2019-2023).
 
                 Romulus was created by Tetsu Iwata, Mustafa Khairallah,
                 Kazuhiko Minematsu, Thomas Peyrin, and Chun Guo.
+
+            broken:
+                no; no attack on the full Romulus-H is known that is faster
+                than generic attacks; Romulus-H builds a 256-bit hash from the
+                tweakable block cipher SKINNY in Hirose's double-block-length
+                mode and was a finalist of the NIST Lightweight Cryptography
+                competition (2019-2023) but was not selected
 
             since:
                 Jacksum 4.0.0
@@ -7962,18 +8604,22 @@
             published:
                 1993
 
-            broken:
-                2004
-
             comment:
                 the Secure Hash Algorithm, as defined 1993 in the National
-                Institute for Standards and Technology's Federal Information
-                Processing Standard (FIPS PUB 180). It was withdrawn by NSA
-                shortly after publication and was superseded by the revised
-                version, published in 1995 in FIPS PUB 180-1 and commonly
-                referred to as "SHA-1".
+                Institute of Standards and Technology's Federal Information
+                Processing Standard (FIPS PUB 180). It was withdrawn by NIST
+                in 1995 and was superseded by the revised version, published
+                in 1995 in FIPS PUB 180-1 and commonly referred to as
+                "SHA-1".
                 The default encoding is hexadecimal.
                 Use option "--style openssl" to get the openssl output format.
+
+            broken:
+                yes, 2004: the collision resistance of the full SHA-0 is broken
+                in practice, a collision was first computed in 2^39 operations
+                (Wang et al., 2005) and later in about one hour on a PC (Manuel
+                and Peyrin, 2008); NIST had already withdrawn SHA-0 in 1995, it
+                is supported for edu purposes only
 
             compatibility:
                 - 7z:              -
@@ -8018,7 +8664,7 @@
                 gnu.crypto.hash.Sha0 (by jonelo)
 
 
-    sha-1, sha, sha1, sha1sum, sha160, sha-160, dssl
+    sha-1, sha, sha1, sha1sum, sha160, sha-160, dss1
             algorithm name:
                 SHA-1
 
@@ -8031,15 +8677,12 @@
             published:
                 1995
 
-            broken:
-                02/2017, see also https://shattered.io/
-
             standard:
                 NIST FIPS 180-1
 
             comment:
                 the Secure Hash Algorithm, as defined 1995 in the National
-                Institute for Standards and Technology's Federal Information
+                Institute of Standards and Technology's Federal Information
                 Processing Standard (NIST FIPS 180-1).
                 The default encoding is hexadecimal.
                 Use -C solaris-tagged or -C solaris-untagged to print the
@@ -8047,8 +8690,18 @@
                 Use -C openssl to print the openssl style.
                 Use -C tagged to print the "cksum -a sha1" style from
                 the GNU Core Utilities 9.0.
-                The alias called dss1 (Digital Subscriber Signalling System
-                No. 1) is used by OpenSSL.
+                The alias called dss1 (SHA-1 as used with the Digital
+                Signature Standard, DSS) is used by OpenSSL.
+
+            broken:
+                yes, 02/2017: the first identical-prefix collision was computed
+                (SHAttered, 2^63.1), and in 01/2020 the first chosen-prefix
+                collision followed (SHA-1 is a Shambles, 2^63.4, about 45,000
+                USD of rented GPU time), which breaks SHA-1 for real protocols;
+                the preimage resistance is not broken (the best attacks reach
+                62 of 80 steps), but SHA-1 must not be used for signatures or
+                certificates anymore
+                see also https://shattered.io/ and https://sha-mbles.github.io/
 
             compatibility:
                 - 7z:              7z h -scrcsha1
@@ -8137,21 +8790,27 @@
             published:
                 2004
 
-            broken:
-                no, but legacy (not recommended anymore by the BSI)
-
             standard:
                 NIST FIPS 180-2
 
             comment:
                 the Secure Hash Algorithm, as defined 2004 in the National
-                Institute for Standards and Technology's Federal Information
+                Institute of Standards and Technology's Federal Information
                 Processing Standard (NIST FIPS 180-2) and in RFC 3874.
                 SHA-224 is based on SHA-256, but it uses a different initial
                 value and the final hash is truncated to 224 bits.
                 The default encoding is hexadecimal.
                 Use -C tagged or -F "SHA224 (#FILENAME) = #DIGEST" to get the
                 "cksum -a sha224" output format from the GNU Core Utilities 9.0.
+
+            broken:
+                no, but legacy: the 224-bit output limits the collision
+                resistance to 2^112, and hash functions at that level have been
+                removed from the recommendations of the BSI (TR-02102-1);
+                moreover SHA-224 withholds only 32 bits of the internal state,
+                so a length-extension attack costs merely 2^32; prefer sha-256
+                or sha-512/256
+                see also https://www.bsi.bund.de/dok/TR-02102
 
             compatibility:
                 - 7z:              -
@@ -8228,16 +8887,14 @@
             published:
                 2001
 
-            broken:
-                no
-
             standard:
                 NIST FIPS 180-2
 
             comment:
-                the Secure Hash Algorithm, as defined 2001 in the National
-                Institute for Standards and Technology's Federal Information
-                Processing Standard (NIST FIPS 180-2). SHA-256 can be optionally
+                the Secure Hash Algorithm, first published in 2001 as a draft
+                and defined in the National Institute of Standards and
+                Technology's Federal Information Processing Standard
+                (NIST FIPS 180-2) of August 2002. SHA-256 can be optionally
                 used by the file system called ZFS.
                 The default encoding is hexadecimal.
                 Use -C solaris-tagged or -C solaris-untagged to print the
@@ -8245,6 +8902,14 @@
                 Use -C openssl to print the openssl style.
                 Use -C tagged to print the "cksum -a sha256" style from
                 the GNU Core Utilities 9.0.
+
+            broken:
+                no, but the best collision attacks reach 31 of 64 steps and are
+                practical at that step count (2024), the best preimage attacks
+                reach 41 of 64 steps; the full SHA-256 is unaffected, but as a
+                Merkle-Damgård construction it permits length-extension
+                attacks: use HMAC or sha-512/256 where that matters
+                see also https://eprint.iacr.org/2024/349.pdf
 
             compatibility:
                 - 7z:              7z h -scrcsha256
@@ -8329,22 +8994,26 @@
             published:
                 2001
 
-            broken:
-                no
-
             standard:
                 NIST FIPS 180-2
 
             comment:
-                the Secure Hash Algorithm, as defined 2001 in the National
-                Institute for Standards and Technology's Federal Information
-                Processing Standard (NIST FIPS 180-2).
+                the Secure Hash Algorithm, first published in 2001 as a draft
+                and defined in the National Institute of Standards and
+                Technology's Federal Information Processing Standard
+                (NIST FIPS 180-2) of August 2002.
                 The default encoding is hexadecimal.
                 Use -C solaris-tagged or -C solaris-untagged to print the
                 Solaris digest style variants.
                 Use -C openssl to print the openssl style.
                 Use -C tagged to print the "cksum -a sha384" style from
                 the GNU Core Utilities 9.0.
+
+            broken:
+                no; the best collision attacks against the underlying SHA-512
+                reach 31 of 80 steps, the full function is unaffected; unlike
+                sha-512, SHA-384 truncates the internal state by 128 bits and
+                is therefore not vulnerable to length-extension attacks
 
             compatibility:
                 - 7z:              -
@@ -8428,22 +9097,28 @@
             published:
                 2001
 
-            broken:
-                no
-
             standard:
                 NIST FIPS 180-2
 
             comment:
-                the Secure Hash Algorithm, as defined 2001 in the National
-                Institute for Standards and Technology's Federal Information
-                Processing Standard (NIST FIPS 180-2).
+                the Secure Hash Algorithm, first published in 2001 as a draft
+                and defined in the National Institute of Standards and
+                Technology's Federal Information Processing Standard
+                (NIST FIPS 180-2) of August 2002.
                 The default encoding is hexadecimal.
                 Use -C solaris-tagged or -C solaris-untagged to print the
                 Solaris digest style variants.
                 Use -C openssl to print the openssl style.
                 Use -C tagged to print the "cksum -a sha512" style from
                 the GNU Core Utilities 9.0.
+
+            broken:
+                no, but the best collision attacks reach 31 of 80 steps
+                (2^85.5, 2025) and are practical up to 29 steps, the best
+                preimage attacks reach 46 of 80 steps; the full SHA-512 is
+                unaffected, but as a Merkle-Damgård construction it permits
+                length-extension attacks: use HMAC or sha-512/256 where that
+                matters
 
             compatibility:
                 - 7z:              -
@@ -8527,15 +9202,19 @@
             published:
                 03/2012
 
-            broken:
-                no
-
             standard:
                 NIST FIPS 180-4
 
             comment:
                 In March 2012, the secure hash standard was updated in
                 FIPS PUB 180-4, adding the hash function SHA-512/224.
+
+            broken:
+                no; SHA-512/224 is SHA-512 with a different initial value,
+                truncated to 224 bits, and the truncation removes the
+                length-extension weakness of sha-512; the 224-bit output limits
+                the collision resistance to 2^112 though, so sha-512/256 is the
+                better choice
 
             compatibility:
                 - 7z:              -
@@ -8599,15 +9278,18 @@
             published:
                 03/2012
 
-            broken:
-                no
-
             standard:
                 NIST FIPS 180-4
 
             comment:
                 In March 2012, the secure hash standard was updated in
                 FIPS 180-4, adding the hash function SHA-512/256.
+
+            broken:
+                no; SHA-512/256 is SHA-512 with a different initial value,
+                truncated to 256 bits, and the truncation removes the
+                length-extension weakness of sha-512; the best attacks against
+                SHA-512 reach 31 of 80 steps, the full function is unaffected
 
             compatibility:
                 - 7z:              -
@@ -8670,9 +9352,6 @@
             published:
                 08/2015
 
-            broken:
-                no
-
             standard:
                 NIST FIPS 202 (SHA-3 Standard)
 
@@ -8683,9 +9362,16 @@
                 the winner. However, in 2014 NIST made slight changes to the
                 Keccak proposal, and published FIPS 202. FIPS specifies
                 the new SHA-3 family of permutation-based hash functions that
-                were published as a stardard on August 5, 2015. Note that only
+                were published as a standard on August 5, 2015. Note that only
                 the four fixed-length SHA-3 algorithms are NIST approved
                 hash algorithms: SHA3-224, SHA3-256, SHA3-384, and SHA3-512.
+
+            broken:
+                no; the best published collision attacks reach 5 of 24 rounds
+                and the best preimage attacks 4 of 24 rounds, the full SHA3-224
+                is unaffected; as a sponge construction it is also immune to
+                length-extension attacks
+                see also https://eprint.iacr.org/2019/147
 
             compatibility:
                 - 7z:              -
@@ -8750,9 +9436,6 @@
             published:
                 08/2015
 
-            broken:
-                no
-
             standard:
                 NIST FIPS 202 (SHA-3 Standard)
 
@@ -8766,6 +9449,13 @@
                 were published as a standard on August 5, 2015. Note that only
                 the four fixed-length SHA-3 algorithms are NIST approved hash
                 algorithms: SHA3-224, SHA3-256, SHA3-384, and SHA3-512.
+
+            broken:
+                no; the best published collision attacks reach 5 of 24 rounds
+                and the best preimage attacks 4 of 24 rounds, the full SHA3-256
+                is unaffected; as a sponge construction it is also immune to
+                length-extension attacks
+                see also https://eprint.iacr.org/2019/147
 
             compatibility:
                 - 7z:              -
@@ -8829,9 +9519,6 @@
             published:
                 08/2015
 
-            broken:
-                no
-
             standard:
                 NIST FIPS 202 (SHA-3 Standard)
 
@@ -8846,6 +9533,13 @@
                 Note that only the four fixed-length SHA-3 algorithms are NIST
                 approved hash algorithms: SHA3-224, SHA3-256, SHA3-384,
                 and SHA3-512.
+
+            broken:
+                no; the larger capacity of SHA3-384 makes it even harder to
+                attack than SHA3-256, for which the best published collision
+                attacks reach 5 of 24 rounds; as a sponge construction it is
+                also immune to length-extension attacks
+                see also https://keccak.team/third_party.html
 
             compatibility:
                 - 7z:              -
@@ -8909,9 +9603,6 @@
             published:
                 08/2015
 
-            broken:
-                no
-
             standard:
                 NIST FIPS 202 (SHA-3 Standard)
 
@@ -8925,6 +9616,13 @@
                 were published as a standard on August 5, 2015. Note that only
                 the four fixed-length SHA-3 algorithms are NIST approved
                 hash algorithms: SHA3-224, SHA3-256, SHA3-384, and SHA3-512.
+
+            broken:
+                no; the larger capacity of SHA3-512 makes it even harder to
+                attack than SHA3-256, for which the best published collision
+                attacks reach 5 of 24 rounds; as a sponge construction it is
+                also immune to length-extension attacks
+                see also https://keccak.team/third_party.html
 
             compatibility:
                 - 7z:              -
@@ -8980,16 +9678,13 @@
                 Shabal
 
             length:
-                192, 224, 384, 256 or 512 bits
+                192, 224, 256, 384 or 512 bits
 
             type:
                 cryptographic hash function
 
             published:
-                09/2009
-
-            broken:
-                no
+                10/2008
 
             website:
                 https://web.archive.org/web/20161203012059/http://www.shabal.com/
@@ -8997,14 +9692,22 @@
             comment:
                 Shabal is one of 14 hash functions that had made it into the
                 second round of the NIST SHA-3 competition
-                (2007-2012). Shabal was submitted by the France funded research
-                project Saphir to NIST’s international competition on hash
+                (2007-2012). Shabal was submitted by the French research
+                project SAPHIR to NIST's international competition on hash
                 functions.
                 Shabal did not pass the final (3rd) round of the NIST SHA-3
-                competition, but it is not broken. This is the latest
+                competition, see "broken" above. This is the latest
                 implementation according to the second round of the NIST SHA-3
                 competition.
-                (Shabal specification from Sep 2009)
+                (Shabal specification from Oct 28, 2008)
+
+            broken:
+                no, but several non-randomness properties of the underlying
+                keyed permutation are known (2009-2010), as well as
+                pseudo-collisions for the compression function (2^84); the
+                designers showed that these distinguishers do not weaken Shabal
+                with its recommended parameters, and the full Shabal has no
+                collision or preimage attack
 
             since:
                 Jacksum 4.0.0
@@ -9025,9 +9728,6 @@
 
             published:
                 08/2015
-
-            broken:
-                no
 
             website:
                 https://csrc.nist.gov/publications/detail/fips/202/final
@@ -9051,14 +9751,21 @@
                 the digest lengths.
                 The XOF can be specialized to a hash function by selecting a
                 fixed output length.
-                The SHAKE128 function have a generic security strength of 128
+                The SHAKE128 function has a generic security strength of 128
                 bits against all attacks, provided that at least 2x128 bits
-                of the output is used.
+                of the output are used.
                 Requesting more than 256 bits of output does not increase the
                 collision-resistance of the SHAKE128 function.
                 Jacksum takes those considerations into account and restricts
-                the set of the supported value for the output length to
+                the set of the supported values for the output length to
                 256 bits in order to define a reasonable hash function.
+
+            broken:
+                no; SHAKE128 uses the same Keccak permutation as SHA-3, for
+                which the best published collision attacks reach 6 of 24
+                rounds; note that as an extendable output function SHAKE128
+                provides at most 128 bits of security no matter how long the
+                requested output is; it is immune to length-extension attacks
 
             compatibility:
                 - 7z:              -
@@ -9117,9 +9824,6 @@
             published:
                 08/2015
 
-            broken:
-                no
-
             website:
                 https://csrc.nist.gov/publications/detail/fips/202/final
 
@@ -9142,14 +9846,21 @@
                 the digest lengths.
                 The XOF can be specialized to a hash function by selecting a
                 fixed output length.
-                The SHAKE256 function have a generic security strength of 256
+                The SHAKE256 function has a generic security strength of 256
                 bits against all attacks, provided that at least 2x256 bits
-                of the output is used.
+                of the output are used.
                 Requesting more than 512 bits of output does not increase the
                 collision-resistance of the SHAKE256 function.
                 Jacksum takes those considerations into account and restricts
-                the set of the supported value for the output length to
+                the set of the supported values for the output length to
                 512 bits in order to define a reasonable hash function.
+
+            broken:
+                no; SHAKE256 uses the same Keccak permutation as SHA-3, for
+                which the best published collision attacks reach 6 of 24
+                rounds; note that as an extendable output function SHAKE256
+                provides at most 256 bits of security no matter how long the
+                requested output is; it is immune to length-extension attacks
 
             compatibility:
                 - 7z:              -
@@ -9200,7 +9911,7 @@
                 SIMD
 
             length:
-                224, 384, 256 or 512 bits
+                224, 256, 384 or 512 bits
 
             type:
                 cryptographic hash function
@@ -9208,21 +9919,25 @@
             published:
                 09/2009
 
-            broken:
-                no
-
             website:
                 https://who.rocq.inria.fr/Gaetan.Leurent/simd.html
 
             comment:
                 SIMD is one of 14 hash functions that had made it into the
                 second round of the NIST SHA-3 competition
-                (2007-2012). SIMD was submitted by Gaetan Leurent, France.
+                (2007-2012). SIMD was submitted by Gaëtan Leurent, France.
                 SIMD did not pass the final (3rd) round of the
-                NIST SHA-3 competition, but it is not broken. This is the latest
+                NIST SHA-3 competition, see "broken" above. This is the latest
                 implementation according to the second round of the NIST SHA-3
                 competition.
                 (SIMD specification from Sep 15, 2009)
+
+            broken:
+                no, but 2010: a distinguisher for the full compression function
+                with complexity 1 is known, and free-start near-collisions
+                reach 20 of 32 rounds (2^107); the full SIMD hash function has
+                no collision or preimage attack
+                see also https://nvlpubs.nist.gov/nistpubs/legacy/ir/nistir7764.pdf
 
             since:
                 Jacksum 4.0.0
@@ -9244,9 +9959,6 @@
 
             published:
                 10/2010
-
-            broken:
-                no
 
             website:
                 http://www.skein-hash.info/
@@ -9272,6 +9984,12 @@
                 algorithm as skein-512-256 and not as skein-256. The skein256
                 command that comes with FreeBSD 11.1 and later, uses an internal
                 state of 256 bits.
+
+            broken:
+                no; the best published collision attacks reach 12 of 72 rounds
+                (2^126.5), the full Skein-256 is unaffected; Skein was one of
+                the five SHA-3 finalists and kept a large security margin
+                throughout the competition
 
             compatibility:
                 - 7z:              -
@@ -9321,7 +10039,7 @@
                 Skein-512
 
             length:
-                customizable (w > 0 and <length> % 8 = 0),
+                customizable (<length> > 0 and <length> % 8 = 0),
                 <length> = 512 bits if <length> is not specified
 
             type:
@@ -9329,9 +10047,6 @@
 
             published:
                 10/2010
-
-            broken:
-                no
 
             website:
                 http://www.skein-hash.info/
@@ -9355,6 +10070,13 @@
                 If you want to verify test vectors submitted for the NIST
                 competition, you must specify the algorithm as skein-512-224,
                 skein-512-256, skein-512-384 or skein-512-512.
+
+            broken:
+                no, but a preimage attack on the full 72-round Skein-512 is
+                known (2^511.76, 2012); it is only marginally faster than the
+                generic 2^512 and has no practical relevance; the best
+                collision attacks reach 14 of 72 rounds, the full Skein-512 has
+                no collision attack
 
             compatibility:
                 - 7z:              -
@@ -9404,7 +10126,7 @@
                 Skein-1024
 
             length:
-                customizable (w > 0 and <length> % 8 = 0),
+                customizable (<length> > 0 and <length> % 8 = 0),
                 <length> = 1024 bits if <length> is not specified
 
             type:
@@ -9412,9 +10134,6 @@
 
             published:
                 10/2010
-
-            broken:
-                no
 
             website:
                 http://www.skein-hash.info/
@@ -9433,6 +10152,11 @@
                 This is the implementation of version 1.3 of Skein, which was
                 presented to NIST for the 3rd and final round of the competition
                 in October 2010.
+
+            broken:
+                no; no attack on the full Skein-1024 is known; note that it
+                received considerably less public analysis than Skein-512,
+                which was the primary submission to the SHA-3 competition
 
             compatibility:
                 - 7z:              -
@@ -9490,11 +10214,6 @@
             published:
                 2012
 
-            broken:
-                attack demonstrated in theory (attack breaks all rounds and has
-                lower complexity than security claim)
-                see also https://eprint.iacr.org/2014/675
-
             website:
                 https://www.streebog.net/
 
@@ -9509,6 +10228,14 @@
                 Service of the Russian Federation to replace the obsolete GOST
                 hash function defined in the old standard GOST R 34.11-94, and
                 as an asymmetric reply to SHA-3 competition by the US NIST.
+
+            broken:
+                no; the second-preimage attack of 2014 applies to Streebog-512
+                only and is not better than generic attacks for the 256-bit
+                variant; no collision attack against Streebog is known; note
+                that the origin of the S-box remained undocumented until it was
+                reverse-engineered in 2016
+                see also https://eprint.iacr.org/2014/675
 
             compatibility:
                 - 7z:              -
@@ -9566,9 +10293,6 @@
             published:
                 2012
 
-            broken:
-                no
-
             website:
                 https://www.streebog.net/
 
@@ -9582,7 +10306,16 @@
                 FSB (Federalnaja Sluschba Besopasnosti), the Federal Security
                 Service of the Russian Federation to replace the obsolete GOST
                 hash function defined in the old standard GOST R 34.11-94, and
-                as an asymmetric reply to SHA-3 competition by the US NIST.´
+                as an asymmetric reply to SHA-3 competition by the US NIST.
+
+            broken:
+                partly, 2014: the second-preimage resistance of the full
+                Streebog-512 is broken in theory for long messages (2^266
+                instead of 2^512, far from practical) because of the way the
+                HAIFA counter is used; no collision attack against Streebog is
+                known, and the attack does not threaten the plain hashing of
+                files
+                see also https://eprint.iacr.org/2014/675
 
             compatibility:
                 - 7z:              -
@@ -9640,16 +10373,22 @@
             published:
                 12/2010
 
-            broken:
-                no
-
             comment:
                 SM3 is a cryptographic hash function used in the "Chinese
                 National Standard". It was published by the State Cryptography
-                Administration on December 17, 2010 as GM/T 0004-2012.
+                Administration on December 17, 2010 and was standardized
+                later as GM/T 0004-2012 (issued on March 21, 2012) and as the
+                national standard GB/T 32905-2016.
 
                 Use -C linux-tagged or -F "SM3 (#FILENAME) = #DIGEST" to get the
                 "cksum -a sm3" output format from the GNU Core Utilities 9.0.
+
+            broken:
+                no; the best published preimage attacks reach 32 of 64 steps
+                (2^254.5) and pseudo-collisions 33 of 64 steps, the full SM3 is
+                unaffected; as a Merkle-Damgård construction SM3 permits
+                length-extension attacks, so use HMAC where that matters
+                see also https://eprint.iacr.org/2012/640
 
             compatibility:
                 - 7z:              -
@@ -9805,7 +10544,7 @@
                 checksum
 
             comment:
-                it is the same like the bsd algorithm, with the exception that
+                it is the same as the bsd algorithm, with the exception that
                 the size is printed in 512 byte blocks rather than in 1024 byte
                 blocks.
 
@@ -9861,7 +10600,7 @@
                 the output of Plan 9, specify the option -E hex.
                 The FDDI CRC cannot be described completely by the Rocksoft-
                 Model, because the algorithm includes the xor'ed length to the
-                CRC. Without this special, the code would be:
+                CRC. Without this peculiarity, the definition would be:
                 crc:32,04C11DB7,00000000,true,true,00000000
                 With the additional length parameter the algorithm can be
                 expressed as
@@ -9913,9 +10652,6 @@
 
             type:
                 checksum
-
-            published:
-                1985
 
             comment:
                 output format is exactly like the native program sum
@@ -9993,14 +10729,17 @@
                 cryptographic hash function
 
             published:
-                1995
-
-            broken:
-                yes
+                1996
 
             comment:
                 the hash value is the first 128 bits of the result of Tiger-192.
                 The default encoding is hexadecimal.
+
+            broken:
+                no, but the same caveats as for tiger apply, and the truncation
+                to 128 bits additionally lowers the generic collision
+                resistance to 2^64, which is not sufficient anymore; the
+                truncation itself is not a weakness
 
             compatibility:
                 - 7z:              -
@@ -10057,15 +10796,18 @@
             published:
                 2005
 
-            broken:
-                no
-
             comment:
                 PHP's tiger128,4 extends the standard Tiger 128 from 24 (3*8)
                 to 32 (4*8) rounds. See also https://bit.ly/3BoVyo0
                 Actually the hash value is the first 128 bits of the result of
                 tiger-192-4-php.
                 The default encoding is hexadecimal.
+
+            broken:
+                no, but the same caveats as for tiger-192-4-php apply, and the
+                truncation to 128 bits additionally lowers the generic
+                collision resistance to 2^64, which is not sufficient anymore;
+                the truncation itself is not a weakness
 
             compatibility:
                 - 7z:              -
@@ -10120,14 +10862,17 @@
                 cryptographic hash function
 
             published:
-                1995
-
-            broken:
-                yes
+                1996
 
             comment:
                 The hash value is the first 160 bits of the result of Tiger-192.
                 The default encoding is hexadecimal.
+
+            broken:
+                no, but the same caveats as for tiger apply, and the truncation
+                to 160 bits additionally lowers the generic collision
+                resistance to 2^80, which is not sufficient anymore; the
+                truncation itself is not a weakness
 
             compatibility:
                 - 7z:              -
@@ -10184,15 +10929,18 @@
             published:
                 2005
 
-            broken:
-                no
-
             comment:
                 PHP's tiger160,4 extends the standard Tiger 160 from 24 (3*8)
                 to 32 (4*8) rounds. See also https://bit.ly/3BoVyo0
                 Actually the hash value is the first 160 bits of the result of
                 tiger-192-4-php.
                 The default encoding is hexadecimal.
+
+            broken:
+                no, but the same caveats as for tiger-192-4-php apply, and the
+                truncation to 160 bits additionally lowers the generic
+                collision resistance to 2^80, which is not sufficient anymore;
+                the truncation itself is not a weakness
 
             compatibility:
                 - 7z:              -
@@ -10247,20 +10995,25 @@
                 cryptographic hash function
 
             published:
-                1995
-
-            broken:
-                yes
+                1996
 
             comment:
                 developed by Ross Anderson and Eli Biham, 1995.
                 The default encoding is hexadecimal.
 
-                Note that PHP 5.3 and earlier has a bug in the tiger193,3
+                Note that PHP 5.3 and earlier has a bug in the tiger192,3
                 implementation (bug #60221 Tiger hash output byte order) which
                 resulted in a non-big-endian representation. PHP 5.4 fixed that.
                 See also https://bugs.php.net/bug.php?id=60221 and
                 https://www.php.net/ChangeLog-5.php#PHP_5_4
+
+            broken:
+                no, but 2007: the best collision attack reaches 19 of 24 rounds
+                (2^62) and a pseudo-near-collision for the full function needs
+                about 2^47 (Mendel and Rijmen); no collision attack against the
+                full Tiger is known, but the security margin has shrunk and the
+                192-bit output limits the generic collision resistance to 2^96
+                see also https://www.iacr.org/archive/asiacrypt2007/48330539/48330539.pdf
 
             compatibility:
                 - 7z:              -
@@ -10317,14 +11070,18 @@
             published:
                 2005
 
-            broken:
-                no
-
             comment:
                 Tiger was developed by Ross Anderson and Eli Biham, 1995.
                 The default encoding is hexadecimal.
                 PHP's tiger192,4 extends the standard Tiger from 24 (3*8)
                 to 32 (4*8) rounds. See also https://bit.ly/3BoVyo0
+
+            broken:
+                no, but this variant extends Tiger from 24 to 32 rounds and is
+                therefore at least as strong as Tiger: the best collision
+                attack on Tiger reaches 19 rounds, which is an even smaller
+                fraction here; the 192-bit output limits the generic collision
+                resistance to 2^96; see also tiger
 
             compatibility:
                 - 7z:              -
@@ -10381,12 +11138,19 @@
             published:
                 2005
 
-            broken:
-                no
-
             comment:
-                developed by Ross Anderson and Eli Biham, 2005.
+                Tiger2 is a variant of Tiger by the same authors, Ross
+                Anderson and Eli Biham, that differs from Tiger only in the
+                padding byte. It was never published as a paper; its
+                official test vectors are dated 2005.
                 The default encoding is hexadecimal.
+
+            broken:
+                no, but Tiger2 differs from Tiger only in the padding byte, so
+                its cryptanalytic status is the same as that of Tiger: no
+                collision attack on the full function, but the best attack
+                reaches 19 of 24 rounds and the 192-bit output limits the
+                generic collision resistance to 2^96; see also tiger
 
             since:
                 Jacksum 1.6.0
@@ -10403,7 +11167,7 @@
                 192 bits
 
             published:
-                Merkle tree was published in 1979, tiger was published in 1995.
+                Merkle tree was published in 1979, tiger was published in 1996.
 
             type:
                 hash tree
@@ -10417,6 +11181,13 @@
                 Tiger Tree Hashes are used in P2P file sharing protocols and
                 in file sharing applications.
                 The default encoding is base32_nopad.
+
+            broken:
+                no, the same as tiger: the Merkle tree mode introduces no
+                weakness of its own, the security depends entirely on the
+                underlying Tiger, for which no collision attack on the full
+                function is known, but whose 192-bit output limits the generic
+                collision resistance to 2^96; see also tiger
 
             since:
                 Jacksum 1.7.0
@@ -10448,6 +11219,13 @@
                 applications.
                 The default encoding is base32_nopad.
 
+            broken:
+                no, the same as tiger2: the Merkle tree mode introduces no
+                weakness of its own, the security depends entirely on the
+                underlying Tiger2, for which no collision attack on the full
+                function is known, but whose 192-bit output limits the generic
+                collision resistance to 2^96; see also tiger2
+
             since:
                 Jacksum 1.7.0
 
@@ -10468,9 +11246,6 @@
             published:
                 11/2005
 
-            broken:
-                no
-
             website:
                 http://www.nist.gov/hash-function (archived)
                 http://www.csrc.nist.gov/pki/HashWorkshop/2005/Nov1_Presentations/LENSTRA_vsh.pdf (archived)
@@ -10487,6 +11262,15 @@
                 However, NIST did not select an algorithm immediately, but held
                 a public competition from 2007 to 2012 (SHA-3 Competition) to
                 find a successor for SHA-1 and the SHA-2 family.
+
+            broken:
+                partly, 2006: the preimage resistance is broken and VSH values
+                have undesirable multiplicative properties, so that related
+                hash values can be constructed at will (Saarinen); the
+                collision resistance is provably related to a factoring problem
+                and no collision attack is known, but VSH must not be used as a
+                general-purpose hash function
+                see also https://eprint.iacr.org/2006/103.pdf
 
             since:
                 Jacksum 3.0.0
@@ -10508,14 +11292,18 @@
             published:
                 2000
 
-            broken:
-                yes
-
             comment:
                 The Whirlpool Hashing Function by Paulo S.L.M. Barreto and
                 Vincent Rijmen, 2000. This is the original specification of
                 Whirlpool from 2000.
                 The default encoding is hexadecimal.
+
+            broken:
+                no, but superseded: no attack targeting Whirlpool-0 itself has
+                been published, but its S-box was replaced in 2001 and the
+                diffusion matrix was corrected in 2003 because a flaw in it
+                lowered the estimated security below the potential of the
+                design; use whirlpool (the final 2003 version) instead
 
             since:
                 Jacksum 1.6.0
@@ -10537,9 +11325,6 @@
             published:
                 2001
 
-            broken:
-                yes
-
             comment:
                 The Whirlpool Hashing Function by Paulo S.L.M. Barreto and
                 Vincent Rijmen, 2001. This is the first revision of the
@@ -10550,6 +11335,13 @@
                 Since March 2007 the Whirlpool authors name this whirlpool
                 revision "Whirlpool-T".
                 The default encoding is hexadecimal.
+
+            broken:
+                no, but superseded: no attack targeting Whirlpool-1 itself has
+                been published, but it still contains the flaw in the diffusion
+                matrix that was corrected only in the final 2003 version and
+                that lowered the estimated security below the potential of the
+                design; use whirlpool instead
 
             since:
                 Jacksum 1.2.0
@@ -10571,9 +11363,6 @@
             published:
                 2003
 
-            broken:
-                no
-
             comment:
                 The Whirlpool Hashing Function by Paulo S.L.M. Barreto and
                 Vincent Rijmen. This is the second revision of the specification
@@ -10587,6 +11376,13 @@
                 Organization for Standardization (ISO) in the
                 ISO/IEC 10118-3:2004 standard.
                 The default encoding is hexadecimal.
+
+            broken:
+                no, but 2009/2010: rebound attacks yield collisions for 4.5 of
+                10 rounds (2^120), semi-free-start collisions for 5.5 rounds
+                and a distinguisher for the full compression function (2^188);
+                the full Whirlpool has no collision or preimage attack
+                see also https://eprint.iacr.org/2010/198
 
             compatibility:
                 - 7z:              -
@@ -10643,9 +11439,6 @@
             published:
                 05/2021
 
-            broken:
-                no
-
             website:
                 https://keccak.team/xoodyak.html
 
@@ -10660,6 +11453,12 @@
                 Xoodyak was created by Joan Daemen, Seth Hoffert,
                 Michaël Peeters, Gilles Van Assche, Ronny Van Keer, and
                 Silvia Mella.
+
+            broken:
+                no; no attack on the full Xoodyak is known that is faster than
+                generic attacks; Xoodyak was a finalist of the NIST Lightweight
+                Cryptography competition (2019-2023) but was not selected; as a
+                sponge construction it is immune to length-extension attacks
 
             since:
                 Jacksum 3.6.0
@@ -10700,8 +11499,11 @@
             type:
                 non-cryptographic hash function
 
+            published:
+                2012
+
             website:
-                http://www.xxhash.com/
+                https://xxhash.com/
 
             comment:
                 The default output is equivalent to the Open Source program
@@ -10768,6 +11570,10 @@
                       --path-relative-to. Furthermore the path separator can be
                       specified by -P, and problematic characters in file names
                       can be escaped by setting --gnu-filename-escaping.
+                      If there is no file name at all, for example if a sequence
+                      is being hashed by option -q, neither the file name nor the
+                      separator in front of it is written, so that the line does
+                      not end with a separator.
 
 
     Customized output format:
@@ -10786,7 +11592,8 @@
     If Jacksum exists, the exit code reflects the following:
 
     0  - everything is OK
-    1  - there was at least one mismatch during the verification process
+    1  - there was at least one mismatch during the verification process, or
+         the search of an exact help (--exact -h <word>) was unsuccessful
     >1 - in case of a parameter-, .jacksum- or I/O-error
 ```
 
@@ -11250,6 +12057,15 @@
 
         > jacksum -h -
         prints all options (since each option starts with a minus sign)
+
+        > jacksum --exact -h -
+        prints information about the option "-" only
+
+        > jacksum --exact -h --
+        prints information about the option "--" only
+
+        > jacksum --exact -h --path
+        prints nothing, because there is no option called exactly "--path"
 ```
 
 ## REPORTING BUGS
