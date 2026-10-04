@@ -5,7 +5,7 @@
 
 ## VERSION
 ```
-    4.0.0
+    4.0.1
 ```
 
 ## SYNOPSIS
@@ -1174,7 +1174,8 @@
                 If you only know the input and the output, and you want to know
                 the algorithm that has been used to produce the output,
                 you can set <algo> to unknown:<length>, replacing <length>
-                with the length of the digest in bits.
+                with the length of the digest in bits. <length> can be an
+                integer from 1 to 1024.
 
                 In that case, all supported algorithms will be tested to see if
                 there is one that can produce the expected output. Additionally,
@@ -1183,7 +1184,9 @@
                 set to either all bits zero or all bits one while refIn and
                 refOut are set to either true or false for all potential
                 polynomials of the given length). Please be patient in case
-                of a brute-force session.
+                of a brute-force session. The check against well-known CRCs
+                supports a length of 1 to 64 bits, the brute force supports a
+                length of 1 to 63 bits.
 
                 Both options, -q and -e, are required in this case.
                 See also -V, -e, -E, and -q.
@@ -2328,11 +2331,17 @@
             you can find all duplicates of files that have the same hash. You
             can adjust what is being printed out by the --match-filter option,
             and use the --list option to just print out the paths.
-            If the expectation was met, that is
-            --match-filter option is set to match or all, and there is at least
-            one match OR --match-filter option is set to nomatch, and there is
-            at least one no match, the exit code is 0, otherwise the exit code
-            is > 1.
+            The expectation is met if the --match-filter option is set to
+            nomatch resp. negative and there is at least one no match, or if
+            it is set to anything else and there is at least one match. The
+            keyword none is a reset rather than a filter of its own, so an
+            empty filter prints nothing, but it keeps the expectation of the
+            default, which is positive.
+            If the expectation was met, the exit code is 0. If it was not met,
+            the exit code is 5 if option -w has been set, and 6 if only option
+            -e has been set, and it is 4 if at least one file could not be
+            read, because "nothing has been found" is not a reliable answer
+            then.
 
             Example:
                 > jacksum -a sha256 -E base64
@@ -2751,7 +2760,10 @@
 
                 #HASH{<algo>}            the token will be replaced with the
                                          hash identified by its algorithm
-                                         name. (3.0)
+                                         name. Both the name as it has been
+                                         typed with the option -a and the
+                                         canonical name that #ALGONAME prints
+                                         are understood. (3.0)
 
                 #HASH{<i>,<encoding>}    like #HASH{<i>}, but with an explicit
                                          encoding (3.0)
@@ -2874,6 +2886,13 @@
             file contains a backslash, newline, or carriage return, the line
             starts with a backslash, and the problematic characters in the file
             name are escaped with a backslash.
+
+            This option controls the writing of file names only. While a check
+            list resp. a wanted list is being read (options -c and -w), Jacksum
+            recognizes an escaped line by the backslash that such a line starts
+            with, no matter how this option has been set. A list can therefore
+            always be verified, whether it has been written with escaping or
+            without it.
 
 
             See also:
@@ -3248,10 +3267,13 @@
             The option -L <textfile> can go in addition to file parameters.
             Wildcards are not supported in the <textfile>.
 
+            Empty lines in <textfile> are always ignored. Use the option -I in
+            order to ignore all lines that start with a particular string.
+
 
             See also:
 
-                options --file-list-format, --file-list-charset
+                options -I, --file-list-format, --file-list-charset
 
             Available since:
 
@@ -3462,10 +3484,13 @@
     --relative-to-entry <number>
 
             If this option is set, the option --path-relative-to <path> is
-            set, where <number> is the line number that is stored in the file
-            list, specified by --file-list. <number> starts at 1 and must be
-            greater than 0. This option requires the option --file-list. If
-            file list is empty, this option is ignored.
+            set, where <number> selects an entry of the file list that has
+            been specified by --file-list: 1 is the first entry, 2 the
+            second, and so on. Comments and empty lines do not count as
+            entries, and with --file-list-format ssv a single line can hold
+            several entries. <number> must be greater than 0 and must not
+            exceed the number of entries. This option requires the option
+            --file-list. If the file list is empty, this option is ignored.
 
             See also:
 
@@ -3510,14 +3535,18 @@
                 - one file (max. 128 MiB)
                 - input from the console visible or hidden
 
-            If <type> is not set, the sequence is expected to be in hex form.
+            If <type> is not set, the sequence is expected to be in hex form. A
+            <type> that is not one of the values below is rejected rather than
+            read as hex.
             The following values for <type> are supported:
 
 
                 bubblebabble
 
                     A BubbleBabble encoded string. For more information see also
-                    option -E.
+                    option -E. The abbreviation bb is an alias of the encoding
+                    only, see option -E; as a <type> for -q and -k it is not
+                    supported, the long form bubblebabble has to be used.
 
                     Example:
                         > jacksum -q bubblebabble:xesef-disof-gytuf-katof-movif-baxux
@@ -3719,9 +3748,9 @@
 
                 txt
 
-                    Text, unformatted.  If <type> is only specified as "txt",
-                    the default character set of the platform used to represent
-                    the <sequence>.
+                    Text, unformatted. If <type> is only specified as "txt",
+                    the default character set of the platform is used to
+                    represent the <sequence>.
                     For unformatted text, the \n is NOT interpreted as one
                     character (new line), but rather as two separate characters
                     (backslash and "n"). Accordingly, the sequence above
@@ -3953,6 +3982,9 @@
             than the number of threads actually needed, only the required number
             of threads will be started.
 
+            The value of <threads> has to be a number between 1 and 65536, or
+            the value "max". A value outside that range is rejected.
+
 
             See also:
 
@@ -3976,6 +4008,9 @@
             system can affect the speed of each thread. If <threads> is set to
             the value "max", it is set to the number of available processors.
 
+            The value of <threads> has to be a number between 1 and 65536, or
+            the value "max". A value outside that range is rejected.
+
             Recommendations:
 
                 - Set <threads> to a large value, or even to "max" if you want
@@ -3990,7 +4025,7 @@
                   drives do not benefit from multiple readers. In fact, a larger
                   value for <threads> can significantly reduce read performance
                   in these cases.
-                  Set <threads> to 1 if if you want the output in a predictable
+                  Set <threads> to 1 if you want the output in a predictable
                   order.
 
 
@@ -4217,7 +4252,8 @@
             If you set one of the following options, <control set> is set to
             "all", because usually you do not want to miss any information for
             these operations:
-            --check-file, --check-line, or -a unknown:<length>
+            --check-file, --check-line, --wanted-list, or
+            -a unknown:<length>
             If you set option --version, <control set> ist set to "none".
             If you set option --info, <control set> is set to "info".
 
@@ -4278,7 +4314,9 @@
                 negative        <filter> ist set to none,nomatch
 
             Matching file names are being printed with the name in brackets
-            that is given in the wanted hash list.
+            that is given in the wanted hash list. If that list stores more
+            than one name for the same hash value, all of those names are
+            printed, separated by a comma.
             Non-matching file names are being printed with the hash in brackets,
             because the hash was not found in the wanted hash list.
             If this option is omitted, the <filter> is set to "positive".
@@ -11589,12 +11627,28 @@
 
 ## EXIT STATUS
 ```
-    If Jacksum exists, the exit code reflects the following:
+    If Jacksum exits, the exit code reflects the following:
 
-    0  - everything is OK
-    1  - there was at least one mismatch during the verification process, or
-         the search of an exact help (--exact -h <word>) was unsuccessful
-    >1 - in case of a parameter-, .jacksum- or I/O-error
+    0  - everything is OK: all hashes have been computed, all files
+         have been verified successfully, the expectation has been met,
+         or a wanted hash value has been found
+    1  - at least one file did not match during the verification process
+         (-c), the sequence did not match the expected hash value (-q
+         together with -e), the search of an exact help (--exact -h
+         <word>) was unsuccessful, or no algorithm has been found
+         (-a unknown:<width>)
+    2  - a parameter error
+    3  - the check list resp. the wanted list could not be parsed: not
+         even one valid entry has been found, or --check-strict has been
+         set and the list contains improperly formatted lines
+    4  - an I/O error, e.g. a file cannot be read, an output file exists
+         already, or a character set is not supported; this code also
+         takes precedence over 5 and 6 if nothing has been found and at
+         least one file could not be read
+    5  - no file with a wanted hash value has been found (-w)
+    6  - the expectation has not been met (-e together with file
+         parameters), or --check-strict has been set and at least one
+         file is FAILED, MISSING or NEW
 ```
 
 ## EXAMPLES
