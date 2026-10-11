@@ -5,7 +5,7 @@
 
 ## VERSION
 ```
-    4.0.1
+    4.0.2
 ```
 
 ## SYNOPSIS
@@ -1302,6 +1302,20 @@
             A tool such as sha256sum writes such a second blank in its text mode
             (and a star in its binary mode), so use --style gnu-linux to verify
             a list that has been created by one of those tools.
+
+            Note that the operating system keeps data that has been read or
+            written recently in its page cache (RAM). A check right after the
+            files have been written or read, e.g. a second run, may therefore
+            be served from memory without reading the medium at all. In order
+            to really test the data on the medium, empty the cache before the
+            check: eject a removable medium and insert it again, resp.
+            unmount a partition and mount it again (all platforms), or run
+
+                sync; echo 3 | sudo tee /proc/sys/vm/drop_caches  (GNU/Linux)
+                sudo purge                                        (macOS)
+
+            On Microsoft Windows, restart the computer, or use "Empty Standby
+            List" of the Sysinternals tool RAMMap.
 
             If <file> is set to a single dash (-) Jacksum reads from stdin.
             Use option --charset-check-file to specify the character set for
@@ -2920,6 +2934,8 @@
                   see also https://www.iso.org/iso-8601-date-and-time-format.html
                 - Working directory of invocation
                 - Invocation arguments
+                  (the value of option -k is shown as "password", unless it
+                  is a file: sequence, so that the key does not leak)
 
 
             See also:
@@ -4483,7 +4499,7 @@
                 05/2021
 
             website:
-                https://ascon.iaik.tugraz.at/
+                https://ascon.iaik.tugraz.at
 
             comment:
                 Ascon is a family of authenticated encryption and hashing
@@ -4547,7 +4563,7 @@
                 05/2021
 
             website:
-                https://ascon.iaik.tugraz.at/
+                https://ascon.iaik.tugraz.at
 
             comment:
                 ascon-hasha is the secondary recommendation by the Ascon team.
@@ -4581,7 +4597,7 @@
                 05/2021
 
             website:
-                https://ascon.iaik.tugraz.at/
+                https://ascon.iaik.tugraz.at
 
             comment:
                 See also ascon-hash.
@@ -4613,7 +4629,7 @@
                 05/2021
 
             website:
-                https://ascon.iaik.tugraz.at/
+                https://ascon.iaik.tugraz.at
 
             comment:
                 Ascon-xofA is the secondary recommendation by the Ascon team.
@@ -4759,7 +4775,7 @@
                 12/2012
 
             website:
-                https://blake2.net/
+                https://blake2.net
 
             comment:
                 BLAKE2b is the successor of BLAKE-512.
@@ -4839,7 +4855,7 @@
                 12/2012
 
             website:
-                https://blake2.net/
+                https://blake2.net
 
             comment:
                 BLAKE2bp is a different algorithm from BLAKE2b. Each algorithm
@@ -4915,7 +4931,7 @@
                 12/2012
 
             website:
-                https://blake2.net/
+                https://blake2.net
 
             comment:
                 BLAKE2s is the successor of BLAKE-256.
@@ -4985,7 +5001,7 @@
                 12/2012
 
             website:
-                https://blake2.net/
+                https://blake2.net
 
             comment:
                 BLAKE2sp is a different algorithm from BLAKE2s. Each algorithm
@@ -6026,7 +6042,7 @@
             comment:
                 Used in the NVM Express® NVM Command Set Specification,
                 Revision 1.0d, from December 28, 2023, page 81ff, see also
-                https://nvmexpress.org/
+                https://nvmexpress.org
 
                 Note that on page 83 in the pdf the "Check"-value
                 11199E50_6128D175h is printed in bit-reversed representation,
@@ -8033,7 +8049,7 @@
                 Jacksum 3.0.0
 
             implementation:
-                org.kapott.hbci.security.MDC2
+                org.kapott.cryptalgs.MDC2
 
 
     none
@@ -8739,7 +8755,7 @@
                 the preimage resistance is not broken (the best attacks reach
                 62 of 80 steps), but SHA-1 must not be used for signatures or
                 certificates anymore
-                see also https://shattered.io/ and https://sha-mbles.github.io/
+                see also https://shattered.io and https://sha-mbles.github.io
 
             compatibility:
                 - 7z:              7z h -scrcsha1
@@ -10253,7 +10269,7 @@
                 2012
 
             website:
-                https://www.streebog.net/
+                https://www.streebog.net
 
             standards:
                 GOST R 34.11-2012
@@ -10332,7 +10348,7 @@
                 2012
 
             website:
-                https://www.streebog.net/
+                https://www.streebog.net
 
             standards:
                 GOST R 34.11-2012
@@ -12151,7 +12167,7 @@
 
 ## SEE ALSO
 ```
-    Homepage:                <https://jacksum.net/>
+    Homepage:                <https://jacksum.net>
     Source code repository:  <https://github.com/jonelo/jacksum>
     Jacksum Wiki:            <https://github.com/jonelo/jacksum/wiki>
 ```
