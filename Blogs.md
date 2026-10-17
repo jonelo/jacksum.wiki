@@ -1,5 +1,9 @@
 ## Johann's blog
 
+- A New Look for HashGarten: Unveiling the Official Logo
+
+  https://loefflmann.blogspot.com/2026/10/a-new-look-for-HashGarten-unveiling-the-official-logo.html
+
 - How to create unique and secure passwords for websites with a master password and Jacksum 
 
   https://loefflmann.blogspot.com/2023/09/how-to-generate-unique-and-secure-passwords-for-websites-with-a-master-password-and-jacksum.html
